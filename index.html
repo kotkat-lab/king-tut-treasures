@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>King Tut &amp; Egypt Treasures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --janzari-deep: #032625;
+      --janzari-main: #063d3b;
+      --janzari-card: #084c49;
+      --janzari-elevated: #0b5d59;
+      --gold-primary: #d4af37;
+      --gold-light: #f3d474;
+      --gold-dark: #9e7c1c;
+      --text-light: #f5f7f6;
+      --text-muted: #b7cecc;
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #084c49 0%, var(--janzari-deep) 65%);
+      color: var(--text-light);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* Header & Top Controls */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(3, 38, 37, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: var(--janzari-deep);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    html[dir="rtl"] .brand-title {
+      font-family: 'Cairo', sans-serif;
+      letter-spacing: 0;
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    /* Currency Switcher */
+    .currency-group {
+      display: inline-flex;
+      background: var(--janzari-deep);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .curr-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .curr-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+      color: var(--janzari-deep);
+    }
+
+    /* Language Selector */
+    .lang-select {
+      background: var(--janzari-card);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .lang-select option {
+      background: var(--janzari-deep);
+      color: var(--text-light);
+    }
+
+    /* Cart Button */
+    .cart-trigger {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+      color: var(--janzari-deep);
+      border: none;
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    .cart-trigger:hover {
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      background: var(--janzari-deep);
+      color: var(--gold-light);
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    /* Hero Banner */
+    .hero-wrapper {
+      max-width: 1200px;
+      margin: 1.5rem auto 1rem;
+      padding: 0 1.25rem;
+    }
+
+    .banner-frame {
+      position: relative;
+      border-radius: 18px;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark), var(--gold-light));
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+
+    .banner-inner {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(120deg, #032625 0%, #084c49 55%, #163d36 100%);
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .banner-inner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .banner-fallback {
+      display: none;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    .banner-fallback h2 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .banner-fallback p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Sub-bar: Rate Status & Filter Tabs */
+    .info-strip {
+      max-width: 1200px;
+      margin: 0 auto 1.25rem;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .rate-pill {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: rgba(3, 38, 37, 0.7);
+      border: 1px solid var(--border-gold);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      background: var(--janzari-card);
+      color: var(--text-light);
+      border: 1px solid var(--border-gold);
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--gold-primary);
+      color: var(--janzari-deep);
+      border-color: var(--gold-light);
+    }
+
+    /* Products Grid */
+    .catalog-section {
+      max-width: 1200px;
+      margin: 0 auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: linear-gradient(180deg, var(--janzari-card) 0%, var(--janzari-main) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-light);
+    }
+
+    .product-media {
+      position: relative;
+      height: 210px;
+      background: #021d1c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-placeholder {
+      text-align: center;
+      padding: 1rem;
+      color: var(--gold-light);
+    }
+
+    .media-placeholder span {
+      font-size: 2.6rem;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .category-tag {
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      background: rgba(3, 38, 37, 0.88);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .product-body {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+      flex: 1;
+    }
+
+    .specs-box {
+      background: rgba(3, 38, 37, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 10px;
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 1rem;
+      font-size: 0.82rem;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.15rem 0;
+    }
+
+    .spec-label {
+      color: var(--gold-primary);
+      font-weight: 700;
+    }
+
+    .spec-val {
+      color: var(--text-light);
+      font-weight: 600;
+      text-align: end;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .price-tag {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .add-btn {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+      color: var(--janzari-deep);
+      border: none;
+      border-radius: 10px;
+      padding: 0.55rem 1rem;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .add-btn:hover {
+      opacity: 0.92;
+      transform: scale(1.02);
+    }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 200;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 420px;
+      background: var(--janzari-deep);
+      border-inline-start: 1px solid var(--border-gold);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .drawer-header h3 {
+      color: var(--gold-light);
+      font-size: 1.15rem;
+    }
+
+    .close-drawer {
+      background: transparent;
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .cart-item {
+      background: var(--janzari-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .cart-item-info h4 {
+      font-size: 0.92rem;
+      color: var(--text-light);
+      margin-bottom: 0.2rem;
+    }
+
+    .cart-item-info small {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      background: var(--janzari-deep);
+      color: var(--gold-light);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border-gold);
+      padding-top: 1rem;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 0.9rem;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      background: #25D366;
+      color: #062112;
+      border: none;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .whatsapp-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-end: 20px;
+      z-index: 150;
+      background: #25D366;
+      color: #052211;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.7rem 1.1rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      border: 2px solid #ffffff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.75rem 1rem 4.5rem;
+      border-top: 1px solid var(--border-gold);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      background: rgba(3, 38, 37, 0.85);
+    }
+
+    footer strong {
+      color: var(--gold-light);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-emblem">𓂀</div>
+        <span class="brand-title">King Tut &amp; Egypt Treasures</span>
+      </a>
+
+      <div class="controls-bar">
+        <div class="currency-group" role="group" aria-label="Currency Selector">
+          <button class="curr-btn active" data-curr="SGD">SGD</button>
+          <button class="curr-btn" data-curr="MYR">MYR</button>
+          <button class="curr-btn" data-curr="USD">USD</button>
+        </div>
+
+        <select id="langSelect" class="lang-select" aria-label="Language Selector">
+          <option value="en">🌐 English</option>
+          <option value="ms">🌐 Bahasa Melayu</option>
+          <option value="fr">🌐 Français</option>
+          <option value="de">🌐 Deutsch</option>
+          <option value="ar">🌐 العربية</option>
+        </select>
+
+        <button class="cart-trigger" id="openCartBtn">
+          <span>🛒</span>
+          <span data-i18n="cartBtn">Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-wrapper">
+    <div class="banner-frame">
+      <div class="banner-inner">
+        <img src="banner.jpg" alt="King Tut &amp; Egypt Treasures" onerror="this.style.display='none'; document.getElementById('bannerFallback').style.display='block';" />
+        <div id="bannerFallback" class="banner-fallback">
+          <h2>King Tut &amp; Egypt Treasures</h2>
+          <p data-i18n="fallbackSub">Authentic Egyptian Banknotes, Pure Honey &amp; Heritage Treasures</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="info-strip">
+    <div class="filter-tabs" id="filterTabs">
+      <button class="tab-btn active" data-cat="all" data-i18n="catAll">All Treasures</button>
+      <button class="tab-btn" data-cat="banknotes" data-i18n="catBanknotes">Egyptian Banknotes</button>
+      <button class="tab-btn" data-cat="honey" data-i18n="catHoney">Pure Honey &amp; Herbs</button>
+    </div>
+    <div class="rate-pill" id="rateStatus">Loading live FX rates...</div>
+  </div>
+
+  <main class="catalog-section">
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <aside class="cart-drawer">
+      <div class="drawer-header">
+        <h3 data-i18n="yourOrder">Your Order</h3>
+        <button class="close-drawer" id="closeCartBtn">✕</button>
+      </div>
+      <div class="cart-items" id="cartItemsContainer"></div>
+      <div class="drawer-footer">
+        <div class="total-row">
+          <span data-i18n="totalLabel">Total</span>
+          <span id="cartTotal">SGD 0.00</span>
+        </div>
+        <button class="whatsapp-btn" id="checkoutWaBtn" disabled>
+          <span>💬</span>
+          <span data-i18n="orderWa">Order via WhatsApp</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <a class="wa-float" href="https://wa.me/601149522880" target="_blank" rel="noopener">
+    <span>💬</span>
+    <span>+60 11-4952 2880</span>
+  </a>
+
+  <footer>
+    <p><strong>King Tut &amp; Egypt Treasures</strong> — WhatsApp: <strong>+60 11-4952 2880</strong></p>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "601149522880";
+
+    // Base prices are stored in SGD; live API automatically converts to MYR & USD
+    const PRODUCTS = [
+      {
+        id: "tut-5egp-01",
+        category: "banknotes",
+        basePriceSGD: 88,
+        image: "", // Add filename e.g. "5egp-tut.jpg" when ready
+        icon: "💵",
+        dimensions: "145 × 70 mm",
+        grade: "AU / Crisp",
+        title: {
+          en: "Vintage Egypt 5 Pounds — King Tutankhamun Mask",
+          ms: "Wang Kertas Mesir 5 Pound — Topeng Raja Tutankhamun",
+          fr: "Billet Égypte 5 Livres — Masque de Toutânkhamon",
+          de: "Ägypten 5 Pfund Banknote — Tutanchamun-Maske",
+          ar: "عملة مصرية ٥ جنيهات — قناع الملك توت عنخ آمون"
+        },
+        desc: {
+          en: "Authentic Egyptian 5 EGP banknote featuring the iconic golden mask of King Tutankhamun. Ideal lucky collector piece.",
+          ms: "Wang kertas asli 5 EGP Mesir memaparkan topeng emas ikonik Raja Tutankhamun. Sesuai untuk koleksi bertuah.",
+          fr: "Authentique billet égyptien de 5 EGP orné du masque d'or de Toutânkhamon. Pièce de collection porte-bonheur.",
+          de: "Authentische ägyptische 5-EGP-Banknote mit der goldenen Maske von Tutanchamun. Ideales Sammlerstück.",
+          ar: "ورقة بنكنوت مصرية أصلية فئة ٥ جنيهات تحمل قناع الملك الذهبي توت عنخ آمون، قطعة مميزة لهواة الاقتناء."
+        }
+      },
+      {
+        id: "sidr-honey-500",
+        category: "honey",
+        basePriceSGD: 45,
+        image: "",
+        icon: "🍯",
+        dimensions: "500g Jar",
+        grade: "100% Raw Pure",
+        title: {
+          en: "Premium Egyptian Sidr Mountain Honey (500g)",
+          ms: "Madu Sidr Pergunungan Mesir Asli (500g)",
+          fr: "Miel de Sidr Égyptien Pur (500g)",
+          de: "Reiner Ägyptischer Sidr-Berghonig (500g)",
+          ar: "عسل سدر جبلي مصري فاخر (٥٠٠ جرام)"
+        },
+        desc: {
+          en: "Raw, unfiltered Egyptian Sidr honey harvested from pristine mountain valleys. Rich aroma and natural wellness benefits.",
+          ms: "Madu Sidr mentah tanpa tapisan dari lembah pergunungan Mesir. Aroma kaya dan khasiat kesihatan semula jadi.",
+          fr: "Miel de Sidr brut et non filtré récolté en Égypte. Arôme riche et bienfaits naturels.",
+          de: "Roher, ungefilterter ägyptischer Sidr-Honig aus Bergtälern. Kräftiges Aroma und natürliche Vitalität.",
+          ar: "عسل سدر مصري خام غير مفلتر من أجود المناحل الجبلية، بقوام غني وفوائد صحية طبيعية."
+        }
+      },
+      {
+        id: "black-seed-250",
+        category: "honey",
+        basePriceSGD: 28,
+        image: "",
+        icon: "🌿",
+        dimensions: "250g Pack",
+        grade: "First Harvest",
+        title: {
+          en: "Pure Egyptian Black Seed (Nigella Sativa — Habbat Al-Barakah)",
+          ms: "Habbatus Sauda Asli Mesir (250g)",
+          fr: "Graines de Nigelle d'Égypte Pures (250g)",
+          de: "Reiner Ägyptischer Schwarzkümmel (250g)",
+          ar: "حبة البركة المصرية الأصلية النقية (٢٥٠ جرام)"
+        },
+        desc: {
+          en: "Aromatic first-harvest Egyptian Nigella Sativa seeds, carefully cleaned and sealed for daily vitality.",
+          ms: "Biji Habbatus Sauda tuaian pertama dari Mesir, dibersihkan dengan teliti untuk kesihatan harian.",
+          fr: "Graines de nigelle égyptiennes de première récolte, soigneusement nettoyées et emballées.",
+          de: "Aromatische ägyptische Schwarzkümmelsamen erster Ernte, sorgfältig gereinigt und versiegelt.",
+          ar: "بذور حبة البركة المصرية فرز أول، منقاة بعناية ومعبأة للحفاظ على زيوتها الطبيعية وفوائدها."
+        }
+      }
+    ];
+
+    const I18N = {
+      en: {
+        cartBtn: "Cart",
+        fallbackSub: "Authentic Egyptian Banknotes, Pure Honey & Heritage Treasures",
+        catAll: "All Treasures",
+        catBanknotes: "Egyptian Banknotes",
+        catHoney: "Pure Honey & Herbs",
+        dimLabel: "Dimensions / Size",
+        gradeLabel: "Condition / Grade",
+        addToCart: "Add to Cart",
+        yourOrder: "Your Order",
+        emptyCart: "Your cart is currently empty.",
+        totalLabel: "Total",
+        orderWa: "Order via WhatsApp",
+        rateLive: "Live FX Rate (Base SGD)",
+        rateFallback: "Standard FX Rate (Base SGD)",
+        waIntro: "Hello King Tut & Egypt Treasures! I would like to order:",
+        waTotal: "Estimated Total"
+      },
+      ms: {
+        cartBtn: "Troli",
+        fallbackSub: "Wang Kertas Mesir Asli, Madu Tulen & Khazanah Warisan",
+        catAll: "Semua Koleksi",
+        catBanknotes: "Wang Kertas Mesir",
+        catHoney: "Madu & Herba Asli",
+        dimLabel: "Dimensi / Saiz",
+        gradeLabel: "Keadaan / Gred",
+        addToCart: "Tambah ke Troli",
+        yourOrder: "Pesanan Anda",
+        emptyCart: "Troli anda masih kosong.",
+        totalLabel: "Jumlah",
+        orderWa: "Pesan melalui WhatsApp",
+        rateLive: "Kadar Tukaran Semasa (Asas SGD)",
+        rateFallback: "Kadar Tukaran Standard (Asas SGD)",
+        waIntro: "Salam King Tut & Egypt Treasures! Saya ingin membuat pesanan:",
+        waTotal: "Anggaran Jumlah"
+      },
+      fr: {
+        cartBtn: "Panier",
+        fallbackSub: "Billets Égyptiens Authentiques, Miel Pur & Trésors du Patrimoine",
+        catAll: "Tous les Trésors",
+        catBanknotes: "Billets Égyptiens",
+        catHoney: "Miel Pur & Herbes",
+        dimLabel: "Dimensions / Taille",
+        gradeLabel: "État / Qualité",
+        addToCart: "Ajouter au Panier",
+        yourOrder: "Votre Commande",
+        emptyCart: "Votre panier est vide.",
+        totalLabel: "Total",
+        orderWa: "Commander sur WhatsApp",
+        rateLive: "Taux de change en direct (Base SGD)",
+        rateFallback: "Taux de change standard (Base SGD)",
+        waIntro: "Bonjour King Tut & Egypt Treasures ! Je souhaite commander :",
+        waTotal: "Total estimé"
+      },
+      de: {
+        cartBtn: "Warenkorb",
+        fallbackSub: "Authentische Ägyptische Banknoten, Reiner Honig & Kulturschätze",
+        catAll: "Alle Schätze",
+        catBanknotes: "Ägyptische Banknoten",
+        catHoney: "Reiner Honig & Kräuter",
+        dimLabel: "Maße / Größe",
+        gradeLabel: "Zustand / Qualität",
+        addToCart: "In den Warenkorb",
+        yourOrder: "Ihre Bestellung",
+        emptyCart: "Ihr Warenkorb ist leer.",
+        totalLabel: "Gesamt",
+        orderWa: "Per WhatsApp bestellen",
+        rateLive: "Live-Wechselkurs (Basis SGD)",
+        rateFallback: "Standard-Wechselkurs (Basis SGD)",
+        waIntro: "Hallo King Tut & Egypt Treasures! Ich möchte Folgendes bestellen:",
+        waTotal: "Geschätzte Gesamtsumme"
+      },
+      ar: {
+        cartBtn: "السلة",
+        fallbackSub: "عملات ورقية مصرية أصلية، عسل طبيعي وكنوز التراث",
+        catAll: "كل الكنوز",
+        catBanknotes: "العملات الورقية",
+        catHoney: "العسل والأعشاب",
+        dimLabel: "الأبعاد / الحجم",
+        gradeLabel: "الحالة / الدرجة",
+        addToCart: "أضف للسلة",
+        yourOrder: "تفاصيل طلبك",
+        emptyCart: "سلة المشتريات فارغة حالياً.",
+        totalLabel: "الإجمالي",
+        orderWa: "اطلب عبر واتساب",
+        rateLive: "سعر الصرف المباشر (الأساس SGD)",
+        rateFallback: "سعر الصرف التقريبي (الأساس SGD)",
+        waIntro: "مرحباً King Tut & Egypt Treasures! أرغب في طلب المنتجات التالية:",
+        waTotal: "الإجمالي التقديري"
+      }
+    };
+
+    let state = {
+      lang: "en",
+      currency: "SGD",
+      userPickedCurrency: false,
+      category: "all",
+      rates: { SGD: 1, MYR: 3.30, USD: 0.74 },
+      isLiveRate: false,
+      cart: []
+    };
+
+    async function fetchLiveRates() {
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/SGD");
+        const data = await res.json();
+        if (data && data.rates && data.rates.MYR && data.rates.USD) {
+          state.rates.MYR = data.rates.MYR;
+          state.rates.USD = data.rates.USD;
+          state.isLiveRate = true;
+        }
+      } catch (e) {
+        state.isLiveRate = false;
+      }
+      renderAll();
+    }
+
+    function formatPrice(sgdAmount) {
+      const rate = state.rates[state.currency] || 1;
+      const converted = sgdAmount * rate;
+      return `${state.currency} ${converted.toFixed(2)}`;
+    }
+
+    function updateTranslations() {
+      const dict = I18N[state.lang] || I18N.en;
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const ratePrefix = state.isLiveRate ? dict.rateLive : dict.rateFallback;
+      document.getElementById("rateStatus").textContent =
+        `${ratePrefix}: 1 SGD = ${state.rates.MYR.toFixed(2)} MYR | ${state.rates.USD.toFixed(2)} USD`;
+    }
+
+    function renderProducts() {
+      const dict = I18N[state.lang] || I18N.en;
+      const grid = document.getElementById("productsGrid");
+      const filtered = state.category === "all"
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === state.category);
+
+      grid.innerHTML = filtered.map(prod => {
+        const title = prod.title[state.lang] || prod.title.en;
+        const desc = prod.desc[state.lang] || prod.desc.en;
+        const catLabel = prod.category === "banknotes" ? dict.catBanknotes : dict.catHoney;
+        const mediaHtml = prod.image
+          ? `<img src="${prod.image}" alt="${title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+             <div class="media-placeholder" style="display:none;"><span>${prod.icon}</span></div>`
+          : `<div class="media-placeholder"><span>${prod.icon}</span></div>`;
+
+        return `
+          <article class="product-card">
+            <div class="product-media">
+              <span class="category-tag">${catLabel}</span>
+              ${mediaHtml}
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">${title}</h3>
+              <p class="product-desc">${desc}</p>
+              <div class="specs-box">
+                <div class="spec-row">
+                  <span class="spec-label">📏 ${dict.dimLabel}:</span>
+                  <span class="spec-val">${prod.dimensions}</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">✨ ${dict.gradeLabel}:</span>
+                  <span class="spec-val">${prod.grade}</span>
+                </div>
+              </div>
+              <div class="product-footer">
+                <span class="price-tag">${formatPrice(prod.basePriceSGD)}</span>
+                <button class="add-btn" onclick="addToCart('${prod.id}')">${dict.addToCart}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      const existing = state.cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id, qty: 1 });
+      }
+      renderCart();
+      document.getElementById("cartBackdrop").classList.add("open");
+    }
+
+    function changeQty(id, delta) {
+      const idx = state.cart.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const dict = I18N[state.lang] || I18N.en;
+      const container = document.getElementById("cartItemsContainer");
+      const countEl = document.getElementById("cartCount");
+      const totalEl = document.getElementById("cartTotal");
+      const waBtn = document.getElementById("checkoutWaBtn");
+
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      countEl.textContent = totalQty;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted); text-align:center; margin-top:2rem;">${dict.emptyCart}</p>`;
+        totalEl.textContent = formatPrice(0);
+        waBtn.disabled = true;
+        return;
+      }
+
+      let totalSGD = 0;
+      container.innerHTML = state.cart.map(item => {
+        const prod = PRODUCTS.find(p => p.id === item.id);
+        const title = prod.title[state.lang] || prod.title.en;
+        const lineSGD = prod.basePriceSGD * item.qty;
+        totalSGD += lineSGD;
+
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <h4>${title}</h4>
+              <small>${formatPrice(lineSGD)} (${prod.dimensions})</small>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty('${prod.id}', -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${prod.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = formatPrice(totalSGD);
+      waBtn.disabled = false;
+    }
+
+    function sendWhatsAppOrder() {
+      if (state.cart.length === 0) return;
+      const dict = I18N[state.lang] || I18N.en;
+      let totalSGD = 0;
+      const lines = state.cart.map((item, idx) => {
+        const prod = PRODUCTS.find(p => p.id === item.id);
+        const title = prod.title.en;
+        const lineSGD = prod.basePriceSGD * item.qty;
+        totalSGD += lineSGD;
+        return `${idx + 1}. ${title} [${prod.dimensions}] x${item.qty} = ${formatPrice(lineSGD)}`;
+      });
+
+      const msg = [
+        dict.waIntro,
+        "",
+        ...lines,
+        "",
+        `${dict.waTotal}: *${formatPrice(totalSGD)}*`
+      ].join("\n");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    function renderAll() {
+      updateTranslations();
+      renderProducts();
+      renderCart();
+      document.querySelectorAll(".curr-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.curr === state.currency);
+      });
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".curr-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.currency = btn.dataset.curr;
+        state.userPickedCurrency = true;
+        renderAll();
+      });
+    });
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      state.lang = e.target.value;
+      if (!state.userPickedCurrency) {
+        if (state.lang === "ms") state.currency = "MYR";
+        else if (state.lang === "fr" || state.lang === "de") state.currency = "USD";
+        else state.currency = "SGD";
+      }
+      renderAll();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.category = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      document.getElementById("cartBackdrop").classList.add("open");
+    });
+
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+      document.getElementById("cartBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("cartBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "cartBackdrop") {
+        document.getElementById("cartBackdrop").classList.remove("open");
+      }
+    });
+
+    document.getElementById("checkoutWaBtn").addEventListener("click", sendWhatsAppOrder);
+
+    // Init
+    renderAll();
+    fetchLiveRates();
+  </script>
+</body>
+</html>
