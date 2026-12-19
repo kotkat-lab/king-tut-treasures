@@ -508,7 +508,7 @@
       margin-top: 40px;
     }
 }
-  
+
     .banner-frame {
       position: relative;
       width: 100%;
@@ -541,72 +541,61 @@
       will-change: opacity, transform;
     }
 
-    /* Stage 1: King Tut's face */
+    /* 1) Centered directly on King Tut's face (eyes/nose/mask center) */
     .banner-fx-tut {
       z-index: 2;
       background: radial-gradient(
-        circle at 25% 48%,
-        rgba(255, 253, 232, 1) 0%,
-        rgba(255, 226, 115, 0.92) 7%,
-        rgba(230, 185, 55, 0.48) 15%,
-        transparent 25%
+        circle at 29.5% 40%,
+        rgba(255, 254, 238, 1) 0%,
+        rgba(255, 228, 118, 0.92) 7%,
+        rgba(230, 185, 55, 0.45) 14%,
+        transparent 23%
       );
       animation: fx-tut-face 9.6s ease-in-out infinite;
     }
 
-    /* Stage 2: Hieroglyphic background columns flanking/behind Tut */
+    /* 2) Hieroglyphic columns flanking King Tut */
     .banner-fx-glyphs {
       z-index: 3;
       background:
-        radial-gradient(ellipse 14% 48% at 7.5% 32%,
-          rgba(255, 250, 210, 0.95) 0%,
-          rgba(255, 216, 90, 0.55) 50%,
+        radial-gradient(ellipse 11% 44% at 15.5% 32%,
+          rgba(255, 250, 210, 0.92) 0%,
+          rgba(255, 216, 90, 0.52) 52%,
           transparent 85%),
-        radial-gradient(ellipse 19% 46% at 44.5% 30%,
-          rgba(255, 250, 210, 0.98) 0%,
-          rgba(255, 216, 90, 0.62) 52%,
-          transparent 88%),
-        linear-gradient(90deg,
-          transparent 0%,
-          rgba(255, 232, 130, 0.22) 8%,
-          rgba(255, 248, 200, 0.45) 44%,
-          transparent 58%);
+        radial-gradient(ellipse 11% 44% at 45.5% 32%,
+          rgba(255, 250, 210, 0.92) 0%,
+          rgba(255, 216, 90, 0.52) 52%,
+          transparent 85%);
       animation: fx-glyphs-bg 9.6s ease-in-out infinite;
     }
 
-    /* Stage 3: Desert sand, camel, and pyramids */
+    /* 3) Pyramids and camel (kept strictly inside banner-frame) */
     .banner-fx-desert {
       z-index: 4;
       background:
-        radial-gradient(ellipse 38% 36% at 70% 50%,
-          rgba(255, 248, 200, 0.92) 0%,
-          rgba(255, 215, 95, 0.55) 42%,
-          transparent 75%),
-        linear-gradient(112deg,
-          transparent 50%,
-          rgba(255, 226, 120, 0.22) 62%,
-          rgba(255, 253, 228, 0.96) 76%,
-          rgba(255, 210, 85, 0.65) 87%,
-          transparent 98%);
+        radial-gradient(ellipse 26% 32% at 73% 50%,
+          rgba(255, 250, 212, 0.92) 0%,
+          rgba(255, 215, 95, 0.52) 48%,
+          transparent 80%);
       animation: fx-desert-sweep 9.6s ease-in-out infinite;
     }
 
     @keyframes fx-tut-face {
-      0%, 4%    { opacity: 0; transform: scale(0.95); }
-      14%, 24%  { opacity: 1; transform: scale(1.06); }
-      31%, 100% { opacity: 0; transform: scale(0.98); }
+      0%, 4%    { opacity: 0; transform: scale(0.96); }
+      14%, 25%  { opacity: 1; transform: scale(1.04); }
+      32%, 100% { opacity: 0; transform: scale(0.98); }
     }
 
     @keyframes fx-glyphs-bg {
-      0%, 33%   { opacity: 0; transform: translateY(4px); }
-      46%, 58%  { opacity: 1; transform: translateY(-3px); }
-      66%, 100% { opacity: 0; transform: translateY(0px); }
+      0%, 34%   { opacity: 0; transform: translateY(3px); }
+      46%, 58%  { opacity: 1; transform: translateY(-2px); }
+      66%, 100% { opacity: 0; transform: translateY(0); }
     }
 
     @keyframes fx-desert-sweep {
-      0%, 67%   { opacity: 0; transform: translateX(-8%); }
-      79%, 91%  { opacity: 1; transform: translateX(6%); }
-      98%, 100% { opacity: 0; transform: translateX(10%); }
+      0%, 68%   { opacity: 0; transform: scale(0.97); }
+      80%, 91%  { opacity: 1; transform: scale(1.04); }
+      98%, 100% { opacity: 0; transform: scale(1); }
     }
 
     @media (max-width: 768px) {
@@ -616,15 +605,61 @@
     @media (prefers-reduced-motion: reduce) {
       .banner-fx { animation: none !important; opacity: 0.35; }
     }
+
+
+
+    .globe-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(4, 43, 41, 0.9);
+      border-radius: 20px;
+      padding: 4px 12px;
+      color: var(--gold-soft);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .lang-select {
+      background: transparent;
+      color: var(--gold-soft);
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .lang-select option {
+      background: #032625;
+      color: #f5eedb;
+    }
+
+
+    .globe-hint {
+      color: var(--gold-soft);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-brand" id="nav-brand">كنوز توت • مصر التاريخية</div>
     <div class="lang-switch">
-      <button class="lang-btn" data-lang="ar">العربية</button>
-      <button class="lang-btn active" data-lang="en_sg">EN (SG)</button>
-      <button class="lang-btn" data-lang="ms_my">MS (MY)</button>
+      <span class="globe-hint" id="globe-hint">Choose default language: English, Malay, Arabic</span>
+      <label for="lang-globe" class="globe-wrap" aria-label="Language selector">
+        <span aria-hidden="true">🌐</span>
+        <select id="lang-globe" class="lang-select">
+          <option value="en_sg" selected>English (SG)</option>
+          <option value="ms_my">Bahasa Melayu (MY)</option>
+          <option value="ar">العربية</option>
+        </select>
+      </label>
     </div>
   </header>
 
@@ -685,6 +720,7 @@
   <script>
     const UI = {
       ar: {
+        langHint: 'اختر اللغة الافتراضية: English, Malay, Arabic',
         dir: 'rtl',
         navBrand: 'كنوز توت • مصر التاريخية',
         heroLeft: 'كنوز توت',
@@ -727,6 +763,7 @@
         footer: 'كنوز توت • مصر التاريخية — عرض توثيقي للعملات الورقية المصرية الكلاسيكية (1958–1982)'
       },
       en_sg: {
+        langHint: 'Choose default language: English, Malay, Arabic',
         dir: 'ltr',
         navBrand: 'KING TUT • EGYPTIAN TREASURES',
         heroLeft: 'KING TUT',
@@ -769,6 +806,7 @@
         footer: 'KING TUT • EGYPTIAN TREASURES — Curated Archive of Classic Egyptian Banknotes (1958–1982)'
       },
       ms_my: {
+        langHint: 'Pilih bahasa lalai: English, Malay, Arabic',
         dir: 'ltr',
         navBrand: 'RAJA TUT • KHAZANAH MESIR',
         heroLeft: 'RAJA TUT',
@@ -1241,9 +1279,10 @@
       tutToggle.textContent = tutMore.classList.contains('open') ? t.tutMoreClose : t.tutMoreOpen;
       tutMore.innerHTML = t.tutBoxes.map(b => `<div class="spotlight-box"><h4>${b.h}</h4><p>${b.p}</p></div>`).join('');
 
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === currentLang);
-      });
+            const hintEl = document.getElementById('globe-hint');
+      if (hintEl) hintEl.textContent = t.langHint;
+      const globeEl = document.getElementById('lang-globe');
+      if (globeEl) globeEl.value = currentLang;
 
       const filtersEl = document.getElementById('filters');
       filtersEl.innerHTML = t.filters.map(f =>
@@ -1265,7 +1304,8 @@
       const grid = document.getElementById('cards-grid');
       grid.innerHTML = list.map(n => {
         const d = n[currentLang];
-        const imgSrc = `cards/${n.slug}/${n.slug}_${currentLang}.jpg`;
+        const imgLang = currentLang === 'ms_my' ? 'ms_my' : 'en_sg';
+        const imgSrc = `cards/${n.slug}/${n.slug}_${imgLang}.jpg`;
         const serialDisp = currentLang === 'ar' ? n.serialAr : n.serial;
         return `
           <article class="card">
@@ -1315,12 +1355,13 @@
       });
     }
 
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentLang = btn.dataset.lang;
+    const langGlobe = document.getElementById('lang-globe');
+    if (langGlobe) {
+      langGlobe.addEventListener('change', (e) => {
+        currentLang = e.target.value;
         render();
       });
-    });
+    }
 
     document.getElementById('tut-toggle').addEventListener('click', () => {
       const panel = document.getElementById('tut-more');
