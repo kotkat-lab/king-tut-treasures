@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كنوز توت • مصر التاريخية | King Tut • Egyptian Treasures</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>King Tut • Egyptian Banknotes | كنوز توت للعملات المصرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-deep: #022120;
@@ -18,648 +18,351 @@
       --gold-border: rgba(207, 163, 61, 0.45);
       --text-main: #f5eedb;
       --text-muted: #c8be9f;
-      --card-bg: rgba(3, 35, 33, 0.92);
+      --card-bg: rgba(3, 35, 33, 0.94);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       min-height: 100vh;
       background: radial-gradient(ellipse at 50% 0%, var(--bg-light) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
       color: var(--text-main);
-      font-family: 'Cairo', 'Inter', sans-serif;
+      font-family: 'Inter', 'Noto Sans SC', 'Cairo', sans-serif;
       line-height: 1.65;
     }
+    body[dir="rtl"] { font-family: 'Cairo', 'Inter', sans-serif; }
 
-    body[dir="ltr"] {
-      font-family: 'Inter', 'Cairo', sans-serif;
-    }
-
-    /* Top Nav */
+    /* Topbar */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(2, 26, 25, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--gold-border);
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 120;
+      background: rgba(2, 26, 25, 0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gold-border); padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-
     .topbar-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      color: var(--gold);
-      font-size: 16px;
+      display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--gold);
+      font-size: 16px; font-family: 'Cinzel', 'Cairo', serif; letter-spacing: 0.5px;
     }
+    .controls-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .currency-group {
+      display: inline-flex; background: var(--bg-deep); border: 1px solid var(--gold-dim);
+      border-radius: 999px; padding: 2px;
+    }
+    .curr-btn {
+      background: transparent; border: none; color: var(--text-muted); padding: 4px 11px;
+      border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .curr-btn.active { background: linear-gradient(135deg, var(--gold-soft), var(--gold-dim)); color: var(--bg-deep); }
+    .lang-switch { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .globe-hint { color: var(--gold-soft); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+    .globe-wrap {
+      display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--gold-dim);
+      background: rgba(4, 43, 41, 0.92); border-radius: 20px; padding: 4px 12px;
+      color: var(--gold-soft); font-size: 13px; font-weight: 700;
+    }
+    .lang-select { background: transparent; color: var(--gold-soft); border: none; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; outline: none; }
+    .lang-select option { background: #032625; color: #f5eedb; }
+    .cart-trigger {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold-dim)); color: var(--bg-deep);
+      border: none; border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 13px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .cart-badge { background: var(--bg-deep); color: var(--gold-soft); padding: 1px 7px; border-radius: 999px; font-size: 12px; }
 
-    body[dir="ltr"] .topbar-brand {
-      font-family: 'Cinzel', serif;
-      letter-spacing: 0.8px;
-    }
-
-    .lang-switch {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .lang-btn {
-      background: transparent;
-      color: var(--gold-soft);
-      border: 1px solid var(--gold-dim);
-      padding: 6px 14px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 13px;
-      font-family: inherit;
-      transition: all 0.2s ease;
-    }
-
-    .lang-btn.active, .lang-btn:hover {
-      background: var(--gold-dim);
-      color: var(--bg-deep);
-    }
-
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 24px 18px 60px;
-    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 22px 18px 80px; }
 
     /* Hero Banner */
     .hero-banner {
-      position: relative;
-      border: 2px solid var(--gold-dim);
-      border-radius: 16px;
-      padding: 36px 24px 30px;
-      text-align: center;
-      background: radial-gradient(ellipse at 50% 45%, rgba(12, 74, 70, 0.85) 0%, rgba(2, 32, 31, 0.96) 100%);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(230, 196, 92, 0.22);
-      margin-bottom: 24px;
+      position: relative; border: 2px solid var(--gold-dim); border-radius: 16px; padding: 22px;
+      text-align: center; background: radial-gradient(ellipse at 50% 45%, rgba(12, 74, 70, 0.85) 0%, rgba(2, 32, 31, 0.96) 100%);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45); margin-bottom: 18px;
     }
-
-    .hero-brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
+    .banner-frame {
+      position: relative; width: 100%; height: 350px; overflow: hidden;
+      border-radius: 12px; border: 1.5px solid var(--gold); margin-bottom: 16px;
+      box-shadow: 0 0 32px rgba(230, 196, 92, 0.28), 0 14px 32px rgba(0, 0, 0, 0.5);
+      background: #021a19; isolation: isolate;
     }
-
-    .hero-brand-side {
-      font-size: clamp(22px, 3.6vw, 38px);
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 0.5px;
+    .banner-art { display: block; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.06) saturate(1.12); position: relative; z-index: 1; }
+    .banner-fx { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen; will-change: opacity, transform; }
+    .banner-fx-tut {
+      z-index: 2;
+      background: radial-gradient(circle at 29.5% 40%, rgba(255, 254, 238, 1) 0%, rgba(255, 228, 118, 0.92) 7%, rgba(230, 185, 55, 0.45) 14%, transparent 23%);
+      animation: fx-tut-face 9.6s ease-in-out infinite;
     }
-
-    body[dir="ltr"] .hero-brand-side {
-      font-family: 'Cinzel', serif;
-      letter-spacing: 1.5px;
+    .banner-fx-glyphs {
+      z-index: 3;
+      background:
+        radial-gradient(ellipse 11% 44% at 15.5% 32%, rgba(255, 250, 210, 0.92) 0%, rgba(255, 216, 90, 0.52) 52%, transparent 85%),
+        radial-gradient(ellipse 11% 44% at 45.5% 32%, rgba(255, 250, 210, 0.92) 0%, rgba(255, 216, 90, 0.52) 52%, transparent 85%);
+      animation: fx-glyphs-bg 9.6s ease-in-out infinite;
     }
-
-    .horus-eye {
-      width: 72px;
-      height: 52px;
-      flex-shrink: 0;
+    .banner-fx-desert {
+      z-index: 4;
+      background: radial-gradient(ellipse 26% 32% at 73% 50%, rgba(255, 250, 212, 0.92) 0%, rgba(255, 215, 95, 0.52) 48%, transparent 80%);
+      animation: fx-desert-sweep 9.6s ease-in-out infinite;
     }
+    @keyframes fx-tut-face { 0%, 4% { opacity: 0; transform: scale(0.96); } 14%, 25% { opacity: 1; transform: scale(1.04); } 32%, 100% { opacity: 0; transform: scale(0.98); } }
+    @keyframes fx-glyphs-bg { 0%, 34% { opacity: 0; transform: translateY(3px); } 46%, 58% { opacity: 1; transform: translateY(-2px); } 66%, 100% { opacity: 0; transform: translateY(0); } }
+    @keyframes fx-desert-sweep { 0%, 68% { opacity: 0; transform: scale(0.97); } 80%, 91% { opacity: 1; transform: scale(1.04); } 98%, 100% { opacity: 0; transform: scale(1); } }
+    @media (max-width: 768px) { .banner-frame { height: 220px; } }
+    @media (prefers-reduced-motion: reduce) { .banner-fx { animation: none !important; opacity: 0.35; } }
 
-    .hero-subtitle {
-      max-width: 780px;
-      margin: 0 auto 18px;
-      color: var(--text-muted);
-      font-size: 15px;
+    .hero-brand-title { font-family: 'Cinzel', 'Cairo', serif; font-size: clamp(22px, 3.4vw, 34px); font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+    .hero-subtitle { max-width: 820px; margin: 0 auto 12px; color: var(--text-muted); font-size: 14.5px; }
+    .hero-pill { display: inline-block; border: 1px solid var(--gold-border); background: rgba(207, 163, 61, 0.12); color: var(--gold-soft); padding: 5px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+
+    /* Main Mode Tabs: Collection vs Encyclopedia */
+    .main-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+    .main-tab-btn {
+      background: rgba(4, 43, 41, 0.9); color: var(--gold-soft);
+      border: 1.5px solid var(--gold-border); border-radius: 999px;
+      padding: 9px 22px; font-size: 14px; font-weight: 800; font-family: inherit; cursor: pointer;
+      transition: all 0.2s ease;
     }
-
-    .hero-pill {
-      display: inline-block;
-      border: 1px solid var(--gold-border);
-      background: rgba(207, 163, 61, 0.1);
-      color: var(--gold-soft);
-      padding: 6px 18px;
-      border-radius: 30px;
-      font-size: 13px;
-      font-weight: 600;
+    .main-tab-btn.active, .main-tab-btn:hover {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold-dim)); color: var(--bg-deep); border-color: #fff2c2;
     }
 
     /* King Tut Spotlight */
     .spotlight {
-      border: 1px solid var(--gold-border);
-      border-radius: 14px;
-      background: rgba(2, 28, 27, 0.85);
-      padding: 18px 22px;
-      margin-bottom: 26px;
+      border: 1px solid var(--gold-border); border-radius: 14px;
+      background: rgba(2, 28, 27, 0.88); padding: 15px 18px; margin-bottom: 20px;
     }
-
-    .spotlight-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .spotlight-title {
-      color: var(--gold);
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .spotlight-brief {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin-top: 8px;
-    }
-
+    .spotlight-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .spotlight-title { color: var(--gold); font-size: 17px; font-weight: 800; }
     .spotlight-more {
-      display: none;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(207, 163, 61, 0.25);
-      color: var(--text-main);
-      font-size: 14px;
-      display: none;
-      gap: 12px;
+      display: none; margin-top: 14px; padding-top: 14px;
+      border-top: 1px solid rgba(207, 163, 61, 0.25); gap: 12px;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     }
-
-    .spotlight-more.open {
-      display: grid;
-    }
-
+    .spotlight-more.open { display: grid; }
     .spotlight-box {
-      background: rgba(10, 70, 67, 0.35);
-      border: 1px solid rgba(207, 163, 61, 0.25);
-      border-radius: 10px;
-      padding: 12px 14px;
+      background: rgba(10, 70, 67, 0.35); border: 1px solid rgba(207, 163, 61, 0.28);
+      border-radius: 10px; padding: 12px 14px; font-size: 13.5px; line-height: 1.7;
+    }
+    .spotlight-box h4 { color: var(--gold-soft); font-size: 14px; margin-bottom: 5px; }
+    .spotlight-cta-row { grid-column: 1 / -1; text-align: center; padding-top: 6px; }
+
+    /* Toolbar */
+    .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .search-sort-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; flex: 1; }
+    .search-input, .sort-select {
+      background: rgba(2, 28, 27, 0.9); color: var(--text-main);
+      border: 1px solid var(--gold-border); border-radius: 999px;
+      padding: 8px 16px; font-size: 13.5px; font-family: inherit; outline: none;
+    }
+    .search-input { min-width: 220px; flex: 1; max-width: 380px; }
+    .search-input::placeholder { color: var(--text-muted); }
+    .sort-select option { background: #032625; color: #f5eedb; }
+    .rate-pill {
+      font-size: 12.5px; color: var(--gold-soft); background: rgba(2, 28, 27, 0.85);
+      border: 1px solid var(--gold-border); padding: 6px 14px; border-radius: 999px; white-space: nowrap;
     }
 
-    .spotlight-box h4 {
-      color: var(--gold-soft);
-      font-size: 14px;
-      margin-bottom: 4px;
-    }
-
-    /* Filter Chips */
-    .filters {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 24px;
-    }
-
+    .sub-filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
     .chip {
-      background: rgba(4, 43, 41, 0.85);
-      color: var(--gold-soft);
-      border: 1px solid var(--gold-border);
-      padding: 7px 16px;
-      border-radius: 24px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 13px;
-      font-family: inherit;
-      transition: all 0.2s ease;
+      background: rgba(4, 43, 41, 0.88); color: var(--gold-soft); border: 1px solid var(--gold-border);
+      padding: 6px 14px; border-radius: 24px; cursor: pointer; font-weight: 700; font-size: 12.5px; font-family: inherit;
+    }
+    .chip.active, .chip:hover { background: var(--gold-dim); color: var(--bg-deep); }
+
+    .section-heading {
+      color: var(--gold); font-size: 20px; font-weight: 800; margin: 10px 0 10px;
+      padding-bottom: 8px; border-bottom: 1px solid var(--gold-border);
     }
 
-    .chip.active, .chip:hover {
-      background: var(--gold-dim);
-      color: var(--bg-deep);
+    .pricing-note-bar {
+      background: rgba(2, 28, 27, 0.88); border: 1px solid var(--gold-border);
+      border-inline-start: 4px solid var(--gold); border-radius: 10px;
+      padding: 13px 16px; margin: 0 0 20px; font-size: 13.5px; color: var(--text-main);
+      line-height: 1.7; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .pricing-note-bar strong { color: var(--gold-soft); }
+    .pricing-note-bar a { color: #4be884; font-weight: 800; text-decoration: none; direction: ltr; display: inline-block; }
+    .pricing-note-bar a:hover { text-decoration: underline; }
+
+    .grading-cta-btn {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold-dim)); color: var(--bg-deep);
+      border: 1.5px solid #fff2c2; border-radius: 10px; padding: 10px 18px;
+      font-size: 13.5px; font-weight: 800; font-family: inherit; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(230, 196, 92, 0.35);
     }
 
-    /* Grid & Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 22px;
-    }
-
+    /* Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(335px, 1fr)); gap: 20px; }
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--gold-border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      background: var(--card-bg); border: 1px solid var(--gold-border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold);
-    }
-
+    .card:hover { transform: translateY(-3px); border-color: var(--gold); }
     .card-img-wrap {
-      position: relative;
-      cursor: zoom-in;
-      background: #021a19;
-      overflow: hidden;
+      position: relative; cursor: zoom-in; background: #021a19; overflow: hidden;
+      height: 245px; display: flex; align-items: center; justify-content: center;
     }
-
-    .card-img-wrap img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-    }
-
-    .zoom-badge {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(2, 33, 32, 0.9);
-      color: var(--gold-soft);
-      border: 1px solid var(--gold-dim);
-      padding: 5px 14px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      pointer-events: none;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .card-img-wrap:hover .zoom-badge {
-      background: var(--gold-dim);
-      color: var(--bg-deep);
-    }
-
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .fancy-tag {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: linear-gradient(135deg, #f2d77d, #cfa33d);
-      color: #022120;
-      padding: 4px 10px;
-      border-radius: 14px;
-      font-size: 11px;
-      font-weight: 800;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-      pointer-events: none;
+      position: absolute; top: 10px; inset-inline-start: 10px;
+      background: linear-gradient(135deg, #f2d77d, #cfa33d); color: #022120;
+      padding: 4px 10px; border-radius: 14px; font-size: 11px; font-weight: 800;
     }
-
-    body[dir="ltr"] .fancy-tag {
-      right: auto;
-      left: 10px;
+    .zoom-badge {
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+      background: rgba(2, 33, 32, 0.92); color: var(--gold-soft); border: 1px solid var(--gold-dim);
+      padding: 4px 12px; border-radius: 20px; font-size: 11.5px; font-weight: 700; white-space: nowrap;
     }
-
-    .card-body {
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .card-meta-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .card-title {
-      font-size: 16.5px;
-      font-weight: 700;
-      color: #fff6dc;
-      margin-bottom: 8px;
-      line-height: 1.4;
-    }
-
-    .card-short {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
+    .card-body { padding: 15px 17px 17px; display: flex; flex-direction: column; flex: 1; }
+    .card-meta-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+    .card-title { font-size: 16px; font-weight: 700; color: #fff6dc; margin-bottom: 6px; line-height: 1.4; }
+    .card-short { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
     .spec-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 12px;
-      background: rgba(2, 24, 23, 0.65);
-      border: 1px solid rgba(207, 163, 61, 0.22);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      font-size: 12.5px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px;
+      background: rgba(2, 24, 23, 0.65); border: 1px solid rgba(207, 163, 61, 0.22);
+      border-radius: 10px; padding: 9px 11px; margin-bottom: 12px; font-size: 12px;
     }
+    .spec-label { color: var(--text-muted); font-size: 11px; }
+    .spec-val { color: var(--gold-soft); font-weight: 700; }
 
-    .spec-label {
-      color: var(--text-muted);
-      font-size: 11.5px;
+    .story-cta-btn {
+      width: 100%; background: rgba(2, 24, 23, 0.92); color: var(--gold-soft);
+      border: 1.5px solid var(--gold-dim); border-radius: 10px; padding: 9px 12px;
+      font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer;
+      margin-bottom: 12px; transition: all 0.2s ease;
     }
+    .story-cta-btn:hover { background: var(--gold-dim); color: var(--bg-deep); }
 
-    .spec-val {
-      color: var(--gold-soft);
-      font-weight: 700;
-    }
-
-    .details-panel {
-      display: none;
-      margin-bottom: 14px;
-      padding: 12px;
-      border-radius: 10px;
-      background: rgba(10, 70, 67, 0.28);
-      border: 1px solid rgba(207, 163, 61, 0.28);
-      font-size: 13px;
-    }
-
-    .details-panel.open {
-      display: block;
-    }
-
-    .details-item {
-      margin-bottom: 8px;
-    }
-
-    .details-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .details-item strong {
-      color: var(--gold);
-    }
-
-    .card-actions {
-      margin-top: auto;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
-
+    .card-actions { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .price-tag { font-size: 13px; font-weight: 800; color: var(--gold-soft); }
     .btn-outline {
-      background: transparent;
-      color: var(--gold-soft);
-      border: 1px solid var(--gold-dim);
-      padding: 6px 14px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 12.5px;
-      font-weight: 600;
-      font-family: inherit;
-      transition: all 0.2s ease;
+      background: transparent; color: var(--gold-soft); border: 1px solid var(--gold-dim);
+      padding: 6px 12px; border-radius: 18px; cursor: pointer; font-size: 12px; font-weight: 700; font-family: inherit;
+    }
+    .btn-outline:hover { background: rgba(207, 163, 61, 0.16); }
+    .add-btn {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold-dim)); color: var(--bg-deep);
+      border: none; padding: 6px 14px; border-radius: 18px; cursor: pointer; font-size: 12px; font-weight: 800; font-family: inherit;
     }
 
-    .btn-outline:hover {
-      background: var(--gold-dim);
-      color: var(--bg-deep);
+    /* Encyclopedia Tab */
+    .encyclopedia-panel {
+      background: rgba(2, 28, 27, 0.88); border: 1px solid var(--gold-border);
+      border-radius: 16px; padding: 20px; margin-bottom: 20px;
+    }
+    .encyc-search-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+    .encyc-input {
+      flex: 1; min-width: 240px; background: #011716; color: var(--text-main);
+      border: 1.5px solid var(--gold-dim); border-radius: 999px; padding: 10px 18px;
+      font-size: 14px; font-family: inherit; outline: none;
+    }
+    .encyc-card {
+      background: rgba(10, 70, 67, 0.35); border: 1px solid var(--gold-border);
+      border-radius: 14px; padding: 16px 18px; margin-top: 14px;
+    }
+    .encyc-card h3 { color: var(--gold); font-size: 18px; margin-bottom: 8px; }
+    .encyc-card p { font-size: 14px; color: var(--text-main); line-height: 1.8; margin-bottom: 12px; }
+    .related-notes-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); z-index: 400;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-deep); border: 1.5px solid var(--gold-dim); border-radius: 16px;
+      max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto;
+      padding: 20px 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--gold-border); margin-bottom: 14px; }
+    .drawer-header h3 { color: var(--gold); font-size: 18px; }
+    .close-drawer { background: transparent; border: 1px solid var(--gold-dim); color: var(--gold-soft); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 15px; flex-shrink: 0; }
+
+    .story-section {
+      background: rgba(10, 70, 67, 0.28); border: 1px solid rgba(207, 163, 61, 0.28);
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; font-size: 13.5px; line-height: 1.8;
+    }
+    .story-section h4 { color: var(--gold-soft); font-size: 14px; margin-bottom: 4px; }
+    .grade-row { padding: 9px 10px; border-bottom: 1px solid rgba(207, 163, 61, 0.2); font-size: 13.5px; }
+    .grade-row:last-child { border-bottom: none; }
+    .grade-row strong { color: var(--gold-soft); }
+
+    /* Cart Drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68); z-index: 300; display: none; justify-content: flex-end; }
+    .drawer-backdrop.open { display: flex; }
+    .cart-drawer { width: 100%; max-width: 420px; background: var(--bg-deep); border-inline-start: 1px solid var(--gold-dim); height: 100%; display: flex; flex-direction: column; padding: 18px; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+    .cart-item { background: var(--card-bg); border: 1px solid var(--gold-border); border-radius: 10px; padding: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--gold-dim); background: var(--bg-deep); color: var(--gold-soft); font-weight: 800; cursor: pointer; }
+    .drawer-footer { border-top: 1px solid var(--gold-border); padding-top: 12px; }
+    .total-row { display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; color: var(--gold-soft); margin-bottom: 10px; }
+    .whatsapp-btn { width: 100%; background: #25D366; color: #062112; border: none; border-radius: 12px; padding: 12px; font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .whatsapp-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed; bottom: 20px; inset-inline-end: 20px; z-index: 220;
+      background: #25D366; color: #052211; text-decoration: none; font-weight: 800;
+      font-size: 13px; padding: 10px 16px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px; border: 2px solid #fff;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
 
-    .price-note {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    /* Zoom Modal */
-    #zoom-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: rgba(2, 20, 19, 0.96);
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
+    /* Zoom Lightbox */
+    #zoom-modal { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2, 20, 19, 0.96); flex-direction: column; align-items: center; justify-content: center; }
     #zoom-modal.active { display: flex; }
-
-    #zoom-toolbar {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      z-index: 10001;
-      background: #042b29;
-      padding: 8px 14px;
-      border-radius: 30px;
-      border: 1px solid var(--gold-dim);
-      flex-wrap: wrap;
-      justify-content: center;
-      max-width: 95vw;
-    }
-
-    #zoom-toolbar button {
-      background: transparent;
-      color: var(--gold);
-      border: 1px solid var(--gold-dim);
-      padding: 4px 12px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-weight: 700;
-      font-family: inherit;
-      font-size: 13px;
-    }
-
-    #zoom-toolbar button.active, #zoom-toolbar button:hover {
-      background: var(--gold-dim);
-      color: var(--bg-deep);
-    }
-
-    #zoom-stage {
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: none;
-    }
-
-    #zoom-img {
-      max-width: 92vw;
-      max-height: 85vh;
-      object-fit: contain;
-      transition: transform 0.15s ease;
-      user-select: none;
-      cursor: grab;
-    }
-
+    #zoom-toolbar { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10001; background: #042b29; padding: 8px 14px; border-radius: 30px; border: 1px solid var(--gold-dim); flex-wrap: wrap; justify-content: center; }
+    #zoom-toolbar button { background: transparent; color: var(--gold); border: 1px solid var(--gold-dim); padding: 4px 12px; border-radius: 20px; cursor: pointer; font-weight: 700; }
+    #zoom-toolbar button.active, #zoom-toolbar button:hover { background: var(--gold-dim); color: var(--bg-deep); }
+    #zoom-stage { width: 100vw; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; touch-action: none; }
+    #zoom-img { max-width: 92vw; max-height: 84vh; object-fit: contain; transition: transform 0.15s ease; user-select: none; cursor: grab; }
     #zoom-img:active { cursor: grabbing; }
 
-    footer {
-      text-align: center;
-      padding: 28px 16px;
-      color: var(--text-muted);
-      font-size: 13px;
-      border-top: 1px solid rgba(207, 163, 61, 0.25);
-      margin-top: 40px;
+    .empty-msg { grid-column: 1 / -1; text-align: center; padding: 36px 16px; color: var(--text-muted); font-size: 15px; }
+    footer { text-align: center; padding: 24px 16px 82px; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--gold-border); }
+    footer strong { color: var(--gold-soft); }
+
+    .wiki-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(2, 24, 23, 0.92); color: var(--gold-soft);
+      border: 1px solid var(--gold-dim); border-radius: 18px;
+      padding: 6px 14px; font-size: 12px; font-weight: 700;
+      text-decoration: none; font-family: inherit; cursor: pointer;
+      transition: all 0.2s ease;
     }
-}
-
-    .banner-frame {
-      position: relative;
-      width: 100%;
-      height: 360px;
-      overflow: hidden;
-      border-radius: 12px;
-      border: 1.5px solid var(--gold);
-      margin-bottom: 18px;
-      box-shadow: 0 0 32px rgba(230, 196, 92, 0.28), 0 14px 32px rgba(0, 0, 0, 0.5);
-      background: #021a19;
-      isolation: isolate;
-    }
-
-    .banner-art {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: contrast(1.06) saturate(1.12);
-      position: relative;
-      z-index: 1;
-    }
-
-    .banner-fx {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      mix-blend-mode: screen;
-      will-change: opacity, transform;
-    }
-
-    /* 1) Centered directly on King Tut's face (eyes/nose/mask center) */
-    .banner-fx-tut {
-      z-index: 2;
-      background: radial-gradient(
-        circle at 29.5% 40%,
-        rgba(255, 254, 238, 1) 0%,
-        rgba(255, 228, 118, 0.92) 7%,
-        rgba(230, 185, 55, 0.45) 14%,
-        transparent 23%
-      );
-      animation: fx-tut-face 9.6s ease-in-out infinite;
-    }
-
-    /* 2) Hieroglyphic columns flanking King Tut */
-    .banner-fx-glyphs {
-      z-index: 3;
-      background:
-        radial-gradient(ellipse 11% 44% at 15.5% 32%,
-          rgba(255, 250, 210, 0.92) 0%,
-          rgba(255, 216, 90, 0.52) 52%,
-          transparent 85%),
-        radial-gradient(ellipse 11% 44% at 45.5% 32%,
-          rgba(255, 250, 210, 0.92) 0%,
-          rgba(255, 216, 90, 0.52) 52%,
-          transparent 85%);
-      animation: fx-glyphs-bg 9.6s ease-in-out infinite;
-    }
-
-    /* 3) Pyramids and camel (kept strictly inside banner-frame) */
-    .banner-fx-desert {
-      z-index: 4;
-      background:
-        radial-gradient(ellipse 26% 32% at 73% 50%,
-          rgba(255, 250, 212, 0.92) 0%,
-          rgba(255, 215, 95, 0.52) 48%,
-          transparent 80%);
-      animation: fx-desert-sweep 9.6s ease-in-out infinite;
-    }
-
-    @keyframes fx-tut-face {
-      0%, 4%    { opacity: 0; transform: scale(0.96); }
-      14%, 25%  { opacity: 1; transform: scale(1.04); }
-      32%, 100% { opacity: 0; transform: scale(0.98); }
-    }
-
-    @keyframes fx-glyphs-bg {
-      0%, 34%   { opacity: 0; transform: translateY(3px); }
-      46%, 58%  { opacity: 1; transform: translateY(-2px); }
-      66%, 100% { opacity: 0; transform: translateY(0); }
-    }
-
-    @keyframes fx-desert-sweep {
-      0%, 68%   { opacity: 0; transform: scale(0.97); }
-      80%, 91%  { opacity: 1; transform: scale(1.04); }
-      98%, 100% { opacity: 0; transform: scale(1); }
-    }
-
-    @media (max-width: 768px) {
-      .banner-frame { height: 220px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .banner-fx { animation: none !important; opacity: 0.35; }
-    }
-
-
-
-    .globe-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--gold-dim);
-      background: rgba(4, 43, 41, 0.9);
-      border-radius: 20px;
-      padding: 4px 12px;
-      color: var(--gold-soft);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .lang-select {
-      background: transparent;
-      color: var(--gold-soft);
-      border: none;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      outline: none;
-    }
-
-    .lang-select option {
-      background: #032625;
-      color: #f5eedb;
-    }
-
-
-    .globe-hint {
-      color: var(--gold-soft);
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
+    .wiki-btn:hover { background: var(--gold-dim); color: var(--bg-deep); }
+    .wiki-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-brand" id="nav-brand">كنوز توت • مصر التاريخية</div>
-    <div class="lang-switch">
-      <span class="globe-hint" id="globe-hint">Choose default language: English, Malay, Arabic</span>
-      <label for="lang-globe" class="globe-wrap" aria-label="Language selector">
-        <span aria-hidden="true">🌐</span>
-        <select id="lang-globe" class="lang-select">
-          <option value="en_sg" selected>English (SG)</option>
-          <option value="ms_my">Bahasa Melayu (MY)</option>
-          <option value="ar">العربية</option>
-        </select>
-      </label>
+    <div class="topbar-brand" id="nav-brand">𓂀 King Tut • Egyptian Banknotes</div>
+    <div class="controls-bar">
+      <div class="currency-group" role="group" aria-label="Currency Selector">
+        <button class="curr-btn active" data-curr="USD">USD</button>
+        <button class="curr-btn" data-curr="SGD">SGD</button>
+        <button class="curr-btn" data-curr="MYR">MYR</button>
+      </div>
+
+      <div class="lang-switch">
+        <span class="globe-hint" id="globe-hint">Choose your language: English, 中文, Malay, Arabic</span>
+        <label for="lang-globe" class="globe-wrap" aria-label="Language selector">
+          <span aria-hidden="true">🌐</span>
+          <select id="lang-globe" class="lang-select">
+            <option value="en_sg" selected>English (USD)</option>
+            <option value="zh_cn">中文 (简体 / SGD)</option>
+            <option value="ms_my">Bahasa Melayu (MYR)</option>
+            <option value="ar">العربية (USD)</option>
+          </select>
+        </label>
+      </div>
+
+      <button class="cart-trigger" id="openCartBtn">
+        <span>🛒</span>
+        <span id="cartBtnLabel">Cart</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
     </div>
   </header>
 
@@ -671,38 +374,107 @@
         <span class="banner-fx banner-fx-glyphs" aria-hidden="true"></span>
         <span class="banner-fx banner-fx-desert" aria-hidden="true"></span>
       </div>
-<div class="hero-brand-row">
-        <span class="hero-brand-side" id="hero-left">كنوز توت</span>
-        <svg class="horus-eye" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" aria-label="Eye of Horus">
-          <path d="M 10 22 Q 48 2 108 14" stroke="#e6c45c" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-          <path d="M 14 38 Q 52 16 96 34 L 112 32" stroke="#e6c45c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <path d="M 18 38 Q 52 54 94 35" stroke="#e6c45c" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-          <circle cx="55" cy="35" r="10.5" fill="#e6c45c"/>
-          <circle cx="55" cy="35" r="4.2" fill="#02201f"/>
-          <path d="M 55 46 L 55 68" stroke="#e6c45c" stroke-width="5" stroke-linecap="round" fill="none"/>
-          <path d="M 65 45 Q 80 68 96 66 Q 104 65 102 58 Q 100 53 94 56" stroke="#e6c45c" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-        </svg>
-        <span class="hero-brand-side" id="hero-right">مصر التاريخية</span>
-      </div>
-      <p class="hero-subtitle" id="hero-sub">مجموعة شخصية منتقاة من 13 عملة ورقية مصرية تاريخية نادرة (1958–1982) موثّقة بالوصف التفصيلي للوجه والظهر والأرقام المميزة.</p>
-      <div class="hero-pill" id="hero-pill">✦ 13 إصداراً تاريخياً موثقاً • عدسة تكبير عالية الدقة ✦</div>
+      <h1 class="hero-brand-title" id="hero-title">King Tut • Classic Egyptian Banknotes</h1>
+      <p class="hero-subtitle" id="hero-sub"></p>
+      <div class="hero-pill" id="hero-pill"></div>
     </section>
 
-    <section class="spotlight">
-      <div class="spotlight-head">
-        <h2 class="spotlight-title" id="tut-title">من هو الملك توت عنخ آمون؟</h2>
-        <button class="btn-outline" id="tut-toggle">+ اقرأ القصة التاريخية</button>
-      </div>
-      <p class="spotlight-brief" id="tut-brief">فرعون شاب من الأسرة الثامنة عشرة (حكم نحو 1332–1323 ق.م)، أصبح رمزاً عالمياً للحضارة المصرية بعد اكتشاف مقبرته شبه الكاملة في وادي الملوك عام 1922.</p>
-      <div class="spotlight-more" id="tut-more"></div>
-    </section>
+    <div class="main-tabs">
+      <button class="main-tab-btn active" id="tabCollectionBtn">🏛️ Banknote Collection (13)</button>
+      <button class="main-tab-btn" id="tabEncyclopediaBtn">🔎 Encyclopedia — Ask Anything</button>
+    </div>
 
-    <div class="filters" id="filters"></div>
-    <section class="grid" id="cards-grid"></section>
+    <!-- COLLECTION VIEW -->
+    <div id="collectionView">
+      <section class="spotlight">
+        <div class="spotlight-head">
+          <h2 class="spotlight-title" id="tut-title"></h2>
+          <button class="btn-outline" id="tut-toggle"></button>
+        </div>
+        <div class="spotlight-more" id="tut-more"></div>
+      </section>
+
+      <div class="toolbar-row">
+        <div class="search-sort-group">
+          <input type="text" id="searchInput" class="search-input" placeholder="" />
+          <select id="sortSelect" class="sort-select" aria-label="Sort banknotes"></select>
+        </div>
+        <div class="rate-pill" id="rateStatus">Loading live FX rates...</div>
+      </div>
+
+      <div class="sub-filters" id="banknoteFilters"></div>
+
+      <h2 class="section-heading" id="headingBanknotes"></h2>
+
+      <div class="pricing-note-bar">
+        <div id="pricingNoteBar"></div>
+        <button class="grading-cta-btn" id="openGradingBtn"></button>
+      </div>
+
+      <section class="grid" id="notes-grid"></section>
+    </div>
+
+    <!-- ENCYCLOPEDIA VIEW -->
+    <div id="encyclopediaView" style="display:none;">
+      <section class="encyclopedia-panel">
+        <h2 class="section-heading" id="encycHeading" style="margin-top:0;"></h2>
+        <p style="color:var(--text-muted);font-size:13.5px;" id="encycSub"></p>
+        <div class="encyc-search-row">
+          <input type="text" id="encycInput" class="encyc-input" placeholder="" />
+          <button class="add-btn" id="encycClearBtn" style="border-radius:999px;padding:8px 18px;"></button>
+        </div>
+        <div class="sub-filters" id="encycChips" style="justify-content:flex-start;margin-bottom:4px;"></div>
+        <div id="encycResults"></div>
+      </section>
+    </div>
   </main>
 
-  <footer id="footer-text">كنوز توت • مصر التاريخية — عرض توثيقي للعملات الورقية المصرية الكلاسيكية (1958–1982)</footer>
+  <!-- Full Story Modal -->
+  <div class="modal-backdrop" id="storyBackdrop">
+    <div class="modal-box">
+      <div class="drawer-header">
+        <h3 id="storyModalTitle"></h3>
+        <button class="close-drawer" id="closeStoryBtn">✕</button>
+      </div>
+      <div id="storyModalBody"></div>
+    </div>
+  </div>
 
+  <!-- Grading Guide Modal -->
+  <div class="modal-backdrop" id="gradingBackdrop">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="drawer-header">
+        <h3 id="gradingTitle"></h3>
+        <button class="close-drawer" id="closeGradingBtn">✕</button>
+      </div>
+      <div id="gradingContent"></div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <aside class="cart-drawer">
+      <div class="drawer-header">
+        <h3 id="cartTitle"></h3>
+        <button class="close-drawer" id="closeCartBtn">✕</button>
+      </div>
+      <div class="cart-items" id="cartItemsContainer"></div>
+      <div class="drawer-footer">
+        <div class="total-row">
+          <span id="totalLabel"></span>
+          <span id="cartTotal">0</span>
+        </div>
+        <button class="whatsapp-btn" id="checkoutWaBtn" disabled>💬 <span id="waBtnLabel"></span></button>
+      </div>
+    </aside>
+  </div>
+
+  <a class="wa-float" href="https://wa.me/601149522880" target="_blank" rel="noopener">
+    <span>💬</span>
+    <span>+60 11-4952 2880</span>
+  </a>
+
+  <!-- Zoom Lightbox -->
   <div id="zoom-modal">
     <div id="zoom-toolbar">
       <button data-scale="1" class="active">1x</button>
@@ -710,714 +482,1761 @@
       <button data-scale="2">2x</button>
       <button data-scale="3">3x</button>
       <button data-scale="4">4x</button>
-      <button id="zoom-close">✕ إغلاق</button>
+      <button id="zoom-close">✕ Close</button>
     </div>
     <div id="zoom-stage">
       <img id="zoom-img" src="" alt="Zoomed Banknote" />
     </div>
   </div>
 
+  <footer id="footerText"></footer>
+
   <script>
+    const WHATSAPP_NUMBER = "601149522880";
+    const STORAGE_KEY = "king_tut_banknotes_cart_v3";
+
     const UI = {
-      ar: {
-        langHint: 'اختر اللغة الافتراضية: English, Malay, Arabic',
-        dir: 'rtl',
-        navBrand: 'كنوز توت • مصر التاريخية',
-        heroLeft: 'كنوز توت',
-        heroRight: 'مصر التاريخية',
-        heroSub: 'مجموعة شخصية منتقاة من 13 عملة ورقية مصرية تاريخية نادرة (1958–1982) موثّقة بالوصف التفصيلي للوجه والظهر والأرقام المميزة.',
-        heroPill: '✦ 13 إصداراً تاريخياً موثقاً • عدسة تكبير عالية الدقة ✦',
-        tutTitle: 'من هو الملك توت عنخ آمون؟',
-        tutBrief: 'فرعون شاب من الأسرة الثامنة عشرة (حكم نحو 1332–1323 ق.م)، أصبح رمزاً عالمياً للحضارة المصرية بعد اكتشاف مقبرته شبه الكاملة في وادي الملوك عام 1922.',
-        tutMoreOpen: '+ اقرأ القصة التاريخية',
-        tutMoreClose: '− إخفاء التفاصيل',
-        tutBoxes: [
-          { h: 'الحكم والعصر', p: 'تولّى العرش طفلاً في التاسعة من عمره تقريباً في أواخر الأسرة الثامنة عشرة، وأعاد عبادة الإله آمون ومركز طيبة الديني.' },
-          { h: 'اكتشاف المقبرة (1922)', p: 'اكتشف عالم الآثار البريطاني هوارد كارتر مقبرته رقم KV62 بوادي الملوك في الأقصر وبداخلها أكثر من 5,000 قطعة أثرية.' },
-          { h: 'القناع الذهبي', p: 'يُعد قناعه الجنائزي المصنوع من الذهب الخالص والأحجار الكريمة أشهر قطعة أثرية في العالم ورمز الهوية المصرية.' },
-          { h: 'لماذا ظهر على العملات؟', p: 'اختار البنك الأهلي المصري ثم البنك المركزي المصري صورة قناعه على الجنيه و5 و10 جنيهات خلال الخمسينيات والستينيات كرمز للسيادة والتراث.' }
-        ],
-        filters: [
-          { id: 'all', label: 'الكل (13)' },
-          { id: '50pt', label: '50 قرشاً' },
-          { id: '1egp', label: '1 جنيه' },
-          { id: '5egp', label: '5 جنيهات' },
-          { id: '10egp', label: '10 جنيهات' },
-          { id: '20egp', label: '20 جنيهاً' },
-          { id: 'fancy', label: '★ أرقام مميزة' }
-        ],
-        zoomBadge: '🔍 اضغط للتكبير وفحص التفاصيل',
-        fancyBadge: '★ رقم مميز',
-        lblSerial: 'رقم الورقة',
-        lblDate: 'تاريخ الإصدار',
-        lblSize: 'المقاس التقريبي',
-        lblIssuer: 'جهة الإصدار',
-        lblObv: 'الوجه:',
-        lblRev: 'الظهر:',
-        lblHist: 'القصة التاريخية:',
-        lblSerialNote: 'ملاحظة الرقم:',
-        moreBtn: '+ تفاصيل أكثر',
-        lessBtn: '− إخفاء التفاصيل',
-        priceReq: 'السعر عند الطلب',
-        closeZoom: '✕ إغلاق',
-        footer: 'كنوز توت • مصر التاريخية — عرض توثيقي للعملات الورقية المصرية الكلاسيكية (1958–1982)'
-      },
       en_sg: {
-        langHint: 'Choose default language: English, Malay, Arabic',
-        dir: 'ltr',
-        navBrand: 'KING TUT • EGYPTIAN TREASURES',
-        heroLeft: 'KING TUT',
-        heroRight: 'EGYPTIAN TREASURES',
-        heroSub: 'A curated personal collection of 13 classic Egyptian banknotes (1958–1982) featuring detailed obverse/reverse guides and collector serial highlights.',
-        heroPill: '✦ 13 Documented Historical Issues • HD Magnifier ✦',
-        tutTitle: 'Who Was King Tutankhamun?',
-        tutBrief: 'A young pharaoh of Egypt’s 18th Dynasty (reigned c. 1332–1323 BCE) who became the most famous icon of ancient Egypt after tomb KV62 was discovered in 1922.',
-        tutMoreOpen: '+ Read Historical Story',
-        tutMoreClose: '− Hide Story',
+        dir: "ltr",
+        navBrand: "𓂀 King Tut • Egyptian Banknotes",
+        langHint: "Choose your language: English, 中文, Malay, Arabic",
+        heroTitle: "King Tut • Classic Egyptian Banknotes",
+        heroSub: "A specialized digital museum & archive of 13 authentic vintage Egyptian banknotes (1958–1982) featuring HD inspection zoom and rich historical stories.",
+        heroPill: "✦ 13 Vintage Issues (1958–1982) • HD 4x Magnifier ✦",
+        tabCollection: "🏛️ Banknote Collection (13)",
+        tabEncyclopedia: "🔎 Encyclopedia — Ask Anything",
+        tutTitle: "Who Was King Tutankhamun? (The Golden Boy King)",
+        tutOpen: "+ Read Full Historical Story",
+        tutClose: "− Hide Story",
+        tutShowNotesBtn: "Show All King Tut Banknotes in Collection →",
         tutBoxes: [
-          { h: 'Reign & Dynasty', p: 'Tutankhamun ascended the throne around age nine during the late 18th Dynasty and restored the traditional worship of Amun at Thebes.' },
-          { h: '1922 Tomb Discovery', p: 'Archaeologist Howard Carter uncovered tomb KV62 in the Valley of the Kings, preserving over 5,000 remarkably intact artifacts.' },
-          { h: 'The Golden Mask', p: 'His solid gold funerary mask inlaid with lapis lazuli and semi-precious stones stands as one of the world’s greatest treasures.' },
-          { h: 'On Egyptian Banknotes', p: 'Both the National Bank of Egypt and Central Bank of Egypt featured his royal portrait on classic 1, 5, and 10 Pound notes in the 1950s–1960s.' }
+          { h: "The Boy King Who Restored Balance", p: "Tutankhamun ascended the throne around age 9 during a turbulent period following Akhenaten's reign. He restored the traditional religious center at Thebes and the worship of Amun, ruling roughly 10 years before dying around age 19." },
+          { h: "The 1922 Discovery (KV62)", p: "After years of searching the Valley of the Kings, British archaeologist Howard Carter uncovered the hidden steps of tomb KV62 in November 1922—the most intact royal tomb ever found, holding over 5,000 artifacts." },
+          { h: "The Solid Gold Mask", p: "Crafted from over 10 kg of solid gold inlaid with lapis lazuli, turquoise, and carnelian, his funerary mask bears protective spells for the afterlife and remains one of humanity's most recognizable icons." },
+          { h: "Why He Appears on Banknotes", p: "Inspired by global fascination with his tomb, Egypt featured Tutankhamun's royal portrait on classic 1, 5, and 10 Pound notes during the 1950s and 1960s as an emblem of heritage and sovereignty." }
         ],
+        searchPlaceholder: "Search by year, serial, or title...",
+        sortOptions: [
+          { v: "default", l: "Sort: Featured" },
+          { v: "year_asc", l: "Sort: Oldest (1958 → 1982)" },
+          { v: "year_desc", l: "Sort: Newest (1982 → 1958)" }
+        ],
+        headingBanknotes: "Egyptian Banknotes (1958–1982)",
+        pricingNoteHtml: '✦ <strong>Pricing Note:</strong> Prices vary based on each note’s condition (<strong>UNC</strong>, <strong>AU</strong>, <strong>XF</strong>, <strong>VF</strong>) and special/fancy serial numbers. Interested? Contact our agent in Malaysia: <a href="https://wa.me/601149522880" target="_blank" rel="noopener">+60 11-4952 2880</a>',
+        gradingBtn: "★ Open Grading Guide — Understand Conditions (UNC / AU / XF / VF)",
+        gradingTitle: "Banknote Condition Guide",
+        grades: [
+          { code: "UNC (Uncirculated)", desc: "Crisp, brand-new condition with sharp corners and no folds or handling marks." },
+          { code: "AU (About Uncirculated)", desc: "Almost new with minimal signs of handling, such as a very faint fold or corner touch." },
+          { code: "XF (Extremely Fine)", desc: "Clean, attractive note with light creases or minor circulation signs." },
+          { code: "VF (Very Fine)", desc: "Moderately circulated with visible folds, but intact paper and clear printing." }
+        ],
+        storyBtn: "📜 Open Full Story — Front & Back History",
+        lblModalObv: "Front (Obverse) Story & Design",
+        lblModalRev: "Back (Reverse) Story & Symbolism",
+        lblModalHist: "Historical Context",
+        lblModalSn: "Serial Number Analysis",
+        priceOnReq: "Price on Request",
+        cartBtn: "Cart",
+        cartTitle: "Your Selected Notes",
+        totalLabel: "Selected Items",
+        waBtn: "Inquire / Order via WhatsApp",
+        emptyCart: "Your cart is currently empty.",
+        addToCart: "Add to Cart",
+        zoomBadge: "🔍 Tap to Zoom",
+        fancyBadge: "★ Fancy Serial",
+        lblSerial: "Serial",
+        lblDate: "Issue Date",
+        lblSize: "Size",
+        lblIssuer: "Issuer",
+        closeZoom: "✕ Close",
+        noResults: "No banknotes match your search or filter.",
+        rateLive: "Live FX (Base SGD)",
+        rateFallback: "Approx. FX (Base SGD)",
+        waIntro: "Hello! I am interested in these vintage Egyptian banknotes:",
+        waPriceNote: "Please advise availability & price based on condition and serial.",
+        encycHeading: "Interactive Banknote Encyclopedia",
+        encycSub: "Search any figure, pharaoh, or monument (e.g. Ramesses, Al-Azhar, Abu Simbel, Qaitbay, Ibn Tulun) to read its history and see the matching banknotes in this collection.",
+        encycPlaceholder: "Type a name or monument (e.g. Ramesses, Al-Azhar)...",
+        encycClear: "Show All",
+        encycRelated: "Featured on these notes:",
+        encycNoMatch: "No encyclopedia entries match your search.",
+        wikiLabel: "📖 Read & View Photos on Wikipedia",
+        wikiLinksTitle: "Explore More & View Real Photos on Wikipedia:",
+        footerHtml: '<strong>King Tut • Egyptian Banknotes</strong> — Authentic vintage Egyptian currency. Use the HD magnifier to inspect front, back &amp; serials before ordering. Malaysia Agent WhatsApp: <strong>+60 11-4952 2880</strong>',
         filters: [
-          { id: 'all', label: 'All (13)' },
-          { id: '50pt', label: '50 Piastres' },
-          { id: '1egp', label: '1 Pound' },
-          { id: '5egp', label: '5 Pounds' },
-          { id: '10egp', label: '10 Pounds' },
-          { id: '20egp', label: '20 Pounds' },
-          { id: 'fancy', label: '★ Fancy Serials' }
-        ],
-        zoomBadge: '🔍 Tap to Zoom & Inspect Details',
-        fancyBadge: '★ Fancy Serial',
-        lblSerial: 'Serial Number',
-        lblDate: 'Issue Date',
-        lblSize: 'Approx. Size',
-        lblIssuer: 'Issuer',
-        lblObv: 'Obverse:',
-        lblRev: 'Reverse:',
-        lblHist: 'Historical Note:',
-        lblSerialNote: 'Serial Highlight:',
-        moreBtn: '+ More Details',
-        lessBtn: '− Less Details',
-        priceReq: 'Price on Request',
-        closeZoom: '✕ Close',
-        footer: 'KING TUT • EGYPTIAN TREASURES — Curated Archive of Classic Egyptian Banknotes (1958–1982)'
+          { id: "all", label: "All (13)" }, { id: "50pt", label: "50 Piastres" }, { id: "1egp", label: "1 Pound" },
+          { id: "5egp", label: "5 Pounds" }, { id: "10egp", label: "10 Pounds" }, { id: "20egp", label: "20 Pounds" },
+          { id: "fancy", label: "★ Fancy Serials" }, { id: "tut", label: "King Tut Notes" }
+        ]
       },
       ms_my: {
-        langHint: 'Pilih bahasa lalai: English, Malay, Arabic',
-        dir: 'ltr',
-        navBrand: 'RAJA TUT • KHAZANAH MESIR',
-        heroLeft: 'RAJA TUT',
-        heroRight: 'KHAZANAH MESIR',
-        heroSub: 'Koleksi peribadi terpilih 13 wang kertas klasik Mesir yang nadir (1958–1982) lengkap dengan penerangan terperinci depan/belakang dan nombor siri istimewa.',
-        heroPill: '✦ 13 Keluaran Sejarah Berdokumen • Kanta Pembesar HD ✦',
-        tutTitle: 'Siapakah Raja Tutankhamun?',
-        tutBrief: 'Firaun muda Dinasti ke-18 (memerintah sekitar 1332–1323 SM) yang menjadi simbol utama tamadun Mesir Purba selepas penemuan makam KV62 pada tahun 1922.',
-        tutMoreOpen: '+ Baca Kisah Sejarah',
-        tutMoreClose: '− Tutup Kisah',
+        dir: "ltr",
+        navBrand: "𓂀 Raja Tut • Wang Kertas Mesir",
+        langHint: "Pilih bahasa anda: English, 中文, Malay, Arabic",
+        heroTitle: "Raja Tut • Wang Kertas Klasik Mesir",
+        heroSub: "Muzium digital & arkib khusus 13 wang kertas klasik Mesir yang tulen (1958–1982) lengkap dengan zum HD dan kisah sejarah mendalam.",
+        heroPill: "✦ 13 Keluaran Klasik (1958–1982) • Kanta Pembesar HD 4x ✦",
+        tabCollection: "🏛️ Koleksi Wang Kertas (13)",
+        tabEncyclopedia: "🔎 Ensiklopedia — Tanya Apa Sahaja",
+        tutTitle: "Siapakah Raja Tutankhamun? (Raja Emas)",
+        tutOpen: "+ Baca Kisah Sejarah Penuh",
+        tutClose: "− Tutup Kisah",
+        tutShowNotesBtn: "Lihat Semua Wang Kertas Raja Tut →",
         tutBoxes: [
-          { h: 'Pemerintahan', p: 'Menaiki takhta sekitar usia sembilan tahun pada penghujung Dinasti ke-18 dan memulihkan pusat keagamaan tradisional di Thebes.' },
-          { h: 'Penemuan 1922', p: 'Ahli arkeologi Howard Carter menemui makam KV62 di Lembah Raja-Raja dengan lebih 5,000 artifak yang terpelihara baik.' },
-          { h: 'Topeng Emas', p: 'Topeng pengebumian emas tulen miliknya merupakan antara khazanah arkeologi paling terkenal di dunia.' },
-          { h: 'Pada Wang Kertas', p: 'Bank Negara Mesir dan Bank Pusat Mesir menampilkan potret dirajanya pada wang kertas 1, 5, dan 10 Paun sekitar 1950-an hingga 1960-an.' }
+          { h: "Raja Muda Pengembali Kestabilan", p: "Menaiki takhta sekitar usia 9 tahun selepas era Akhenaten, memulihkan Thebes dan pemujaan Amun selama kira-kira 10 tahun pemerintahan." },
+          { h: "Penemuan 1922 (KV62)", p: "Howard Carter menemui tangga tersembunyi makam KV62 pada November 1922 di Lembah Raja-Raja dengan lebih 5,000 artifak hampir utuh." },
+          { h: "Topeng Emas Tulen", p: "Dihasilkan daripada lebih 10 kg emas tulen bertatahkan batu permata, topeng pengebumian ini menjadi simbol utama tamadun Mesir Purba." },
+          { h: "Pada Wang Kertas Mesir", p: "Menarik perhatian dunia, Mesir menampilkan potret beliau pada wang kertas klasik 1, 5 dan 10 Paun pada era 1950-an dan 1960-an." }
         ],
+        searchPlaceholder: "Cari tahun, nombor siri, atau tajuk...",
+        sortOptions: [
+          { v: "default", l: "Susun: Pilihan Utama" },
+          { v: "year_asc", l: "Susun: Paling Lama (1958 → 1982)" },
+          { v: "year_desc", l: "Susun: Paling Baru (1982 → 1958)" }
+        ],
+        headingBanknotes: "Wang Kertas Mesir (1958–1982)",
+        pricingNoteHtml: '✦ <strong>Nota Harga:</strong> Harga berbeza mengikut keadaan wang kertas (<strong>UNC</strong>, <strong>AU</strong>, <strong>XF</strong>, <strong>VF</strong>) dan nombor siri istimewa. Berminat? Hubungi ejen kami di Malaysia: <a href="https://wa.me/601149522880" target="_blank" rel="noopener">+60 11-4952 2880</a>',
+        gradingBtn: "★ Buka Panduan Gred — Fahami Keadaan (UNC / AU / XF / VF)",
+        gradingTitle: "Panduan Gred / Keadaan Wang Kertas",
+        grades: [
+          { code: "UNC (Uncirculated)", desc: "Seperti baharu, kertas rangup, bucu tajam tanpa lipatan atau kesan penggunaan." },
+          { code: "AU (About Uncirculated)", desc: "Hampir baharu dengan kesan edaran yang sangat minimum." },
+          { code: "XF (Extremely Fine)", desc: "Bersih dan menarik dengan hanya kesan lipatan halus." },
+          { code: "VF (Very Fine)", desc: "Telah diedarkan sederhana, ada lipatan jelas tetapi cetakan masih terang." }
+        ],
+        storyBtn: "📜 Buka Kisah Penuh — Sejarah Depan & Belakang",
+        lblModalObv: "Kisah & Reka Bentuk Depan",
+        lblModalRev: "Kisah & Simbolisme Belakang",
+        lblModalHist: "Konteks Sejarah",
+        lblModalSn: "Analisis Nombor Siri",
+        priceOnReq: "Harga Atas Permintaan",
+        cartBtn: "Troli",
+        cartTitle: "Pilihan Anda",
+        totalLabel: "Bilangan Item",
+        waBtn: "Tanya / Pesan melalui WhatsApp",
+        emptyCart: "Troli anda masih kosong.",
+        addToCart: "Tambah ke Troli",
+        zoomBadge: "🔍 Ketik untuk Zum",
+        fancyBadge: "★ Siri Istimewa",
+        lblSerial: "No. Siri",
+        lblDate: "Tarikh",
+        lblSize: "Saiz",
+        lblIssuer: "Pengeluar",
+        closeZoom: "✕ Tutup",
+        noResults: "Tiada wang kertas sepadan dengan carian anda.",
+        rateLive: "Kadar Tukaran Semasa (Asas SGD)",
+        rateFallback: "Anggaran Tukaran (Asas SGD)",
+        waIntro: "Salam! Saya berminat dengan wang kertas klasik Mesir ini:",
+        waPriceNote: "Sila maklumkan ketersediaan & harga mengikut keadaan serta nombor siri.",
+        encycHeading: "Ensiklopedia Interaktif Wang Kertas",
+        encycSub: "Cari mana-mana tokoh, firaun atau monumen (cth: Ramses, Al-Azhar, Abu Simbel, Qaitbay) untuk membaca sejarahnya dan melihat wang kertas berkaitan.",
+        encycPlaceholder: "Taip nama tokoh atau monumen...",
+        encycClear: "Papar Semua",
+        encycRelated: "Terdapat pada wang kertas ini:",
+        encycNoMatch: "Tiada entri ensiklopedia sepadan.",
+        wikiLabel: "📖 Baca & Lihat Foto di Wikipedia",
+        wikiLinksTitle: "Ketahui Lebih Lanjut & Lihat Foto di Wikipedia:",
+        footerHtml: '<strong>Raja Tut • Wang Kertas Mesir</strong> — Koleksi wang kertas klasik Mesir tulen. Gunakan kanta HD untuk semak depan, belakang &amp; siri. WhatsApp Ejen Malaysia: <strong>+60 11-4952 2880</strong>',
         filters: [
-          { id: 'all', label: 'Semua (13)' },
-          { id: '50pt', label: '50 Piastres' },
-          { id: '1egp', label: '1 Paun' },
-          { id: '5egp', label: '5 Paun' },
-          { id: '10egp', label: '10 Paun' },
-          { id: '20egp', label: '20 Paun' },
-          { id: 'fancy', label: '★ Siri Istimewa' }
+          { id: "all", label: "Semua (13)" }, { id: "50pt", label: "50 Piastres" }, { id: "1egp", label: "1 Paun" },
+          { id: "5egp", label: "5 Paun" }, { id: "10egp", label: "10 Paun" }, { id: "20egp", label: "20 Paun" },
+          { id: "fancy", label: "★ Siri Istimewa" }, { id: "tut", label: "Wang Kertas Raja Tut" }
+        ]
+      },
+      ar: {
+        dir: "rtl",
+        navBrand: "𓂀 كنوز توت • العملات الورقية المصرية",
+        langHint: "اختر لغتك: English, 中文, Malay, Arabic",
+        heroTitle: "كنوز توت • العملات الورقية المصرية الكلاسيكية",
+        heroSub: "متحف رقمي وأرشيف متخصص لـ ١٣ عملة ورقية مصرية كلاسيكية أصلية (١٩٥٨–١٩٨٢) مع عدسة فحص عالية الدقة وقصص تاريخية وافية لكل ورقة.",
+        heroPill: "✦ ١٣ إصداراً تاريخياً (١٩٥٨–١٩٨٢) • عدسة تكبير 4x ✦",
+        tabCollection: "🏛️ معرض العملات (١٣)",
+        tabEncyclopedia: "🔎 موسوعة العملات — اسأل عن أي شخصية أو أثر",
+        tutTitle: "من هو الملك توت عنخ آمون؟ (الفرعون الذهبي)",
+        tutOpen: "+ اقرأ القصة التاريخية الكاملة",
+        tutClose: "− إخفاء القصة",
+        tutShowNotesBtn: "اعرض كل عملات توت عنخ آمون في المجموعة ←",
+        tutBoxes: [
+          { h: "الطفل الذي أعاد التوازن لمصر", p: "تولّى الحكم وعمره نحو 9 سنوات وسط فترة مضطربة بعد عهد أخناتون، فأعاد العاصمة الدينية إلى طيبة وعبادة آمون، وحكم قرابة 10 سنوات قبل رحيله في سن 19 تقريباً." },
+          { h: "سرّ اكتشاف المقبرة (KV62) عام 1922", p: "بعد سنوات من البحث الشاق في وادي الملوك، عثر عالم الآثار هوارد كارتر على الدرج المخفي للمقبرة KV62 التي نجت من النهب شبه كاملة بأكثر من 5,000 قطعة أثرية." },
+          { h: "القناع الذهبي (تحفة العالم)", p: "صُنع من أكثر من 10 كجم من الذهب الخالص ورُصّع باللازورد والفيروز والعقيق، وحمل تعاويذ حماية للملك في العالم الآخر وأصبح أشهر أيقونة أثرية في العالم." },
+          { h: "لماذا ظهر على العملات المصرية؟", p: "مع الانبهار العالمي باكتشاف مقبرته، اختارته مصر في الخمسينيات والستينيات (البنك الأهلي ثم المركزي) ليكون رمزاً للتراث والسيادة على فئات 1 و5 و10 جنيهات." }
         ],
-        zoomBadge: '🔍 Ketik untuk Zum & Lihat Butiran',
-        fancyBadge: '★ Siri Istimewa',
-        lblSerial: 'Nombor Siri',
-        lblDate: 'Tarikh Keluaran',
-        lblSize: 'Saiz Anggaran',
-        lblIssuer: 'Pengeluar',
-        lblObv: 'Bahagian Depan:',
-        lblRev: 'Bahagian Belakang:',
-        lblHist: 'Nota Sejarah:',
-        lblSerialNote: 'Catatan Siri:',
-        moreBtn: '+ Butiran Lanjut',
-        lessBtn: '− Tutup Butiran',
-        priceReq: 'Harga Atas Permintaan',
-        closeZoom: '✕ Tutup',
-        footer: 'RAJA TUT • KHAZANAH MESIR — Arkib Koleksi Wang Kertas Klasik Mesir (1958–1982)'
+        searchPlaceholder: "ابحث بالسنة أو السيريال أو الاسم...",
+        sortOptions: [
+          { v: "default", l: "الترتيب: المختارة" },
+          { v: "year_asc", l: "الترتيب: الأقدم (1958 ← 1982)" },
+          { v: "year_desc", l: "الترتيب: الأحدث (1982 ← 1958)" }
+        ],
+        headingBanknotes: "العملات الورقية المصرية (١٩٥٨–١٩٨٢)",
+        pricingNoteHtml: '✦ <strong>ملاحظة الأسعار:</strong> تختلف الأسعار من ورقة لأخرى حسب حالتها (<strong>UNC</strong>، <strong>AU</strong>، <strong>XF</strong>، <strong>VF</strong>) وحسب تميّز الرقم التسلسلي (السيريال). لو مهتم بالشراء أو الاستفسار تواصل مع وكيلنا في ماليزيا: <a href="https://wa.me/601149522880" target="_blank" rel="noopener">+60 11-4952 2880</a>',
+        gradingBtn: "★ افتح دليل الحالات — افهم تقييم العملة (UNC / AU / XF / VF)",
+        gradingTitle: "دليل تقييم حالة العملة الورقية",
+        grades: [
+          { code: "UNC (أنصر / جديدة)", desc: "ورقة جديدة تماماً بأركان حادة وورق متماسك بدون أي ثنيات أو آثار تداول." },
+          { code: "AU (شبه أنصر)", desc: "شبه جديدة مع أثر خفيف جداً للتداول أو ثنية غير واضحة." },
+          { code: "XF (ممتازة جداً)", desc: "ورقة نظيفة وجميلة بها ثنيات خفيفة واضحة عند الفحص." },
+          { code: "VF (جيدة جداً)", desc: "متداولة بشكل متوسط مع ثنيات واضحة، لكنها سليمة الطباعة والتفاصيل." }
+        ],
+        storyBtn: "📜 افتح القصة الكاملة — تاريخ الوجه والظهر",
+        lblModalObv: "قصة وتصميم الوجه (Obverse)",
+        lblModalRev: "قصة ورموز الظهر (Reverse)",
+        lblModalHist: "السياق التاريخي للإصدار",
+        lblModalSn: "تحليل الرقم التسلسلي (السيريال)",
+        priceOnReq: "السعر عند الطلب",
+        cartBtn: "السلة",
+        cartTitle: "العملات المختارة",
+        totalLabel: "عدد العملات المختارة",
+        waBtn: "استفسر / اطلب عبر واتساب",
+        emptyCart: "سلة الاختيارات فارغة حالياً.",
+        addToCart: "أضف للسلة",
+        zoomBadge: "🔍 اضغط للتكبير",
+        fancyBadge: "★ رقم مميز",
+        lblSerial: "الرقم التسلسلي",
+        lblDate: "التاريخ",
+        lblSize: "المقاس",
+        lblIssuer: "الجهة",
+        closeZoom: "✕ إغلاق",
+        noResults: "لا توجد عملات تطابق البحث أو الفلتر الحالي.",
+        rateLive: "سعر الصرف المباشر (الأساس SGD)",
+        rateFallback: "سعر الصرف التقريبي (الأساس SGD)",
+        waIntro: "مرحباً! أنا مهتم بالعملات الورقية المصرية التالية:",
+        waPriceNote: "برجاء إفادتي بالتوافر والسعر حسب الحالة والرقم التسلسلي.",
+        encycHeading: "موسوعة العملات التفاعلية",
+        encycSub: "ابحث عن أي شخصية أو فرعون أو معلم أثري (مثل: رمسيس، الأزهر، أبو سمبل، قايتباي، ابن طولون، حابي) لقراءة قصته التاريخية ورؤية العملات المرتبطة به في المجموعة.",
+        encycPlaceholder: "اكتب اسم شخصية أو معلم أثري...",
+        encycClear: "عرض الكل",
+        encycRelated: "موجود في العملات التالية:",
+        encycNoMatch: "لا توجد نتائج تطابق بحثك في الموسوعة.",
+        wikiLabel: "📖 اقرأ وشاهد الصور على ويكيبيديا",
+        wikiLinksTitle: "استكشف المزيد وشاهد الصور الحقيقية على ويكيبيديا:",
+        footerHtml: '<strong>كنوز توت • العملات الورقية المصرية</strong> — عملات مصرية تاريخية أصلية. استخدم عدسة التكبير لفحص الوجه والظهر والسيريال قبل الطلب. واتساب الوكيل في ماليزيا: <strong>+60 11-4952 2880</strong>',
+        filters: [
+          { id: "all", label: "الكل (١٣)" }, { id: "50pt", label: "٥٠ قرشاً" }, { id: "1egp", label: "١ جنيه" },
+          { id: "5egp", label: "٥ جنيهات" }, { id: "10egp", label: "١٠ جنيهات" }, { id: "20egp", label: "٢٠ جنيهاً" },
+          { id: "fancy", label: "★ أرقام مميزة" }, { id: "tut", label: "عملات توت عنخ آمون" }
+        ]
+      },
+      zh_cn: {
+        dir: "ltr",
+        navBrand: "𓂀 图坦卡蒙 • 埃及经典纸币",
+        langHint: "选择语言: English, 中文, Malay, Arabic",
+        heroTitle: "图坦卡蒙 • 埃及经典历史纸币",
+        heroSub: "专为新加坡及马来西亚藏家打造的数字博物馆与档案，收录 13 张真实古董埃及纸币（1958–1982），配有高清 4 倍放大镜及完整历史故事。",
+        heroPill: "✦ 13 版经典历史纸币 (1958–1982) • 高清 4x 放大检视 ✦",
+        tabCollection: "🏛️ 纸币珍藏馆 (13)",
+        tabEncyclopedia: "🔎 纸币百科 — 随时查询",
+        tutTitle: "图坦卡蒙是谁？（黄金少年法老）",
+        tutOpen: "+ 阅读完整历史故事",
+        tutClose: "− 收起故事",
+        tutShowNotesBtn: "查看馆内所有图坦卡蒙纸币 →",
+        tutBoxes: [
+          { h: "重塑秩序的少年法老", p: "图坦卡蒙约在 9 岁时于埃赫那吞动荡时期后登基，将宗教中心迁回底比斯并恢复阿蒙神信仰。他在位约 10 年，年仅 19 岁左右便英年早逝。" },
+          { h: "1922 年惊世发现 (KV62)", p: "英国考古学家霍华德·卡特在帝王谷苦寻多年后，于 1922 年 11 月发现了 KV62 陵墓——史上保存最完好的皇家陵墓，出土超过 5,000 件珍贵文物。" },
+          { h: "纯金殡葬面具", p: "面具由超过 10 公斤纯金打造，镶嵌青金石、绿松石与红玉髓，刻有护佑来世的铭文，至今仍是人类文明最具代表性的瑰宝之一。" },
+          { h: "为何登上埃及纸币", p: "受全球陵墓热潮影响，埃及于 1950 至 1960 年代在经典的 1、5、10 埃镑纸币上印制其皇家肖像，作为历史传承与国家主权的象征。" }
+        ],
+        searchPlaceholder: "搜索年份、冠字号码或名称...",
+        sortOptions: [
+          { v: "default", l: "排序: 精选推荐" },
+          { v: "year_asc", l: "排序: 年份从早到晚 (1958 → 1982)" },
+          { v: "year_desc", l: "排序: 年份从晚到早 (1982 → 1958)" }
+        ],
+        headingBanknotes: "埃及经典纸币 (1958–1982)",
+        pricingNoteHtml: '✦ <strong>价格说明：</strong>价格依每张纸币的品相等级（<strong>UNC</strong>、<strong>AU</strong>、<strong>XF</strong>、<strong>VF</strong>）及特殊/吉祥冠字号码而定。如有兴趣请联系马来西亚代理：<a href="https://wa.me/601149522880" target="_blank" rel="noopener">+60 11-4952 2880</a>',
+        gradingBtn: "★ 打开品相评级指南 — 了解品相等级 (UNC / AU / XF / VF)",
+        gradingTitle: "纸币品相评级指南",
+        grades: [
+          { code: "UNC (全新未流通)", desc: "纸张挺括如新，四角尖锐，无任何折痕或流通痕迹。" },
+          { code: "AU (近全新)", desc: "接近全新状态，仅有极轻微的翻阅或极淡折痕。" },
+          { code: "XF (极美品)", desc: "票面干净美观，带有轻微折痕或少量流通痕迹。" },
+          { code: "VF (优美品)", desc: "中度流通，有明显折痕，但纸张完整、印刷清晰。" }
+        ],
+        storyBtn: "📜 打开完整故事 — 正背面历史详解",
+        lblModalObv: "正面 (Obverse) 设计与故事",
+        lblModalRev: "背面 (Reverse) 象征与故事",
+        lblModalHist: "发行历史背景",
+        lblModalSn: "冠字号码鉴赏",
+        priceOnReq: "询价 (Price on Request)",
+        cartBtn: "选单",
+        cartTitle: "您已选择的纸币",
+        totalLabel: "已选数量",
+        waBtn: "通过 WhatsApp 询价 / 订购",
+        emptyCart: "您的选单目前为空。",
+        addToCart: "加入选单",
+        zoomBadge: "🔍 点击放大检视",
+        fancyBadge: "★ 吉祥靓号",
+        lblSerial: "冠字号码",
+        lblDate: "发行日期",
+        lblSize: "尺寸",
+        lblIssuer: "发行机构",
+        closeZoom: "✕ 关闭",
+        noResults: "没有找到符合条件的纸币。",
+        rateLive: "实时汇率 (基准 SGD)",
+        rateFallback: "参考汇率 (基准 SGD)",
+        waIntro: "您好！我对以下埃及经典古董纸币感兴趣：",
+        waPriceNote: "请告知是否有货，并根据品相与号码提供报价（SGD）。",
+        encycHeading: "互动纸币历史百科",
+        encycSub: "搜索任意法老、人物或历史建筑（例如：拉美西斯、爱资哈尔、阿布辛贝、盖特贝、伊本图伦），阅读其历史故事并查看馆内对应的纸币。",
+        encycPlaceholder: "输入人物或古迹名称（如：拉美西斯、图坦卡蒙）...",
+        encycClear: "显示全部",
+        encycRelated: "出现在以下纸币上：",
+        encycNoMatch: "未找到匹配的百科词条。",
+        wikiLabel: "📖 在维基百科阅读并查看实拍图",
+        wikiLinksTitle: "前往维基百科查看更多细节与实拍图片：",
+        footerHtml: '<strong>图坦卡蒙 • 埃及经典纸币</strong> — 真实古董埃及纸币珍藏。下单前请使用高清放大镜仔细检视正背面与号码。马来西亚代理 WhatsApp：<strong>+60 11-4952 2880</strong>',
+        filters: [
+          { id: "all", label: "全部 (13)" }, { id: "50pt", label: "50 皮阿斯特" }, { id: "1egp", label: "1 埃镑" },
+          { id: "5egp", label: "5 埃镑" }, { id: "10egp", label: "10 埃镑" }, { id: "20egp", label: "20 埃镑" },
+          { id: "fancy", label: "★ 吉祥靓号" }, { id: "tut", label: "图坦卡蒙系列" }
+        ]
       }
     };
 
     const NOTES = [
-      {
-        slug: '01_1_pound_blue_1966', id: 'EG-1EGP-1966-BL', cat: '1egp', size: '155 × 80 mm',
-        serial: '380300', serialAr: '٣٨٠٣٠٠', fancy: true,
-        ar: {
-          title: '1 جنيه مصري — إصدار توت عنخ آمون الأزرق (1966)',
-          date: '7 أغسطس 1966', issuer: 'البنك المركزي المصري',
-          short: 'من الإصدارات المبكرة للبنك المركزي المصري بتدرجات الأزرق الكلاسيكي وقناع توت عنخ آمون.',
-          obv: 'بورتريه الملك توت عنخ آمون على اليمين، مآذن القاهرة التاريخية على الجانبين، وتوقيع محافظ البنك.',
-          rev: 'زخارف هندسية أمنية متشابكة تتوسطها قيمة 1 L.E وعبارة CENTRAL BANK OF EGYPT.',
-          hist: 'يمثل هذا الإصدار مرحلة ترسيخ هوية البنك المركزي المصري خلال ستينيات القرن العشرين بعد انتقال حق الإصدار من البنك الأهلي.',
-          sn: 'رقم متوازن ينتهي بصفرين مزدوجين (380300) مع تكرار مميز للأرقام 3 و0.'
-        },
-        en_sg: {
-          title: '1 Egyptian Pound — Tutankhamun Blue Series (1966)',
-          date: '7 Aug 1966', issuer: 'Central Bank of Egypt',
-          short: 'Early Central Bank of Egypt issue in classic blue tones showcasing King Tut’s royal mask.',
-          obv: 'Portrait of King Tutankhamun at right, flanked by historic Cairo minarets and central Arabic calligraphy.',
-          rev: 'Intricate guilloché engraving framing the central “1 L.E” denomination and English legend.',
-          hist: 'Reflects the early consolidation of the Central Bank of Egypt’s banknote design language in the 1960s.',
-          sn: 'Clean double-zero ending (380300) with balanced 3-0 repetition favored by collectors.'
-        },
-        ms_my: {
-          title: '1 Paun Mesir — Siri Biru Tutankhamun (1966)',
-          date: '7 Ogos 1966', issuer: 'Bank Pusat Mesir',
-          short: 'Keluaran awal Bank Pusat Mesir bernada biru klasik dengan potret topeng Raja Tut.',
-          obv: 'Potret Raja Tutankhamun di sebelah kanan diapit menara masjid bersejarah Kaherah.',
-          rev: 'Ukiran guilloché rumit mengelilingi angka “1 L.E” di bahagian tengah.',
-          hist: 'Mencerminkan peralihan identiti reka bentuk Bank Pusat Mesir pada dekad 1960-an.',
-          sn: 'Nombor siri kemas berakhir dengan dua sifar (380300) dan ulangan digit 3 dan 0.'
-        }
-      },
-      {
-        slug: '02_1_pound_bony_1977', id: 'EG-1EGP-1977-BR', cat: '1egp', size: '142 × 70 mm',
-        serial: '0088899', serialAr: '٠٠٨٨٨٩٩', fancy: true,
-        ar: {
-          title: '1 جنيه مصري — إصدار قايتباي وأبو سمبل (1977)',
-          date: '5 يناير 1977', issuer: 'البنك المركزي المصري',
-          short: 'تحفة فنية تجمع بين العمارة المملوكية (مسجد قايتباي) وعظمة أبو سمبل، مع رقم سيريال فائق التميز.',
-          obv: 'مسجد ومدرسة السلطان قايتباي بالقاهرة التاريخية مع زخارف إسلامية بنية وذهبية.',
-          rev: 'تماثيل الملك رمسيس الثاني الضخمة ونقوش جدارية من معبد أبو سمبل.',
-          hist: 'يمزج هذا التصميم بين الحضارتين الإسلامية والفرعونية في ورقة واحدة اشتهرت بين أجيال المصريين.',
-          sn: 'رقم فائق التميز (0088899): أزواج متتالية 00 ثم ثلاثي 888 ثم 99 — مثالي لهواة الأرقام النادرة.'
-        },
-        en_sg: {
-          title: '1 Egyptian Pound — Sultan Qaitbay & Abu Simbel (1977)',
-          date: '5 Jan 1977', issuer: 'Central Bank of Egypt',
-          short: 'Iconic pairing of Mamluk architecture and Abu Simbel temples, boasting an ultra-fancy serial.',
-          obv: 'Mosque and Madrasa of Sultan Qaitbay in Cairo framed by warm brown geometric borders.',
-          rev: 'Colossal seated statues of Ramesses II and temple reliefs from Abu Simbel.',
-          hist: 'One of Egypt’s most beloved banknote designs bridging Islamic and ancient Pharaonic heritage.',
-          sn: 'Ultra-fancy serial (0088899): leading 00, triple 888, and trailing 99 — a true collector centerpiece.'
-        },
-        ms_my: {
-          title: '1 Paun Mesir — Sultan Qaitbay & Abu Simbel (1977)',
-          date: '5 Jan 1977', issuer: 'Bank Pusat Mesir',
-          short: 'Gabungan ikonik seni bina Mamluk dan Kuil Abu Simbel bersama nombor siri yang sangat istimewa.',
-          obv: 'Masjid dan Madrasah Sultan Qaitbay di Kaherah berlatar motif geometri coklat.',
-          rev: 'Patung gergasi Ramses II serta ukiran dinding dari Kuil Abu Simbel.',
-          hist: 'Antara reka bentuk wang kertas Mesir paling disukai yang menyatukan warisan Islam dan Firaun.',
-          sn: 'Siri ultra-istimewa (0088899): bermula 00, tiga digit 888, dan berakhir 99.'
-        }
-      },
-      {
-        slug: '03_1_pound_purple_1960', id: 'EG-1EGP-1960-PR', cat: '1egp', size: '155 × 85 mm',
-        serial: '323647', serialAr: '٣٢٣٦٤٧', fancy: false,
-        ar: {
-          title: '1 جنيه مصري — إصدار توت عنخ آمون وفيلة البنفسجي (1960)',
-          date: '7 أغسطس 1960', issuer: 'البنك الأهلي المصري',
-          short: 'من أواخر إصدارات البنك الأهلي المصري قبل تأسيس البنك المركزي، بلون بنفسجي ملكي.',
-          obv: 'قناع توت عنخ آمون على اليمين مع تداخلات زخرفية وردية وبنفسجية دقيقة.',
-          rev: 'منظر تاريخي لمعبد فيلة (كشك تراجان وإيزيس) على ضفاف النيل بأسوان.',
-          hist: 'وثّقت الورقة معبد فيلة في موقعه الأصلي قبل حملة اليونسكو العالمية لإنقاذه ونقله.',
-          sn: 'رقم متسلسل نظيف وواضح الطباعة (323647).'
-        },
-        en_sg: {
-          title: '1 Egyptian Pound — King Tut & Philae Temple (1960)',
-          date: '7 Aug 1960', issuer: 'National Bank of Egypt',
-          short: 'Late National Bank of Egypt issue in royal violet depicting Philae Temple before relocation.',
-          obv: 'Tutankhamun portrait at right paired with delicate purple and rose security rosettes.',
-          rev: 'Scenic view of the Philae Temple complex rising from the Nile River in Aswan.',
-          hist: 'Preserves the historic look of Philae Temple prior to the famous UNESCO rescue campaign.',
-          sn: 'Crisp, well-centered serial printing (323647).'
-        },
-        ms_my: {
-          title: '1 Paun Mesir — Raja Tut & Kuil Philae (1960)',
-          date: '7 Ogos 1960', issuer: 'Bank Negara Mesir',
-          short: 'Keluaran akhir Bank Negara Mesir berwarna ungu diraja dengan pemandangan Kuil Philae.',
-          obv: 'Potret Tutankhamun di sebelah kanan dengan corak keselamatan ungu dan merah jambu.',
-          rev: 'Pemandangan Kuil Philae di Sungai Nil, Aswan sebelum kerja pemindahan UNESCO.',
-          hist: 'Merekodkan kedudukan asal Kuil Philae yang bersejarah di selatan Mesir.',
-          sn: 'Cetakan nombor siri yang jelas dan kemas (323647).'
-        }
-      },
-      {
-        slug: '04_10_pounds_red_tut_1960', id: 'EG-10EGP-1960-TUT', cat: '10egp', size: '175 × 90 mm',
-        serial: '036005', serialAr: '٠٣٦٠٠٥', fancy: false,
-        ar: {
-          title: '10 جنيهات مصرية — إصدار توت عنخ آمون القرمزي (1960)',
-          date: '13 مايو 1960', issuer: 'البنك الأهلي المصري',
-          short: 'فئة عالية من أواخر إصدارات البنك الأهلي المصري بحجمها الكبير ولونها القرمزي المهيب.',
-          obv: 'قناع توت عنخ آمون بتفاصيل محفورة دقيقة مع إطار قرمزي وتاريخ الإصدار مايو 1960.',
-          rev: 'أعمدة معبد فرعوني شاهقة تحرس مدخلها تماثيل أبو الهول (طريق الكباش).',
-          hist: 'تُعد من أبرز أوراق الفئات العالية التي صدرت عن البنك الأهلي المصري قبل تأميم سلطة الإصدار.',
-          sn: 'رقم منخفض نسبياً يحتوي على أصفار (036005).'
-        },
-        en_sg: {
-          title: '10 Egyptian Pounds — Tutankhamun Crimson Issue (1960)',
-          date: '13 May 1960', issuer: 'National Bank of Egypt',
-          short: 'Large-format high denomination from the final National Bank of Egypt series in deep crimson.',
-          obv: 'Detailed engraving of Tutankhamun’s mask framed by red ornate borders and Arabic text.',
-          rev: 'Monumental ancient temple columns guarded by twin seated sphinxes.',
-          hist: 'A prestigious large-size note issued just before currency authority moved to the Central Bank.',
-          sn: 'Relatively low serial with clean zero accents (036005).'
-        },
-        ms_my: {
-          title: '10 Paun Mesir — Keluaran Merah Tua Tutankhamun (1960)',
-          date: '13 Mei 1960', issuer: 'Bank Negara Mesir',
-          short: 'Wang kertas bersaiz besar dari siri terakhir Bank Negara Mesir berwarna merah tua.',
-          obv: 'Ukiran topeng Tutankhamun berbingkai merah tua dengan tulisan Arab klasik.',
-          rev: 'Tiang kuil purba yang megah dikawal sepasang patung sphinx.',
-          hist: 'Keluaran bernilai tinggi sebelum kuasa percetakan berpindah kepada Bank Pusat Mesir.',
-          sn: 'Nombor siri rendah yang mengandungi angka sifar (036005).'
-        }
-      },
-      {
-        slug: '05_10_pounds_red_khafra_1978', id: 'EG-10EGP-1978-KH', cat: '10egp', size: '175 × 90 mm',
-        serial: '0829218', serialAr: '٠٨٢٩٢١٨', fancy: false,
-        ar: {
-          title: '10 جنيهات مصرية — إصدار مسجد الرفاعي وخفرع (1978)',
-          date: '30 سبتمبر 1978', issuer: 'البنك المركزي المصري',
-          short: 'من أشهر وأرقى تصميمات العملة المصرية التي تجمع مسجد الرفاعي بتمثال الملك خفرع.',
-          obv: 'جامع الرفاعي الشهير بميدان القلعة بالقاهرة بألوان عنابية وبنية دافئة.',
-          rev: 'تمثال الملك خفرع الجالس وأمامه أهرامات الجيزة وأشعة الشمس.',
-          hist: 'بدأ تداول هذا التصميم الكلاسيكي أواخر السبعينيات وأصبح أحد أطول التصميمات عمراً في تاريخ النقد المصري.',
-          sn: 'طباعة واضحة وتطابق دقيق في الرقمين (0829218).'
-        },
-        en_sg: {
-          title: '10 Egyptian Pounds — Al-Rifa’i Mosque & Pharaoh Khafre (1978)',
-          date: '30 Sep 1978', issuer: 'Central Bank of Egypt',
-          short: 'Celebrated Egyptian design pairing Al-Rifa’i Mosque with the statue of Pharaoh Khafre.',
-          obv: 'Al-Rifa’i Mosque in historic Cairo rendered in rich burgundy and bronze tones.',
-          rev: 'Iconic seated statue of King Khafre set before the Great Pyramids of Giza.',
-          hist: 'Introduced in the late 1970s, this artwork became one of Egypt’s most enduring banknote classics.',
-          sn: 'Sharp matching serial impressions (0829218).'
-        },
-        ms_my: {
-          title: '10 Paun Mesir — Masjid Al-Rifa’i & Firaun Khafre (1978)',
-          date: '30 Sep 1978', issuer: 'Bank Pusat Mesir',
-          short: 'Reka bentuk terkenal Mesir yang menggandingkan Masjid Al-Rifa’i dengan patung Khafre.',
-          obv: 'Masjid Al-Rifa’i di Kaherah dengan warna merah hati dan gangsa yang elegan.',
-          rev: 'Patung ikonik Raja Khafre berlatarbelakangkan Piramid Giza.',
-          hist: 'Mula diedarkan akhir 1970-an dan menjadi antara reka bentuk wang kertas paling lama digunakan.',
-          sn: 'Cetakan siri yang tajam dan sepadan (0829218).'
-        }
-      },
-      {
-        slug: '06_10_pounds_tut_green_1963', id: 'EG-10EGP-1963-GR', cat: '10egp', size: '175 × 90 mm',
-        serial: '073611', serialAr: '٠٧٣٦١١', fancy: false,
-        ar: {
-          title: '10 جنيهات مصرية — إصدار توت عنخ آمون الكلاسيكي (1963)',
-          date: '2 ديسمبر 1963', issuer: 'البنك المركزي المصري',
-          short: 'إصدار مبكر للبنك المركزي المصري يضع بورتريه توت عنخ آمون داخل إطار دائري مزخرف.',
-          obv: 'القناع الملكي لتوت عنخ آمون داخل هالة زخرفية خضراء داكنة وخط عربي كلاسيكي.',
-          rev: 'كتابة TEN EGYPTIAN POUNDS محاطة بزخارف أجنحة ونباتات دقيقة وعلامة مائية.',
-          hist: 'يجسّد انتقال فئة العشرة جنيهات إلى الإصدارات الرسمية للبنك المركزي في مطلع الستينيات.',
-          sn: 'رقم ينتهي بتكرار مزدوج نظيف (073611).'
-        },
-        en_sg: {
-          title: '10 Egyptian Pounds — Tutankhamun Guilloché Issue (1963)',
-          date: '2 Dec 1963', issuer: 'Central Bank of Egypt',
-          short: 'Early Central Bank 10-pound note framing King Tut inside an ornate green rosette.',
-          obv: 'Tutankhamun portrait centered in a deep green guilloché medallion with classic calligraphy.',
-          rev: 'Clean English legend accented by delicate winged and floral security engraving.',
-          hist: 'Marks the early 1960s transition of Egypt’s 10-pound denomination to Central Bank issuance.',
-          sn: 'Clean double-digit ending (073611).'
-        },
-        ms_my: {
-          title: '10 Paun Mesir — Keluaran Guilloché Tutankhamun (1963)',
-          date: '2 Dis 1963', issuer: 'Bank Pusat Mesir',
-          short: 'Wang kertas awal 10 Paun Bank Pusat Mesir berbingkai corak hijau gelap.',
-          obv: 'Potret Tutankhamun dalam bulatan guilloché hijau tua bersama khat Arab klasik.',
-          rev: 'Tulisan bahasa Inggeris dihiasi ukiran sayap dan motif flora halus.',
-          hist: 'Menandakan peralihan awal wang kertas 10 Paun di bawah Bank Pusat Mesir.',
-          sn: 'Berakhir dengan pasangan digit kembar yang kemas (073611).'
-        }
-      },
-      {
-        slug: '07_20_pounds_1976', id: 'EG-20EGP-1976', cat: '20egp', size: '155 × 70 mm',
-        serial: '0933320', serialAr: '٠٩٣٣٣٢٠', fancy: true,
-        ar: {
-          title: '20 جنيهاً مصرياً — الإصدار الأول التاريخي (1976)',
-          date: '6 يوليو 1976', issuer: 'البنك المركزي المصري',
-          short: 'أول إصدار في تاريخ مصر لفئة العشرين جنيهاً، يتميز برقم ثلاثي متكرر (333).',
-          obv: 'مسجد محمد علي باشا بالقلعة بمآذنه الشاهقة وزخارف إسلامية خضراء وزيتونية.',
-          rev: 'العجلة الحربية الملكية لرمسيس الثاني من معركة قادش مع نقش فرعوني جانبي.',
-          hist: 'طُرحت فئة الـ 20 جنيهاً لأول مرة عام 1976 لمواكبة النمو الاقتصادي والتوسع في المعاملات.',
-          sn: 'رقم مميز يحتوي على ثلاثي متتالي في المنتصف (0933320 — ثلاثي 333).'
-        },
-        en_sg: {
-          title: '20 Egyptian Pounds — Inaugural Chariot Issue (1976)',
-          date: '6 July 1976', issuer: 'Central Bank of Egypt',
-          short: 'Historic first-ever 20 Egyptian Pound denomination featuring a triple-3 serial.',
-          obv: 'Mosque of Muhammad Ali at the Cairo Citadel in crisp olive-green engraving.',
-          rev: 'Ramesses II charging on his royal war chariot with carved temple frieze borders.',
-          hist: 'Introduced in 1976 as Egypt’s inaugural 20-pound note to meet growing economic activity.',
-          sn: 'Fancy triple-3 repeater in the center (0933320).'
-        },
-        ms_my: {
-          title: '20 Paun Mesir — Keluaran Sulung Rata Perang (1976)',
-          date: '6 Julai 1976', issuer: 'Bank Pusat Mesir',
-          short: 'Keluaran sulung bersejarah bagi denominasi 20 Paun dengan siri tiga digit 333.',
-          obv: 'Masjid Muhammad Ali di Kubu Kaherah dalam ukiran hijau zaitun yang halus.',
-          rev: 'Ramses II memacu rata perang diraja bersama ukiran dinding kuil purba.',
-          hist: 'Diperkenalkan pada 1976 sebagai wang kertas 20 Paun pertama dalam sejarah Mesir.',
-          sn: 'Siri menarik dengan angka tiga serangkai 333 di tengah (0933320).'
-        }
-      },
-      {
-        slug: '08_5_pounds_green_1963', id: 'EG-5EGP-1963-GR', cat: '5egp', size: '165 × 85 mm',
-        serial: '021397', serialAr: '٠٢١٣٩٧', fancy: false,
-        ar: {
-          title: '5 جنيهات مصرية — إصدار توت عنخ آمون الأخضر الزمردي (1963)',
-          date: '25 يونيو 1963', issuer: 'البنك المركزي المصري',
-          short: 'أول إصدارات البنك المركزي من فئة الخمسة جنيهات بتدرجات الأخضر الزمردي الهادئة.',
-          obv: 'بورتريه توت عنخ آمون على اليمين وتاريخ 25 يونيو 1963 مع نافذة العلامة المائية.',
-          rev: 'نقوش أرابيسك خضراء متماثلة تتوسطها رقم 5 وعبارة CENTRAL BANK OF EGYPT.',
-          hist: 'يمثل حجر الأساس لتصميم فئة الخمسة جنيهات في عهد البنك المركزي المصري.',
-          sn: 'رقم واضح ومتناسق (021397).'
-        },
-        en_sg: {
-          title: '5 Egyptian Pounds — Tutankhamun Emerald Issue (1963)',
-          date: '25 Jun 1963', issuer: 'Central Bank of Egypt',
-          short: 'Early Central Bank 5-pound issue featuring serene emerald-green security engraving.',
-          obv: 'King Tutankhamun at right balanced by a clean watermark medallion and Arabic lettering.',
-          rev: 'Symmetrical green arabesque scrollwork framing the bold numeral 5.',
-          hist: 'A cornerstone issue establishing the Central Bank’s classic 5-pound banknote layout.',
-          sn: 'Clean, well-printed serial code (021397).'
-        },
-        ms_my: {
-          title: '5 Paun Mesir — Keluaran Zamrud Tutankhamun (1963)',
-          date: '25 Jun 1963', issuer: 'Bank Pusat Mesir',
-          short: 'Wang kertas awal 5 Paun Bank Pusat Mesir berwarna hijau zamrud klasik.',
-          obv: 'Potret Raja Tutankhamun di kanan bersama ruang tera air dan khat Arab.',
-          rev: 'Corak arabesque hijau simetri mengelilingi angka 5 di bahagian tengah.',
-          hist: 'Menjadi asas reka bentuk klasik 5 Paun keluaran Bank Pusat Mesir.',
-          sn: 'Nombor siri jelas dan kemas (021397).'
-        }
-      },
-      {
-        slug: '09_5_pounds_ibn_tolon_1978', id: 'EG-5EGP-1978-IT', cat: '5egp', size: '145 × 70 mm',
-        serial: '0535730', serialAr: '٠٥٣٥٧٣٠', fancy: true,
-        ar: {
-          title: '5 جنيهات مصرية — إصدار جامع ابن طولون ونقوش النيل (1978)',
-          date: '14 نوفمبر 1978', issuer: 'البنك المركزي المصري',
-          short: 'يحتفي بأعرق مساجد القاهرة (القرن التاسع الميلادي) مع نقوش فيضان النيل وحاملي القرابين.',
-          obv: 'جامع أحمد بن طولون ومئذنته الملوية الفريدة وأروقته التاريخية.',
-          rev: 'نقش فرعوني يجسد روح النيل (حابي) يقدم القرابين بجانب أطلال معبد مصري.',
-          hist: 'ورقة مميزة تربط بين أقدم المساجد القائمة في مصر وطقوس الخصب القديمة لنهر النيل.',
-          sn: 'رقم مميز بإيقاع متكرر جذاب (0535730 — تكرار 5 و3 و0).'
-        },
-        en_sg: {
-          title: '5 Egyptian Pounds — Mosque of Ibn Tulun & Nile Reliefs (1978)',
-          date: '14 Nov 1978', issuer: 'Central Bank of Egypt',
-          short: 'Celebrates Cairo’s oldest surviving mosque paired with ancient Nile offering reliefs.',
-          obv: 'Mosque of Ahmad ibn Tulun displaying its famed spiral minaret and arched courtyard.',
-          rev: 'Pharaonic relief depicting the Nile deity Hapi bearing offerings beside temple columns.',
-          hist: 'Bridges 9th-century Islamic architecture with ancient Egyptian reverence for the Nile.',
-          sn: 'Attractive repeating-digit rhythm (0535730 — 5, 3, and 0 symmetry).'
-        },
-        ms_my: {
-          title: '5 Paun Mesir — Masjid Ibn Tulun & Ukiran Nil (1978)',
-          date: '14 Nov 1978', issuer: 'Bank Pusat Mesir',
-          short: 'Memaparkan masjid tertua di Kaherah digandingkan ukiran dewa Sungai Nil purba.',
-          obv: 'Masjid Ahmad ibn Tulun dengan menara pilin unik dan halaman berlengkung.',
-          rev: 'Ukiran Firaun memaparkan semangat Sungai Nil (Hapi) membawa persembahan.',
-          hist: 'Menghubungkan seni bina Islam abad ke-9 dengan warisan Sungai Nil Mesir Purba.',
-          sn: 'Corak angka berulang yang menarik (0535730).'
-        }
-      },
-      {
-        slug: '10_5_pounds_purple_tut_1964', id: 'EG-5EGP-1964-PR', cat: '5egp', size: '170 × 90 mm',
-        serial: '008102', serialAr: '٠٠٨١٠٢', fancy: true,
-        ar: {
-          title: '5 جنيهات مصرية — إصدار توت عنخ آمون البنفسجي الملكي (1964)',
-          date: '16 سبتمبر 1964', issuer: 'البنك المركزي المصري',
-          short: 'إصدار قصير المدة بلون بنفسجي ملكي ورقم تسلسلي منخفض جداً يبدأ بصفرين.',
-          obv: 'قناع توت عنخ آمون في إطار أرجواني وذهبي ناعم مع تفاصيل خطية واضحة.',
-          rev: 'زخارف أرابيسك بنفسجية غنية تتوسطها الفئة 5 باللغة الإنجليزية.',
-          hist: 'يُطلب هذا الإصدار كثيراً بين الهواة لنعومة لونه وتوازن حفره الكلاسيكي في الستينيات.',
-          sn: 'رقم منخفض مميز يبدأ بصفرين (008102).'
-        },
-        en_sg: {
-          title: '5 Egyptian Pounds — Tutankhamun Royal Violet Issue (1964)',
-          date: '16 Sep 1964', issuer: 'Central Bank of Egypt',
-          short: 'Short-lived royal violet 1960s issue featuring a desirable low double-zero serial.',
-          obv: 'King Tutankhamun portrait framed in soft violet and parchment guilloché work.',
-          rev: 'Rich purple arabesque back anchored by the central numeral 5.',
-          hist: 'Highly sought by collectors for its balanced engraving and appealing violet palette.',
-          sn: 'Low double-zero starting serial (008102).'
-        },
-        ms_my: {
-          title: '5 Paun Mesir — Keluaran Ungu Diraja Tutankhamun (1964)',
-          date: '16 Sep 1964', issuer: 'Bank Pusat Mesir',
-          short: 'Keluaran ungu diraja 1960-an yang menampilkan nombor siri rendah bermula 00.',
-          obv: 'Potret Raja Tutankhamun berbingkai ungu lembut dan corak guilloché.',
-          rev: 'Hiasan arabesque ungu kaya dengan angka 5 di bahagian tengah.',
-          hist: 'Digemari pengumpul kerana kehalusan ukiran dan tona warna ungunya.',
-          sn: 'Nombor siri rendah bermula dua sifar (008102).'
-        }
-      },
-      {
-        slug: '11_5_pounds_tut_azhar_1958', id: 'EG-5EGP-1958-AZ', cat: '5egp', size: '170 × 90 mm',
-        serial: '073816', serialAr: '٠٧٣٨١٦', fancy: false,
-        ar: {
-          title: '5 جنيهات مصرية — إصدار توت عنخ آمون والقلعة (1958)',
-          date: '3 فبراير 1958', issuer: 'البنك الأهلي المصري',
-          short: 'ورقة كلاسيكية نادرة من الخمسينيات تجمع بين مسجد محمد علي بالقلعة والقناع الذهبي.',
-          obv: 'جامع محمد علي باشا بالقلعة على اليسار وقناع توت عنخ آمون على اليمين.',
-          rev: 'نقش كلاسيكي رمزي لتمثال «إله النيل» محاطاً برموز الوفرة باللون الرمادي الداكن.',
-          hist: 'أقدم قطعة في هذه المجموعة (1958)، تمثّل حقبة الخمسينيات وأواخر إصدارات البنك الأهلي المصري.',
-          sn: 'رقم متناسق وواضح الطباعة (073816).'
-        },
-        en_sg: {
-          title: '5 Egyptian Pounds — Tutankhamun & Citadel Heritage Issue (1958)',
-          date: '3 Feb 1958', issuer: 'National Bank of Egypt',
-          short: 'The oldest note in this collection (1958), uniting the Citadel Mosque and King Tut.',
-          obv: 'Mosque of Muhammad Ali on the left paired with Tutankhamun’s portrait on the right.',
-          rev: 'Classical monochrome engraving of the allegorical Nile River deity statue.',
-          hist: 'A prized late-1950s National Bank of Egypt issue steeped in mid-century artistry.',
-          sn: 'Clean, authentic serial stamping (073816).'
-        },
-        ms_my: {
-          title: '5 Paun Mesir — Warisan Tutankhamun & Kubu (1958)',
-          date: '3 Feb 1958', issuer: 'Bank Negara Mesir',
-          short: 'Wang kertas tertua dalam koleksi ini (1958) menggabungkan Masjid Kubu dan Raja Tut.',
-          obv: 'Masjid Muhammad Ali di kiri digandingkan potret Tutankhamun di kanan.',
-          rev: 'Ukiran monokrom klasik melambangkan patung dewa Sungai Nil.',
-          hist: 'Keluaran berharga akhir 1950-an dari Bank Negara Mesir.',
-          sn: 'Cetakan siri yang jelas dan tulen (073816).'
-        }
-      },
-      {
-        slug: '12_50_piastres_mozarkash_1982', id: 'EG-50PT-1982', cat: '50pt', size: '135 × 70 mm',
-        serial: '9414245', serialAr: '٩٤١٤٢٤٥', fancy: false,
-        ar: {
-          title: '50 قرشاً — إصدار الجامع الأزهر المزخرف (1982)',
-          date: 'أغسطس 1982', issuer: 'البنك المركزي المصري',
-          short: 'نسخة الثمانينيات المطورة من تصميم الأزهر ورمسيس الثاني بأرضية أمنية متعددة الألوان.',
-          obv: 'الجامع الأزهر الشريف محاطاً بزخارف إسلامية أكثر كثافة وتفصيلاً.',
-          rev: 'تمثال الملك رمسيس الثاني ممسكاً بالصولجان مع مركب فرعوني وخرطوش ملكي.',
-          hist: 'تُظهر تطور الطباعة الأمنية المصرية في مطلع الثمانينيات مع الحفاظ على التراث الكلاسيكي.',
-          sn: 'رقم واضح ومميز الترتيب (9414245).'
-        },
-        en_sg: {
-          title: '50 Piastres — Al-Azhar Ornate Security Edition (1982)',
-          date: 'August 1982', issuer: 'Central Bank of Egypt',
-          short: 'Enhanced 1980s edition of the Al-Azhar & Ramesses II note with multi-color security tints.',
-          obv: 'Al-Azhar Mosque surrounded by denser Islamic geometric filigree and rosettes.',
-          rev: 'Statue of Ramesses II holding the crook alongside a sacred barque and royal cartouche.',
-          hist: 'Showcases Egypt’s advancing banknote security printing in the early 1980s.',
-          sn: 'Crisp serial impression (9414245).'
-        },
-        ms_my: {
-          title: '50 Piastres — Edisi Berhias Al-Azhar (1982)',
-          date: 'Ogos 1982', issuer: 'Bank Pusat Mesir',
-          short: 'Edisi dipertingkat 1980-an dengan corak keselamatan berwarna-warni.',
-          obv: 'Masjid Al-Azhar dikelilingi corak geometri Islam yang lebih halus dan padat.',
-          rev: 'Patung Ramses II memegang tongkat diraja bersama perahu purba dan kartusy.',
-          hist: 'Memperlihatkan kemajuan percetakan keselamatan Mesir pada awal 1980-an.',
-          sn: 'Cetakan siri yang terang (9414245).'
-        }
-      },
-      {
-        slug: '13_50_piastres_ramsis_1976', id: 'EG-50PT-1976', cat: '50pt', size: '135 × 70 mm',
-        serial: '0702563', serialAr: '٠٧٠٢٥٦٣', fancy: false,
-        ar: {
-          title: '50 قرشاً — إصدار الجامع الأزهر ورمسيس الثاني (1976)',
-          date: '8 أبريل 1976', issuer: 'البنك المركزي المصري',
-          short: 'قطعة تراثية أنيقة تبرز مآذن الجامع الأزهر الشريف وتمثال الملك رمسيس الثاني.',
-          obv: 'صرح ومآذن الجامع الأزهر بالقاهرة بألوان وردية ورمادية متناغمة.',
-          rev: 'تمثال رمسيس الثاني الجالس بالصولجان الملكي فوق خلفية ملونة بأطياف النيل.',
-          hist: 'كانت هذه الفئة رفيقة الحياة اليومية للمصريين لعقود قبل استبدالها جزئياً بالعملات المعدنية.',
-          sn: 'رقم واضح ونظيف (0702563).'
-        },
-        en_sg: {
-          title: '50 Piastres — Al-Azhar Mosque & Ramesses II (1976)',
-          date: '8 Apr 1976', issuer: 'Central Bank of Egypt',
-          short: 'Elegant heritage piece spotlighting Al-Azhar Mosque and Pharaoh Ramesses II.',
-          obv: 'Twin minarets and facade of Al-Azhar Mosque rendered in soft rose and slate tones.',
-          rev: 'Seated sculpture of Ramesses II holding the royal crook over pastel wing motifs.',
-          hist: 'Served as an everyday staple in Egypt for decades before partial coinage replacement.',
-          sn: 'Clean, legible serial number (0702563).'
-        },
-        ms_my: {
-          title: '50 Piastres — Masjid Al-Azhar & Ramses II (1976)',
-          date: '8 Apr 1976', issuer: 'Bank Pusat Mesir',
-          short: 'Koleksi warisan elegan menampilkan Masjid Al-Azhar dan Firaun Ramses II.',
-          obv: 'Menara dan fasad Masjid Al-Azhar dalam tona merah jambu lembut dan kelabu.',
-          rev: 'Patung Ramses II memegang tongkat diraja berlatar motif sayap berwarna pastel.',
-          hist: 'Pernah menjadi mata wang harian rakyat Mesir selama beberapa dekad.',
-          sn: 'Nombor siri jelas dan kemas (0702563).'
-        }
-      }
-    ];
+  {
+    "slug": "01_1_pound_blue_1966",
+    "id": "EG-1EGP-1966-BL",
+    "cat": "1egp",
+    "size": "155 × 80 mm",
+    "serial": "380300",
+    "serialAr": "٣٨٠٣٠٠",
+    "fancy": true,
+    "tags": [
+      "tutankhamun",
+      "cairo"
+    ],
+    "ar": {
+      "title": "1 جنيه مصري — إصدار توت عنخ آمون الأزرق (1966)",
+      "date": "7 أغسطس 1966",
+      "issuer": "البنك المركزي المصري",
+      "short": "إصدار كلاسيكي مبكر للبنك المركزي المصري بتدرجات الأزرق الملكي وقناع توت عنخ آمون.",
+      "obv": "يتصدر يمين الوجه بورتريه الملك توت عنخ آمون بقناعه الجنائزي الشهير الذي رُسم بحفر دقيق يُبرز خطوط غطاء الرأس الملكي (النمس) والصل الملكي. على الجانبين تحيط به مآذن وقباب القاهرة الإسلامية كرمز لتواصل الحضارة المصرية عبر العصور، بينما تتوسط الورقة عبارة «البنك المركزي المصري — جنيه مصري واحد» بخط عربي أصيل مع توقيع محافظ البنك وتاريخ الإصدار 7 أغسطس 1966.",
+      "rev": "يعتمد ظهر الورقة على هندسة أمنية أوروبية-مصرية رفيعة المستوى تُعرف بنقوش الـ Guilloché المتشابكة باللون الأزرق العميق، تتوسطها قيمة 1 L.E وعبارة CENTRAL BANK OF EGYPT. هذه الزخارف لم تكن للجمال فقط، بل صُممت بتعقيد رياضي دقيق لمنع التزوير وحماية الثقة في النقد الوطني.",
+      "hist": "يمثل هذا الإصدار مرحلة ترسيخ هوية البنك المركزي المصري خلال ستينيات القرن العشرين بعد انتقال حق إصدار النقد رسمياً من البنك الأهلي المصري عام 1961. استمر هذا الطراز الكلاسيكي رمزاً للجنيه المصري لدى جيل كامل قبل التحول إلى التصميمات التصويرية الحديثة التي تبرز المعالم المعمارية.",
+      "sn": "رقم تسلسلي متوازن وجذاب ينتهي بصفرين مزدوجين (380300)، مع تكرار متناغم للرقمين 3 و0 يضيف للورقة قيمة جمالية مميزة عند هواة الأرقام الخاصة."
+    },
+    "en_sg": {
+      "title": "1 Egyptian Pound — Tutankhamun Blue Series (1966)",
+      "date": "7 Aug 1966",
+      "issuer": "Central Bank of Egypt",
+      "short": "Early Central Bank of Egypt issue in classic blue tones showcasing King Tut’s royal mask.",
+      "obv": "The right side features a finely engraved portrait of Pharaoh Tutankhamun wearing the iconic striped Nemes headdress and royal uraeus. Historic Cairo minarets and domes flank the layout, framing crisp Arabic calligraphy and the governor's signature dated 7 August 1966.",
+      "rev": "Showcases intricate deep-blue guilloché security engraving with symmetrical rosettes surrounding the bold '1 L.E' denomination and 'CENTRAL BANK OF EGYPT' legend. Beyond aesthetics, these mathematically complex lines served as a primary anti-counterfeiting defense.",
+      "hist": "Issued shortly after the Central Bank of Egypt assumed currency authority from the National Bank of Egypt in 1961, this blue series helped establish the visual identity of Egypt's modern national currency throughout the 1960s.",
+      "sn": "Clean double-zero ending (380300) with balanced 3-and-0 repetition, favored by collectors who appreciate neat, memorable serials."
+    },
+    "ms_my": {
+      "title": "1 Paun Mesir — Siri Biru Tutankhamun (1966)",
+      "date": "7 Ogos 1966",
+      "issuer": "Bank Pusat Mesir",
+      "short": "Keluaran awal Bank Pusat Mesir bernada biru klasik dengan potret topeng Raja Tut.",
+      "obv": "Bahagian kanan memaparkan ukiran halus potret Firaun Tutankhamun bersama hiasan kepala diraja Nemes. Menara masjid bersejarah Kaherah menghiasi kedua-dua belah bingkai, melengkapi khat Arab dan tandatangan gabenor bertarikh 7 Ogos 1966.",
+      "rev": "Memperlihatkan seni ukiran keselamatan guilloché biru tua yang simetri mengelilingi angka '1 L.E' dan teks 'CENTRAL BANK OF EGYPT'. Corak rumit ini direka khusus bagi mencegah pemalsuan.",
+      "hist": "Keluaran ini mencerminkan pengukuhan identiti Bank Pusat Mesir pada dekad 1960-an selepas mengambil alih kuasa percetakan wang kertas daripada Bank Negara Mesir.",
+      "sn": "Nombor siri kemas berakhir dengan dua sifar (380300) serta ulangan digit 3 dan 0 yang seimbang."
+    },
+    "zh_cn": {
+      "title": "1 埃及镑 — 图坦卡蒙蓝色系列 (1966)",
+      "date": "1966年8月7日",
+      "issuer": "埃及中央银行",
+      "short": "埃及中央银行早期经典蓝色纸币，印有图坦卡蒙皇家黄金面具。",
+      "obv": "右侧为精雕细琢的法老图坦卡蒙肖像，佩戴标志性条纹尼美斯头巾与皇家圣蛇徽。两侧点缀开罗历史悠久的宣礼塔与圆顶，衬托端庄的阿拉伯书法及 1966 年 8 月 7 日的行长签名。",
+      "rev": "采用繁复的深蓝扭索纹防伪雕刻，对称花纹环绕醒目的“1 L.E”面额及“CENTRAL BANK OF EGYPT”字样。这些数学结构精密的线条不仅是艺术装饰，更是当时核心的防伪手段。",
+      "hist": "发行于 1961 年埃及中央银行从埃及国民银行接管货币发行权之后不久，这套蓝色系列在 1960 年代奠定了埃及现代国家货币的视觉形象。",
+      "sn": "尾号双零的整洁冠号（380300），数字 3 与 0 对称呼应，深受喜爱规整号码的藏家青睐。"
+    }
+  },
+  {
+    "slug": "02_1_pound_bony_1977",
+    "id": "EG-1EGP-1977-BR",
+    "cat": "1egp",
+    "size": "142 × 70 mm",
+    "serial": "0088899",
+    "serialAr": "٠٠٨٨٨٩٩",
+    "fancy": true,
+    "tags": [
+      "qaitbay",
+      "ramesses",
+      "abu_simbel",
+      "cairo"
+    ],
+    "ar": {
+      "title": "1 جنيه مصري — إصدار قايتباي وأبو سمبل (1977)",
+      "date": "5 يناير 1977",
+      "issuer": "البنك المركزي المصري",
+      "short": "تحفة فنية تجمع العمارة المملوكية (مسجد قايتباي) وعظمة أبو سمبل، مع سيريال فائق التميز.",
+      "obv": "يعرض الوجه مسجد ومدرسة السلطان الأشرف قايتباي في قلب القاهرة التاريخية (منطقة صحراء المماليك بالقاهرة). بُني هذا المجمع المعماري عام 1474م ويُعد درة العمارة المملوكية الجركسية بقبته الحجرية المنقوشة ومئذنته الرشيقة متعددة الطبقات.",
+      "rev": "يجسّد الظهر واجهة معبد أبو سمبل الكبير في أقصى جنوب مصر بالنوبة، وتبرز التماثيل الأربعة الضخمة للملك رمسيس الثاني جالساً في هيبة ووقار، مع تفاصيل النقوش الجدارية التي تحتفي بانتصاراته وعبقرية العمارة المنحوتة في الصخر.",
+      "hist": "يمزج هذا التصميم الخالد بين الحضارتين الإسلامية والفرعونية في ورقة واحدة، وقد أصبح من أطول التصميمات عمراً وأكثرها ارتباطاً بذاكرة الأجيال في مصر والوطن العربي.",
+      "sn": "رقم سيريال فائق التميز (0088899): يبدأ بزوج أصفار 00، ثم ثلاثي متتالي 888 (الرقم المحظوظ جداً في ثقافة الفينج شوي بسنغافورة وماليزيا)، وينتهي بزوج 99 — قطعة نادرة لهواة الأرقام الفاخرة."
+    },
+    "en_sg": {
+      "title": "1 Egyptian Pound — Sultan Qaitbay & Abu Simbel (1977)",
+      "date": "5 Jan 1977",
+      "issuer": "Central Bank of Egypt",
+      "short": "Iconic pairing of Mamluk architecture and Abu Simbel temples, boasting an ultra-fancy serial.",
+      "obv": "Depicts the Mosque and Madrasa of Sultan Al-Ashraf Qaitbay in Cairo's historic Northern Cemetery. Built in 1474 CE, it is celebrated as a masterpiece of Mamluk architecture for its intricately carved stone dome and slender multi-tiered minaret.",
+      "rev": "Features the monumental facade of the Great Temple of Abu Simbel in southern Egypt, showcasing the colossal seated statues of Pharaoh Ramesses II flanked by finely engraved temple reliefs cut directly into solid sandstone.",
+      "hist": "One of Egypt's most beloved and enduring banknote designs, uniting nearly 3,000 years of Pharaonic grandeur and Mamluk Islamic artistry on a single note.",
+      "sn": "Ultra-fancy serial (0088899): leading double 00, lucky triple 888 (highly prized in Singapore & Malaysia), and trailing double 99 — a genuine collector centerpiece."
+    },
+    "ms_my": {
+      "title": "1 Paun Mesir — Sultan Qaitbay & Abu Simbel (1977)",
+      "date": "5 Jan 1977",
+      "issuer": "Bank Pusat Mesir",
+      "short": "Gabungan ikonik seni bina Mamluk dan Kuil Abu Simbel bersama nombor siri ultra-istimewa.",
+      "obv": "Memaparkan Masjid dan Madrasah Sultan Al-Ashraf Qaitbay di Kaherah yang dibina pada tahun 1474 Masihi, terkenal dengan kubah batu berukir halus serta menara bertingkat gaya Mamluk.",
+      "rev": "Menampilkan fasad Kuil Besar Abu Simbel di selatan Mesir dengan patung gergasi Firaun Ramses II yang diukir terus pada tebing batu.",
+      "hist": "Antara reka bentuk wang kertas Mesir paling ikonik yang menyatukan warisan Firaun dan kesenian Islam dalam satu lembaran.",
+      "sn": "Siri ultra-istimewa (0088899): bermula dengan 00, diikuti angka bertuah tiga serangkai 888, dan berakhir dengan 99."
+    },
+    "zh_cn": {
+      "title": "1 埃及镑 — 盖特贝清真寺与阿布辛贝 (1977)",
+      "date": "1977年1月5日",
+      "issuer": "埃及中央银行",
+      "short": "马穆鲁克伊斯兰建筑与阿布辛贝神庙的经典结合，配以极品吉祥号码。",
+      "obv": "描绘位于开罗历史北部墓区的苏丹阿什拉夫·盖特贝清真寺及经学院，建于公元 1474 年，以精雕石质圆顶和优雅的多层宣礼塔被誉为马穆鲁克建筑杰作。",
+      "rev": "展现埃及南部阿布辛贝大神庙宏伟的正立面，直接在砂岩峭壁上雕凿出法老拉美西斯二世四尊巨型坐像，两旁辅以精细的神庙浮雕。",
+      "hist": "埃及最受喜爱且流通时间最长的纸币设计之一，将近三千年的法老文明与马穆鲁克伊斯兰艺术融于一方纸币之中。",
+      "sn": "极品超级靓号（0088899）：开头双 00、中间吉祥三连豹子号 888（在新加坡与马来西亚极受追捧），结尾双 99——真正的收藏级核心藏品。"
+    }
+  },
+  {
+    "slug": "03_1_pound_purple_1960",
+    "id": "EG-1EGP-1960-PR",
+    "cat": "1egp",
+    "size": "155 × 85 mm",
+    "serial": "323647",
+    "serialAr": "٣٢٣٦٤٧",
+    "fancy": false,
+    "tags": [
+      "tutankhamun",
+      "philae"
+    ],
+    "ar": {
+      "title": "1 جنيه مصري — إصدار توت عنخ آمون وفيلة البنفسجي (1960)",
+      "date": "7 أغسطس 1960",
+      "issuer": "البنك الأهلي المصري",
+      "short": "من أواخر إصدارات البنك الأهلي المصري قبل تأسيس البنك المركزي، بلون بنفسجي ملكي.",
+      "obv": "يُبرز الوجه قناع الملك توت عنخ آمون على اليمين محاطاً بزخارف وردية وبنفسجية دقيقة وتداخلات خطية كلاسيكية. يحمل الإصدار اسم «البنك الأهلي المصري» كإحدى آخر الأوراق التي صدرت قبل نقل صلاحية الإصدار للبنك المركزي.",
+      "rev": "يُخلّد الظهر منظراً تاريخياً نادراً لمعبد فيلة (كشك تراجان ومعبد إيزيس) في أسوان وهو يرتفع وسط مياه النيل قبل مشروع السد العالي.",
+      "hist": "تكمن القيمة التوثيقية الكبرى لهذه الورقة في أنها تحفظ صورة معبد فيلة في موقعه الأصلي بجزيرة فيلة قبل الحملة العالمية التي قادتها اليونسكو في الستينيات والسبعينيات لتفكيكه ونقله إلى جزيرة أجيلكا.",
+      "sn": "رقم تسلسلي نظيف وواضح الطباعة (323647) يحافظ على تناسقه وموضعه الأصلي."
+    },
+    "en_sg": {
+      "title": "1 Egyptian Pound — King Tut & Philae Temple (1960)",
+      "date": "7 Aug 1960",
+      "issuer": "National Bank of Egypt",
+      "short": "Late National Bank of Egypt issue in royal violet depicting Philae Temple before relocation.",
+      "obv": "Displays King Tutankhamun's royal portrait on the right surrounded by delicate violet and rose security rosettes. As a National Bank of Egypt issue from August 1960, it represents the closing chapter before Central Bank issuance.",
+      "rev": "Presents a panoramic view of the Philae Temple complex (including Trajan's Kiosk and the Temple of Isis) rising gracefully above the Nile waters in Aswan.",
+      "hist": "Historically remarkable because it preserves Philae Temple at its original island site before the famous UNESCO international rescue campaign relocated the monuments to Agilkia Island.",
+      "sn": "Crisp, well-centered classic serial impression (323647)."
+    },
+    "ms_my": {
+      "title": "1 Paun Mesir — Raja Tut & Kuil Philae (1960)",
+      "date": "7 Ogos 1960",
+      "issuer": "Bank Negara Mesir",
+      "short": "Keluaran akhir Bank Negara Mesir berwarna ungu diraja dengan pemandangan Kuil Philae.",
+      "obv": "Potret Raja Tutankhamun di sebelah kanan dihiasi corak keselamatan ungu dan merah jambu. Ia merupakan antara keluaran terakhir Bank Negara Mesir sebelum penubuhan Bank Pusat.",
+      "rev": "Pemandangan klasik kompleks Kuil Philae (termasuk Kiosk Trajan) yang timbul di atas air Sungai Nil di Aswan.",
+      "hist": "Bernilai sejarah tinggi kerana merakam kedudukan asal Kuil Philae sebelum kerja pemindahan besar-besaran oleh UNESCO.",
+      "sn": "Cetakan nombor siri yang jelas dan kemas (323647)."
+    },
+    "zh_cn": {
+      "title": "1 埃及镑 — 图坦卡蒙与菲莱神庙紫版 (1960)",
+      "date": "1960年8月7日",
+      "issuer": "埃及国民银行",
+      "short": "埃及国民银行末期发行的皇家紫色纸币，记录了搬迁前的菲莱神庙。",
+      "obv": "右侧印有图坦卡蒙皇家肖像，四周辅以精致的紫红色防伪玫瑰花纹。作为 1960 年 8 月埃及国民银行发行版，代表了中央银行接管前的最后篇章。",
+      "rev": "呈现阿斯旺尼罗河畔菲莱神庙建筑群（包括图拉真亭与伊希斯神庙）伫立水面的全景。",
+      "hist": "具有极高的历史文献价值：它记录了 1960–1970 年代联合国教科文组织国际抢救搬迁工程之前，菲莱神庙在原址岛屿上的真实面貌。",
+      "sn": "印刷清晰、位置端正的经典号码（323647）。"
+    }
+  },
+  {
+    "slug": "04_10_pounds_red_tut_1960",
+    "id": "EG-10EGP-1960-TUT",
+    "cat": "10egp",
+    "size": "175 × 90 mm",
+    "serial": "036005",
+    "serialAr": "٠٣٦٠٠٥",
+    "fancy": false,
+    "tags": [
+      "tutankhamun"
+    ],
+    "ar": {
+      "title": "10 جنيهات مصرية — إصدار توت عنخ آمون القرمزي (1960)",
+      "date": "13 مايو 1960",
+      "issuer": "البنك الأهلي المصري",
+      "short": "فئة عالية كبيرة الحجم من أواخر إصدارات البنك الأهلي المصري بلون قرمزي مهيب.",
+      "obv": "يُعد الحجم الكبير لهذه الورقة (175 × 90 مم) دليلاً على هيبة الفئات العالية في الخمسينيات والستينيات. يتوسط الوجه قناع توت عنخ آمون بحفر بارز دقيق داخل إطار قرمزي وتاريخ الإصدار 13 مايو 1960.",
+      "rev": "يظهر على الظهر مدخل معبد فرعوني بأعمدته الضخمة الشاهقة وتماثيل أبو الهول (طريق الكباش) التي تحرس الطريق المقدس للمعبد، في تكوين معماري يعكس عظمة مصر القديمة.",
+      "hist": "من أواخر الأوراق الكبرى التي أصدرها البنك الأهلي المصري قبل تأميم سلطة الإصدار. قيمتها الشرائية في عام 1960 كانت مرتفعة جداً، مما يجعل العثور عليها محفوظة بحالة جيدة أمراً مميزاً للهواة.",
+      "sn": "رقم تسلسلي منخفض نسبياً يحتوي على أصفار (036005) ومطبوع بوضوح."
+    },
+    "en_sg": {
+      "title": "10 Egyptian Pounds — Tutankhamun Crimson Issue (1960)",
+      "date": "13 May 1960",
+      "issuer": "National Bank of Egypt",
+      "short": "Large-format high denomination from the final National Bank of Egypt series in deep crimson.",
+      "obv": "Its generous dimensions (175 × 90 mm) reflect the prestige of mid-century high denominations. Features a finely engraved Tutankhamun mask framed in deep crimson borders dated 13 May 1960.",
+      "rev": "Showcases soaring ancient Egyptian temple columns and a sacred avenue guarded by twin seated sphinxes, evoking the grandeur of Karnak and Luxor.",
+      "hist": "One of the final high-value notes issued by the National Bank of Egypt before central banking authority transferred. In 1960, 10 Pounds held substantial purchasing power.",
+      "sn": "Relatively low serial with clean zero accents (036005)."
+    },
+    "ms_my": {
+      "title": "10 Paun Mesir — Keluaran Merah Tua Tutankhamun (1960)",
+      "date": "13 Mei 1960",
+      "issuer": "Bank Negara Mesir",
+      "short": "Wang kertas bersaiz besar dari siri terakhir Bank Negara Mesir berwarna merah tua.",
+      "obv": "Saiznya yang besar (175 × 90 mm) melambangkan nilai tinggi era 1960-an. Memaparkan ukiran topeng Tutankhamun berbingkai merah tua bertarikh 13 Mei 1960.",
+      "rev": "Memperlihatkan tiang kuil purba yang tinggi megah dikawal sepasang patung sphinx.",
+      "hist": "Antara keluaran bernilai tinggi terakhir daripada Bank Negara Mesir sebelum kuasa percetakan berpindah ke Bank Pusat Mesir.",
+      "sn": "Nombor siri rendah yang mengandungi angka sifar (036005)."
+    },
+    "zh_cn": {
+      "title": "10 埃及镑 — 图坦卡蒙深红大票 (1960)",
+      "date": "1960年5月13日",
+      "issuer": "埃及国民银行",
+      "short": "埃及国民银行末期系列的大尺寸高面额深红色纸币。",
+      "obv": "宽大尺寸（175 × 90 mm）彰显二十世纪中叶高面额纸币的威严。精雕图坦卡蒙面具镶嵌于深红华丽边框内，日期为 1960 年 5 月 13 日。",
+      "rev": "呈现高耸的古埃及神庙石柱与由双狮身人面像守卫的神圣大道，令人联想起卡纳克与卢克索神庙的壮丽景象。",
+      "hist": "货币发行权移交中央银行前由埃及国民银行发行的最后一批高面额纸币。1960 年的 10 埃镑购买力极高，能良好保存至今尤为珍贵。",
+      "sn": "相对低位且带双零点缀的整洁冠号（036005）。"
+    }
+  },
+  {
+    "slug": "05_10_pounds_red_khafra_1978",
+    "id": "EG-10EGP-1978-KH",
+    "cat": "10egp",
+    "size": "175 × 90 mm",
+    "serial": "0829218",
+    "serialAr": "٠٨٢٩٢١٨",
+    "fancy": false,
+    "tags": [
+      "rifai",
+      "khafre",
+      "cairo"
+    ],
+    "ar": {
+      "title": "10 جنيهات مصرية — إصدار مسجد الرفاعي وخفرع (1978)",
+      "date": "30 سبتمبر 1978",
+      "issuer": "البنك المركزي المصري",
+      "short": "من أشهر وأرقى تصميمات العملة المصرية التي تجمع مسجد الرفاعي بتمثال الملك خفرع.",
+      "obv": "يعرض الوجه جامع الرفاعي الشهير بميدان القلعة في القاهرة بألوان عنابية وبنية دافئة. اكتمل بناء المسجد عام 1912م على طراز مملوكي مهيب، ويضم أضرحة عدد من حكام وأمراء مصر التاريخيين.",
+      "rev": "يبرز الظهر التمثال الملكي الجالس للفرعون خفرع (صاحب الهرم الثاني بالجيزة وأبو الهول)، مصنوعاً في الأصل من حجر الديوريت الصلب، وتظهر خلفه أهرامات الجيزة وأشعة الشمس التي ترمز للإشراق والخلود.",
+      "hist": "انطلق هذا التصميم الكلاسيكي أواخر السبعينيات وأصبح واحداً من أطول التصميمات عمراً وأكثرها ألفة في تاريخ النقد المصري المعاصر.",
+      "sn": "طباعة واضحة وتطابق دقيق في الرقمين على الوجه (0829218)."
+    },
+    "en_sg": {
+      "title": "10 Egyptian Pounds — Al-Rifa’i Mosque & Pharaoh Khafre (1978)",
+      "date": "30 Sep 1978",
+      "issuer": "Central Bank of Egypt",
+      "short": "Celebrated Egyptian design pairing Al-Rifa’i Mosque with the statue of Pharaoh Khafre.",
+      "obv": "Features the grand Al-Rifa’i Mosque facing Cairo's Citadel square, rendered in warm burgundy and bronze tones. Completed in 1912 in neo-Mamluk style, it serves as a royal mausoleum and architectural landmark.",
+      "rev": "Displays the iconic seated statue of Pharaoh Khafre—builder of the second Giza Pyramid—set against sunlit silhouettes of the Great Pyramids, symbolizing strength and royal permanence.",
+      "hist": "Introduced in the late 1970s, this composition became one of the most iconic and long-running artworks in modern Egyptian numismatics.",
+      "sn": "Sharp, matching dual serial impressions (0829218)."
+    },
+    "ms_my": {
+      "title": "10 Paun Mesir — Masjid Al-Rifa’i & Firaun Khafre (1978)",
+      "date": "30 Sep 1978",
+      "issuer": "Bank Pusat Mesir",
+      "short": "Reka bentuk terkenal Mesir yang menggandingkan Masjid Al-Rifa’i dengan patung Khafre.",
+      "obv": "Memaparkan Masjid Al-Rifa’i yang megah di Kaherah dengan tona merah hati dan gangsa, siap dibina pada tahun 1912 berhadapan Kubu Kaherah.",
+      "rev": "Patung ikonik Firaun Khafre yang duduk berwibawa berlatarbelakangkan Piramid Giza dan sinaran matahari.",
+      "hist": "Mula diedarkan pada akhir 1970-an dan kekal sebagai antara reka bentuk wang kertas paling ikonik di Mesir.",
+      "sn": "Cetakan nombor siri yang tajam dan sepadan (0829218)."
+    },
+    "zh_cn": {
+      "title": "10 埃及镑 — 里法伊清真寺与法老哈夫拉 (1978)",
+      "date": "1978年9月30日",
+      "issuer": "埃及中央银行",
+      "short": "埃及著名经典设计，将里法伊清真寺与法老哈夫拉坐像融为一体。",
+      "obv": "正面描绘开罗城堡广场对面的宏伟里法伊清真寺，采用暖酒红与古铜色调。该寺建于 1912 年，呈新马穆鲁克风格，是埃及皇室陵寝与地标建筑。",
+      "rev": "背面印有吉萨第二座金字塔建造者——法老哈夫拉的著名坐像，背景衬托着阳光下的吉萨大金字塔剪影，象征力量与永恒。",
+      "hist": "于 1970 年代末推出，迅速成为现代埃及钱币史上最具代表性、流通时间最长的艺术作品之一。",
+      "sn": "清晰锐利、双处完全一致的冠号印刷（0829218）。"
+    }
+  },
+  {
+    "slug": "06_10_pounds_tut_green_1963",
+    "id": "EG-10EGP-1963-GR",
+    "cat": "10egp",
+    "size": "175 × 90 mm",
+    "serial": "073611",
+    "serialAr": "٠٧٣٦١١",
+    "fancy": false,
+    "tags": [
+      "tutankhamun"
+    ],
+    "ar": {
+      "title": "10 جنيهات مصرية — إصدار توت عنخ آمون الكلاسيكي (1963)",
+      "date": "2 ديسمبر 1963",
+      "issuer": "البنك المركزي المصري",
+      "short": "إصدار مبكر للبنك المركزي المصري يضع بورتريه توت عنخ آمون داخل إطار دائري مزخرف.",
+      "obv": "يحيط بالقناع الملكي لتوت عنخ آمون هالة زخرفية خضراء داكنة متقنة، مع خط عربي كلاسيكي وعلامة مائية واضحة في الإطار المقابل، في توازن لوني يجمع الأخضر الزيتوني والألوان الترابية.",
+      "rev": "تتوسطه عبارة TEN EGYPTIAN POUNDS بخط لاتيني عريض تحيط به زخارف أجنحة فرعونية ونقوش نباتية دقيقة مصممة كحاجز أمان ضد التزوير.",
+      "hist": "يجسّد هذا الإصدار انتقال فئة العشرة جنيهات إلى الإصدارات الرسمية للبنك المركزي في مطلع الستينيات، محافظاً على الحجم الكبير والوقار الكلاسيكي.",
+      "sn": "رقم ينتهي بتكرار مزدوج نظيف (073611)."
+    },
+    "en_sg": {
+      "title": "10 Egyptian Pounds — Tutankhamun Guilloché Issue (1963)",
+      "date": "2 Dec 1963",
+      "issuer": "Central Bank of Egypt",
+      "short": "Early Central Bank 10-pound note framing King Tut inside an ornate green rosette.",
+      "obv": "Tutankhamun's royal mask sits centered within a deep emerald guilloché medallion, balanced by crisp Arabic calligraphy and a subtle watermark field.",
+      "rev": "Clean English legend 'TEN EGYPTIAN POUNDS' accented by winged Pharaonic-inspired borders and floral security engraving.",
+      "hist": "Marks the early 1960s transition of Egypt's large-size 10-pound denomination to full Central Bank issuance.",
+      "sn": "Clean double-digit ending (073611)."
+    },
+    "ms_my": {
+      "title": "10 Paun Mesir — Keluaran Guilloché Tutankhamun (1963)",
+      "date": "2 Dis 1963",
+      "issuer": "Bank Pusat Mesir",
+      "short": "Wang kertas awal 10 Paun Bank Pusat Mesir berbingkai corak hijau gelap.",
+      "obv": "Potret topeng Tutankhamun dalam bulatan guilloché hijau tua bersama khat Arab klasik dan ruang tera air.",
+      "rev": "Tulisan 'TEN EGYPTIAN POUNDS' dihiasi ukiran sayap serta motif flora halus sebagai ciri keselamatan.",
+      "hist": "Menandakan peralihan awal wang kertas bersaiz besar 10 Paun di bawah Bank Pusat Mesir.",
+      "sn": "Berakhir dengan pasangan digit kembar yang kemas (073611)."
+    },
+    "zh_cn": {
+      "title": "10 埃及镑 — 图坦卡蒙扭索纹绿版 (1963)",
+      "date": "1963年12月2日",
+      "issuer": "埃及中央银行",
+      "short": "中央银行早期 10 埃镑大票，深绿花纹圆框映衬图坦卡蒙肖像。",
+      "obv": "图坦卡蒙皇家面具居中于深祖母绿扭索纹圆章内，辅以端庄阿拉伯书法与留白水印区。",
+      "rev": "简洁的“TEN EGYPTIAN POUNDS”英文铭文，饰以古埃及风格的飞翼边框与花卉防伪雕刻。",
+      "hist": "标志着 1960 年代初埃及大尺寸 10 埃镑纸币全面转入中央银行发行体系。",
+      "sn": "尾号双连对子的干净号码（073611）。"
+    }
+  },
+  {
+    "slug": "07_20_pounds_1976",
+    "id": "EG-20EGP-1976",
+    "cat": "20egp",
+    "size": "155 × 70 mm",
+    "serial": "0933320",
+    "serialAr": "٠٩٣٣٣٢٠",
+    "fancy": true,
+    "tags": [
+      "muhammad_ali",
+      "ramesses",
+      "cairo"
+    ],
+    "ar": {
+      "title": "20 جنيهاً مصرياً — الإصدار الأول التاريخي (1976)",
+      "date": "6 يوليو 1976",
+      "issuer": "البنك المركزي المصري",
+      "short": "أول إصدار في تاريخ مصر لفئة العشرين جنيهاً، يتميز برقم ثلاثي متكرر (333).",
+      "obv": "يعرض الوجه مسجد محمد علي باشا (مسجد المرمر) داخل قلعة صلاح الدين الأيوبي بالقاهرة، بمآذنه العثمانية الرفيعة الشاهقة وقبته المركزية المهيبـة، بألوان خضراء وزيتونية غنية.",
+      "rev": "يخلّد الظهر مشهداً ملحمياً للملك رمسيس الثاني فوق عجلته الحربية الملكية وهو يشد قوسه في معركة قادش، مع شريط زخرفي فرعوني جانبي يُظهر الرموز الملكية.",
+      "hist": "ورقة ذات مكانة تاريخية خاصة لأنها أول فئة 20 جنيهاً تُطرح في تاريخ مصر (عام 1976) لمواكبة سياسة الانفتاح الاقتصادي والنمو التجاري في السبعينيات.",
+      "sn": "رقم مميز يحتوي على ثلاثي متتالي في المنتصف (0933320 — ثلاثي 333) مما يرفع من جاذبيته لهواة الجمع."
+    },
+    "en_sg": {
+      "title": "20 Egyptian Pounds — Inaugural Chariot Issue (1976)",
+      "date": "6 July 1976",
+      "issuer": "Central Bank of Egypt",
+      "short": "Historic first-ever 20 Egyptian Pound denomination featuring a triple-3 serial.",
+      "obv": "Depicts the Mosque of Muhammad Ali (the Alabaster Mosque) crowning the Cairo Citadel, celebrated for its towering slender Ottoman-style minarets and grand central dome in olive-green engraving.",
+      "rev": "Dramatic scene of Pharaoh Ramesses II charging in his royal war chariot drawing his bow—referencing the Battle of Kadesh—bordered by a carved ancient temple frieze.",
+      "hist": "Historically significant as Egypt's very first 20-pound banknote, launched in 1976 to serve expanding commerce and higher-value transactions.",
+      "sn": "Fancy triple-3 repeater positioned squarely in the center (0933320)."
+    },
+    "ms_my": {
+      "title": "20 Paun Mesir — Keluaran Sulung Rata Perang (1976)",
+      "date": "6 Julai 1976",
+      "issuer": "Bank Pusat Mesir",
+      "short": "Keluaran sulung bersejarah bagi denominasi 20 Paun dengan siri tiga digit 333.",
+      "obv": "Memaparkan Masjid Muhammad Ali (Masjid Alabaster) di puncak Kubu Kaherah dengan menara tinggi gaya Uthmaniyyah dalam ukiran hijau zaitun.",
+      "rev": "Adegan epik Firaun Ramses II memacu rata perang diraja sambil menarik busur panah, diinspirasikan dari ukiran Pertempuran Kadesh.",
+      "hist": "Keluaran bersejarah sebagai wang kertas 20 Paun pertama yang pernah diterbitkan di Mesir pada tahun 1976.",
+      "sn": "Nombor siri menarik dengan angka tiga serangkai 333 di bahagian tengah (0933320)."
+    },
+    "zh_cn": {
+      "title": "20 埃及镑 — 首版战车历史发行 (1976)",
+      "date": "1976年7月6日",
+      "issuer": "埃及中央银行",
+      "short": "埃及历史上首枚 20 埃镑纸币，配有居中三连豹子号 333。",
+      "obv": "正面呈现雄踞开罗萨拉丁城堡之巅的穆罕默德·阿里清真寺（雪花石膏清真寺），以奥斯曼风格高耸纤细的宣礼塔和大圆顶著称，橄榄绿雕刻细腻典雅。",
+      "rev": "背面刻画法老拉美西斯二世驾驭皇家战车拉弓冲锋的壮阔画面（取材于卡迭石战役），旁侧配有古神庙浮雕边框。",
+      "hist": "作为埃及历史上首张 20 埃镑纸币具有里程碑意义，1976 年推出以适应经济增长与大额贸易需求。",
+      "sn": "吉祥三连号 333 精准居中（0933320），在藏家中颇具吸引力。"
+    }
+  },
+  {
+    "slug": "08_5_pounds_green_1963",
+    "id": "EG-5EGP-1963-GR",
+    "cat": "5egp",
+    "size": "165 × 85 mm",
+    "serial": "021397",
+    "serialAr": "٠٢١٣٩٧",
+    "fancy": false,
+    "tags": [
+      "tutankhamun"
+    ],
+    "ar": {
+      "title": "5 جنيهات مصرية — إصدار توت عنخ آمون الأخضر الزمردي (1963)",
+      "date": "25 يونيو 1963",
+      "issuer": "البنك المركزي المصري",
+      "short": "أول إصدارات البنك المركزي من فئة الخمسة جنيهات بتدرجات الأخضر الزمردي الهادئة.",
+      "obv": "بورتريه الملك توت عنخ آمون على اليمين وتاريخ 25 يونيو 1963 مع نافذة العلامة المائية الدائرية في اليسار وإطار أخضر زمردي كلاسيكي متقن.",
+      "rev": "نقوش أرابيسك خضراء متماثلة عالية الدقة تتوسطها رقم 5 وعبارة CENTRAL BANK OF EGYPT، بأسلوب طباعي يعكس دقة دور الطباعة الأوروبية والمصرية في الستينيات.",
+      "hist": "يمثل حجر الأساس لتصميم فئة الخمسة جنيهات في عهد البنك المركزي المصري خلال الستينيات قبل التحول إلى تصميمات المساجد.",
+      "sn": "رقم تسلسلي واضح ومتناسق (021397)."
+    },
+    "en_sg": {
+      "title": "5 Egyptian Pounds — Tutankhamun Emerald Issue (1963)",
+      "date": "25 Jun 1963",
+      "issuer": "Central Bank of Egypt",
+      "short": "Early Central Bank 5-pound issue featuring serene emerald-green security engraving.",
+      "obv": "Shows King Tutankhamun's royal mask at right balanced by a clean circular watermark medallion and classic Arabic script dated 25 June 1963.",
+      "rev": "Symmetrical emerald-green arabesque scrollwork framing the bold numeral 5 and English Central Bank legend.",
+      "hist": "A cornerstone issue establishing the Central Bank's classic 5-pound banknote layout in the early 1960s.",
+      "sn": "Clean, well-printed serial code (021397)."
+    },
+    "ms_my": {
+      "title": "5 Paun Mesir — Keluaran Zamrud Tutankhamun (1963)",
+      "date": "25 Jun 1963",
+      "issuer": "Bank Pusat Mesir",
+      "short": "Wang kertas awal 5 Paun Bank Pusat Mesir berwarna hijau zamrud klasik.",
+      "obv": "Potret Raja Tutankhamun di kanan bersama ruang tera air bulat dan khat Arab bertarikh 25 Jun 1963.",
+      "rev": "Corak arabesque hijau zamrud yang simetri mengelilingi angka 5 di bahagian tengah.",
+      "hist": "Menjadi asas reka bentuk klasik 5 Paun keluaran Bank Pusat Mesir pada awal 1960-an.",
+      "sn": "Nombor siri jelas dan kemas (021397)."
+    },
+    "zh_cn": {
+      "title": "5 埃及镑 — 图坦卡蒙祖母绿版 (1963)",
+      "date": "1963年6月25日",
+      "issuer": "埃及中央银行",
+      "short": "中央银行早期 5 埃镑发行版，散发典雅的祖母绿防伪雕刻质感。",
+      "obv": "右侧为图坦卡蒙皇家面具，左侧配圆形水印框，中央印有 1963 年 6 月 25 日经典阿拉伯文字。",
+      "rev": "对称的祖母绿阿拉伯藤蔓纹饰环绕醒目数字“5”及中央银行英文铭文。",
+      "hist": "确立了 1960 年代初埃及中央银行 5 埃镑经典纸币版式的奠基之作。",
+      "sn": "清晰整洁的标准冠号（021397）。"
+    }
+  },
+  {
+    "slug": "09_5_pounds_ibn_tolon_1978",
+    "id": "EG-5EGP-1978-IT",
+    "cat": "5egp",
+    "size": "145 × 70 mm",
+    "serial": "0535730",
+    "serialAr": "٠٥٣٥٧٣٠",
+    "fancy": true,
+    "tags": [
+      "ibn_tulun",
+      "hapi",
+      "cairo"
+    ],
+    "ar": {
+      "title": "5 جنيهات مصرية — إصدار جامع ابن طولون ونقوش النيل (1978)",
+      "date": "14 نوفمبر 1978",
+      "issuer": "البنك المركزي المصري",
+      "short": "يحتفي بأعرق مساجد القاهرة (القرن التاسع الميلادي) مع نقوش فيضان النيل وحاملي القرابين.",
+      "obv": "يُظهر الوجه جامع أحمد بن طولون بالقاهرة، أقدم مسجد قائم في مصر محتفظاً بحالته الأصلية (بُني عام 879م)، وتبرز مئذنته الملوية الفريدة ذات السلم الخارجي وأروقته الواسعة المصنوعة من الآجر.",
+      "rev": "يضم الظهر نقشاً فرعونياً بديعاً يجسّد «حابي» (روح فيضان النيل ورمز الخصوبة في مصر القديمة) وهو يحمل القرابين من الخيرات والزروع، بجانب أعمدة ونقوش معابد مصر القديمة.",
+      "hist": "ورقة مميزة تربط بين أقدم المساجد القائمة في مصر (القرن التاسع) وطقوس الخصب والوفاء لنهر النيل التي قامت عليها الحضارة المصرية لآلاف السنين.",
+      "sn": "رقم مميز بإيقاع متكرر جذاب (0535730 — تكرار متناغم للرقم 5 و3 و0)."
+    },
+    "en_sg": {
+      "title": "5 Egyptian Pounds — Mosque of Ibn Tulun & Nile Reliefs (1978)",
+      "date": "14 Nov 1978",
+      "issuer": "Central Bank of Egypt",
+      "short": "Celebrates Cairo’s oldest surviving mosque paired with ancient Nile offering reliefs.",
+      "obv": "Depicts the Mosque of Ahmad ibn Tulun in Cairo, completed in 879 CE and renowned as Egypt's oldest surviving mosque in its original form, highlighting its distinctive external spiral minaret and brick arches.",
+      "rev": "Displays a Pharaonic relief portraying Hapi—the ancient Egyptian deity of the annual Nile flood and fertility—bearing bountiful offerings alongside carved temple scenes.",
+      "hist": "Thoughtfully bridges 9th-century Abbasid-era Islamic architecture with ancient Egypt's timeless reverence for the life-giving Nile River.",
+      "sn": "Attractive repeating-digit rhythm (0535730 — repeating 5, 3, and 0)."
+    },
+    "ms_my": {
+      "title": "5 Paun Mesir — Masjid Ibn Tulun & Ukiran Nil (1978)",
+      "date": "14 Nov 1978",
+      "issuer": "Bank Pusat Mesir",
+      "short": "Memaparkan masjid tertua di Kaherah digandingkan ukiran dewa Sungai Nil purba.",
+      "obv": "Masjid Ahmad ibn Tulun di Kaherah yang siap dibina pada 879 Masihi—masjid tertua di Mesir dalam bentuk asalnya—dengan menara pilin unik.",
+      "rev": "Ukiran Firaun memaparkan Hapi (semangat banjir tahunan Sungai Nil) membawa persembahan hasil bumi.",
+      "hist": "Menghubungkan seni bina Islam abad ke-9 dengan warisan kesuburan Sungai Nil Mesir Purba.",
+      "sn": "Corak angka berulang yang menarik (0535730)."
+    },
+    "zh_cn": {
+      "title": "5 埃及镑 — 伊本图伦清真寺与尼罗河浮雕 (1978)",
+      "date": "1978年11月14日",
+      "issuer": "埃及中央银行",
+      "short": "致敬开罗最古老现存清真寺，背面搭配古埃及尼罗河丰收神浮雕。",
+      "obv": "描绘公元 879 年落成的开罗艾哈迈德·伊本·图伦清真寺——埃及现存最古老且保留原貌的清真寺，凸显其独特的外螺旋宣礼塔与砖砌拱廊。",
+      "rev": "展现古埃及尼罗河泛滥与丰收之神哈皮（Hapi）手捧丰饶祭品的浮雕画面，旁配古神庙石柱雕刻。",
+      "hist": "巧妙地将九世纪阿拔斯时期伊斯兰建筑与古埃及对尼罗河生命之源的崇敬相连结。",
+      "sn": "富有节奏感的重复数字组合（0535730 — 数字 5、3、0 呼应）。"
+    }
+  },
+  {
+    "slug": "10_5_pounds_purple_tut_1964",
+    "id": "EG-5EGP-1964-PR",
+    "cat": "5egp",
+    "size": "170 × 90 mm",
+    "serial": "008102",
+    "serialAr": "٠٠٨١٠٢",
+    "fancy": true,
+    "tags": [
+      "tutankhamun"
+    ],
+    "ar": {
+      "title": "5 جنيهات مصرية — إصدار توت عنخ آمون البنفسجي الملكي (1964)",
+      "date": "16 سبتمبر 1964",
+      "issuer": "البنك المركزي المصري",
+      "short": "إصدار قصير المدة بلون بنفسجي ملكي ورقم تسلسلي منخفض جداً يبدأ بصفرين.",
+      "obv": "يُقدّم الوجه قناع توت عنخ آمون في إطار أرجواني وذهبي ناعم مع تفاصيل خطية واضحة وتوقيع محافظ البنك المركزي بتاريخ 16 سبتمبر 1964.",
+      "rev": "زخارف أرابيسك بنفسجية غنية ومتداخلة تتوسطها الفئة 5 باللغة الإنجليزية وعبارة FIVE EGYPTIAN POUNDS.",
+      "hist": "يُطلب هذا الإصدار كثيراً بين هواة العملات لنعومة لونه البنفسجي الملكي النادر نسبياً مقارنة بالإصدارات الخضراء أو البنية، وتوازن حفره الكلاسيكي.",
+      "sn": "رقم منخفض مميز يبدأ بصفرين (008102)، وهو من المزايا المحببة في أرشيف الهواة."
+    },
+    "en_sg": {
+      "title": "5 Egyptian Pounds — Tutankhamun Royal Violet Issue (1964)",
+      "date": "16 Sep 1964",
+      "issuer": "Central Bank of Egypt",
+      "short": "Short-lived royal violet 1960s issue featuring a desirable low double-zero serial.",
+      "obv": "King Tutankhamun's royal mask framed in refined violet and parchment guilloché work with crisp Arabic calligraphy dated 16 September 1964.",
+      "rev": "Rich purple arabesque engraving anchored by the central numeral 5 and 'FIVE EGYPTIAN POUNDS' legend.",
+      "hist": "Highly sought after by collectors for its distinctive royal violet palette—relatively uncommon among 1960s Egyptian notes.",
+      "sn": "Desirable low double-zero starting serial (008102)."
+    },
+    "ms_my": {
+      "title": "5 Paun Mesir — Keluaran Ungu Diraja Tutankhamun (1964)",
+      "date": "16 Sep 1964",
+      "issuer": "Bank Pusat Mesir",
+      "short": "Keluaran ungu diraja 1960-an yang menampilkan nombor siri rendah bermula 00.",
+      "obv": "Potret Raja Tutankhamun berbingkai ungu lembut dan corak guilloché bertarikh 16 September 1964.",
+      "rev": "Hiasan arabesque ungu kaya dengan angka 5 di bahagian tengah.",
+      "hist": "Digemari pengumpul kerana warna ungunya yang unik dan kehalusan ukiran klasik era 1960-an.",
+      "sn": "Nombor siri rendah bermula dua sifar (008102)."
+    },
+    "zh_cn": {
+      "title": "5 埃及镑 — 图坦卡蒙皇家紫版 (1964)",
+      "date": "1964年9月16日",
+      "issuer": "埃及中央银行",
+      "short": "流通期较短的 1960 年代皇家紫色纸币，带有双零开头低位冠号。",
+      "obv": "图坦卡蒙皇家面具镶嵌于典雅的紫色与羊皮纸色调扭索纹中，标注 1964 年 9 月 16 日行长签名。",
+      "rev": "浓烈的紫色阿拉伯藤蔓防伪雕刻，中央突出数字“5”与“FIVE EGYPTIAN POUNDS”字样。",
+      "hist": "因皇家紫色配色在 1960 年代埃及纸币中相对少见且雕刻极为匀称，深受藏家追捧。",
+      "sn": "双零开头的低位吉祥冠号（008102），极具收藏魅力。"
+    }
+  },
+  {
+    "slug": "11_5_pounds_tut_azhar_1958",
+    "id": "EG-5EGP-1958-AZ",
+    "cat": "5egp",
+    "size": "170 × 90 mm",
+    "serial": "073816",
+    "serialAr": "٠٧٣٨١٦",
+    "fancy": false,
+    "tags": [
+      "tutankhamun",
+      "muhammad_ali",
+      "hapi",
+      "cairo"
+    ],
+    "ar": {
+      "title": "5 جنيهات مصرية — إصدار توت عنخ آمون والقلعة (1958)",
+      "date": "3 فبراير 1958",
+      "issuer": "البنك الأهلي المصري",
+      "short": "أقدم قطعة في المجموعة (1958)، تجمع مسجد محمد علي بالقلعة والقناع الذهبي لتوت عنخ آمون.",
+      "obv": "تصميم ثنائي مدهش يجمع بين جامع محمد علي باشا بقلعة القاهرة على اليسار وقناع الملك توت عنخ آمون على اليمين، داخل إطار كلاسيكي فخم من إصدارات البنك الأهلي المصري.",
+      "rev": "نقش كلاسيكي رمزي أحادي اللون لتمثال «إله النيل» محاطاً برموز الوفرة والخصب باللون الرمادي الداكن.",
+      "hist": "تُعد هذه الورقة أقدم قطعة في هذه المجموعة الكاملة (1958)، وتمثل حقبة الخمسينيات وأواخر إصدارات البنك الأهلي المصري، وهو ما يمنحها مكانة تاريخية رفيعة لدى المهتمين بتاريخ النقد المصري.",
+      "sn": "رقم متناسق وواضح الطباعة (073816)."
+    },
+    "en_sg": {
+      "title": "5 Egyptian Pounds — Tutankhamun & Citadel Heritage Issue (1958)",
+      "date": "3 Feb 1958",
+      "issuer": "National Bank of Egypt",
+      "short": "The oldest note in this collection (1958), uniting the Citadel Mosque and King Tut.",
+      "obv": "A distinguished dual-motif layout pairing the Mosque of Muhammad Ali at the Cairo Citadel on the left with King Tutankhamun's royal mask on the right.",
+      "rev": "Classical monochrome engraving portraying the allegorical Nile River deity statue surrounded by symbols of abundance.",
+      "hist": "The oldest banknote in this archive (1958), capturing late-1950s National Bank of Egypt artistry prior to the Central Bank era.",
+      "sn": "Clean, authentic serial stamping (073816)."
+    },
+    "ms_my": {
+      "title": "5 Paun Mesir — Warisan Tutankhamun & Kubu (1958)",
+      "date": "3 Feb 1958",
+      "issuer": "Bank Negara Mesir",
+      "short": "Wang kertas tertua dalam koleksi ini (1958) menggabungkan Masjid Kubu dan Raja Tut.",
+      "obv": "Reka bentuk dua motif menggandingkan Masjid Muhammad Ali di Kubu Kaherah di kiri dan topeng Tutankhamun di kanan.",
+      "rev": "Ukiran monokrom klasik melambangkan patung dewa Sungai Nil dan kemakmuran.",
+      "hist": "Wang kertas tertua dalam arkib ini (1958), mewakili keindahan cetakan akhir 1950-an oleh Bank Negara Mesir.",
+      "sn": "Cetakan siri yang jelas dan tulen (073816)."
+    },
+    "zh_cn": {
+      "title": "5 埃及镑 — 图坦卡蒙与城堡清真寺遗产版 (1958)",
+      "date": "1958年2月3日",
+      "issuer": "埃及国民银行",
+      "short": "本馆馆藏最古老的纸币（1958年），汇集城堡清真寺与图坦卡蒙面具。",
+      "obv": "别具一格的双主题构图，左侧为开罗城堡的穆罕默德·阿里清真寺，右侧为图坦卡蒙黄金面具，配以埃及国民银行经典华丽边框。",
+      "rev": "经典单色雕刻描绘象征富饶与丰收的尼罗河神雕像。",
+      "hist": "本档案中年份最久远的一张（1958 年），完整保留了中央银行时代前夕埃及国民银行的精妙印制工艺。",
+      "sn": "清晰真实的原始冠号印记（073816）。"
+    }
+  },
+  {
+    "slug": "12_50_piastres_mozarkash_1982",
+    "id": "EG-50PT-1982",
+    "cat": "50pt",
+    "size": "135 × 70 mm",
+    "serial": "9414245",
+    "serialAr": "٩٤١٤٢٤٥",
+    "fancy": false,
+    "tags": [
+      "al_azhar",
+      "ramesses",
+      "cairo"
+    ],
+    "ar": {
+      "title": "50 قرشاً — إصدار الجامع الأزهر المزخرف (1982)",
+      "date": "أغسطس 1982",
+      "issuer": "البنك المركزي المصري",
+      "short": "نسخة الثمانينيات المطورة من تصميم الأزهر ورمسيس الثاني بأرضية أمنية متعددة الألوان.",
+      "obv": "يعرض الوجه الجامع الأزهر الشريف في قلب القاهرة الفاطمية (تأسس عام 970م)، محاطاً في هذه النسخة «المزخرفة» بنقوش هندسية إسلامية أكثر كثافة وتعدد ألوان أمنية لمنع التزوير. يُعد الأزهر من أعرق الجامعات الإسلامية القائمة في العالم ومنارة للطلاب من مصر وماليزيا وسنغافورة.",
+      "rev": "يُبرز الظهر تمثال الملك رمسيس الثاني واقفاً أو ممسكاً بالصولجان الملكي رمزاً للسلطة والحكمة، بجانب مركب فرعوني مقدس وخرطوش ملكي يحمل اسمه بالهيروغليفية، فوق أرضية فنية مفعمة بألوان النيل.",
+      "hist": "تُظهر هذه الورقة التطور الكبير في تقنيات الطباعة الأمنية المصرية مطلع الثمانينيات مع الحفاظ على الرمزية المزدوجة للهوية الإسلامية والحضارة المصرية القديمة.",
+      "sn": "رقم واضح ومميز الترتيب (9414245)."
+    },
+    "en_sg": {
+      "title": "50 Piastres — Al-Azhar Ornate Security Edition (1982)",
+      "date": "August 1982",
+      "issuer": "Central Bank of Egypt",
+      "short": "Enhanced 1980s edition of the Al-Azhar & Ramesses II note with multi-color security tints.",
+      "obv": "Highlights Al-Azhar Mosque in historic Fatimid Cairo (founded 970 CE)—one of the world's oldest continuously operating centers of Islamic learning, welcoming scholars from across the globe including Malaysia and Singapore—framed in denser multi-color Islamic filigree.",
+      "rev": "Features Pharaoh Ramesses II holding the royal crook/scepter symbolizing authority and wisdom, paired with a sacred Nile barque and royal cartouche inscribed in hieroglyphs.",
+      "hist": "Illustrates Egypt's leap in multi-color anti-counterfeit banknote printing during the early 1980s while preserving its beloved cultural pairing.",
+      "sn": "Crisp serial impression (9414245)."
+    },
+    "ms_my": {
+      "title": "50 Piastres — Edisi Berhias Al-Azhar (1982)",
+      "date": "Ogos 1982",
+      "issuer": "Bank Pusat Mesir",
+      "short": "Edisi dipertingkat 1980-an dengan corak keselamatan berwarna-warni.",
+      "obv": "Memaparkan Masjid Al-Azhar di Kaherah (diasaskan 970 Masihi)—antara pusat pengajian Islam tertua di dunia yang menjadi tumpuan pelajar termasuk dari Malaysia dan Singapura—dikelilingi corak geometri Islam yang padat.",
+      "rev": "Menampilkan patung Firaun Ramses II memegang tongkat diraja bersama perahu suci Nil dan kartusy diraja.",
+      "hist": "Memperlihatkan kemajuan teknik percetakan keselamatan pelbagai warna Mesir pada awal 1980-an.",
+      "sn": "Cetakan siri yang terang (9414245)."
+    },
+    "zh_cn": {
+      "title": "50 皮阿斯特 — 爱资哈尔华丽防伪版 (1982)",
+      "date": "1982年8月",
+      "issuer": "埃及中央银行",
+      "short": "1980 年代升级版爱资哈尔与拉美西斯二世纸币，采用多色防伪底纹。",
+      "obv": "呈现开罗法蒂玛王朝时期（公元 970 年创立）的爱资哈尔清真寺——世界最古老的持续办学伊斯兰学术中心之一，历来吸引包括马来西亚与新加坡在内的全球学子——四周环绕更致密的多色伊斯兰几何纹饰。",
+      "rev": "背面印有手持皇家权杖（象征权威与智慧）的法老拉美西斯二世，旁配尼罗河圣船与刻有象形文字的皇家椭圆形王名圈（Cartouche）。",
+      "hist": "体现了 1980 年代初埃及多色防伪印钞技术的飞跃，同时延续了深受喜爱的双文化主题。",
+      "sn": "印刷清晰的冠号（9414245）。"
+    }
+  },
+  {
+    "slug": "13_50_piastres_ramsis_1976",
+    "id": "EG-50PT-1976",
+    "cat": "50pt",
+    "size": "135 × 70 mm",
+    "serial": "0702563",
+    "serialAr": "٠٧٠٢٥٦٣",
+    "fancy": false,
+    "tags": [
+      "al_azhar",
+      "ramesses",
+      "cairo"
+    ],
+    "ar": {
+      "title": "50 قرشاً — إصدار الجامع الأزهر ورمسيس الثاني (1976)",
+      "date": "8 أبريل 1976",
+      "issuer": "البنك المركزي المصري",
+      "short": "قطعة تراثية أنيقة تبرز مآذن الجامع الأزهر الشريف وتمثال الملك رمسيس الثاني.",
+      "obv": "يعرض الوجه واجهة ومآذن الجامع الأزهر الشريف في قلب القاهرة الفاطمية (منطقة الدرب الأحمر والحسين)، بألوان وردية ورمادية متناغمة. تأسس الأزهر عام 970م، وهو من أعرق الجامعات الإسلامية في العالم ومرجعية علمية لطلاب العلم من كل الدول ومنها ماليزيا وسنغافورة.",
+      "rev": "يبرز الظهر الملك رمسيس الثاني (أشهر فراعنة الأسرة التاسعة عشرة) في هيئة مهيبة ممسكاً بالصولجان الملكي رمزاً للسلطة والحكمة، مع مراكب النيل المقدسة والخرطوش الملكي الذي يحمل اسمه بالهيروغليفية فوق زخارف بأجنحة الحماية وأطياف النيل.",
+      "hist": "كانت فئة الـ 50 قرشاً رفيقة الحياة اليومية للمصريين لعقود طويلة، وترمز للجمع بين الهوية الإسلامية (الأزهر) والحضارة المصرية القديمة (رمسيس الثاني) في ورقة واحدة أنيقة.",
+      "sn": "رقم واضح ونظيف الطباعة (0702563)."
+    },
+    "en_sg": {
+      "title": "50 Piastres — Al-Azhar Mosque & Ramesses II (1976)",
+      "date": "8 Apr 1976",
+      "issuer": "Central Bank of Egypt",
+      "short": "Elegant heritage piece spotlighting Al-Azhar Mosque and Pharaoh Ramesses II.",
+      "obv": "Presents the twin minarets and serene facade of Al-Azhar Mosque in Fatimid Cairo (founded 970 CE) in soft rose and slate hues. Al-Azhar stands as a globally respected center of Islamic scholarship with deep ties to students from Malaysia and Singapore.",
+      "rev": "Depicts Pharaoh Ramesses II of the 19th Dynasty holding the royal crook/scepter—an emblem of righteous leadership—set alongside sacred Nile vessels and a royal cartouche over pastel protective wings.",
+      "hist": "An everyday staple in Egyptian life for decades, celebrated for pairing Islamic scholarly heritage with ancient Pharaonic artistry.",
+      "sn": "Clean, legible serial number (0702563)."
+    },
+    "ms_my": {
+      "title": "50 Piastres — Masjid Al-Azhar & Ramses II (1976)",
+      "date": "8 Apr 1976",
+      "issuer": "Bank Pusat Mesir",
+      "short": "Koleksi warisan elegan menampilkan Masjid Al-Azhar dan Firaun Ramses II.",
+      "obv": "Menara dan fasad Masjid Al-Azhar di Kaherah (diasaskan 970 Masihi) dalam tona merah jambu lembut dan kelabu—universiti Islam tersohor yang erat kaitannya dengan pelajar dari Malaysia dan Singapura.",
+      "rev": "Patung Firaun Ramses II memegang tongkat diraja sebagai simbol kepimpinan bersama perahu Nil dan kartusy diraja.",
+      "hist": "Pernah menjadi mata wang harian rakyat Mesir selama beberapa dekad sebelum penggunaan syiling meluas.",
+      "sn": "Nombor siri jelas dan kemas (0702563)."
+    },
+    "zh_cn": {
+      "title": "50 皮阿斯特 — 爱资哈尔清真寺与拉美西斯二世 (1976)",
+      "date": "1976年4月8日",
+      "issuer": "埃及中央银行",
+      "short": "典雅的遗产纸币，聚焦爱资哈尔清真寺与法老拉美西斯二世。",
+      "obv": "以柔和的玫瑰粉与石板灰色调展现开罗爱资哈尔清真寺双宣礼塔与宁静正立面。该寺建于公元 970 年，与马来西亚及新加坡的伊斯兰学者和留学生渊源深厚。",
+      "rev": "刻画第十九王朝法老拉美西斯二世手持皇家权杖，配以尼罗河圣船与王名圈，背景饰以柔和的守护之翼纹样。",
+      "hist": "数十年来一直是埃及民众日常生活的常见面额，以伊斯兰学术传统与古法老艺术的和谐并置而著称。",
+      "sn": "清晰易读的标准冠号（0702563）。"
+    }
+  }
+];
+    const ENCYCLOPEDIA = [
+  {
+    "key": "tutankhamun",
+    "keywords": [
+      "tut",
+      "tutankhamun",
+      "king tut",
+      "توت",
+      "توت عنخ آمون",
+      "kv62",
+      "قناع",
+      "图坦卡蒙",
+      "黄金面具",
+      "法老"
+    ],
+    "ar": {
+      "title": "الملك توت عنخ آمون (الفرعون الذهبي)",
+      "text": "تولّى العرش في التاسعة من عمره في أواخر الأسرة الثامنة عشرة، وأعاد العاصمة الدينية إلى طيبة وعبادة آمون. اكتشف هوارد كارتر مقبرته (KV62) عام 1922 بوادي الملوك شبه كاملة وبداخلها أكثر من 5,000 قطعة أثرية أبرزها قناعه الذهبي الخالص. اختارته مصر في الخمسينيات والستينيات أيقونة على فئات الجنيه و5 و10 جنيهات. يزن القناع الذهبي نحو 10.2 كجم من الذهب الخالص المرصّع باللازورد والفيروز والعقيق والكوارتز، وعندما فتح هوارد كارتر الثقب الأول في المقبرة بدعم اللورد كارنارفون سُئل: «هل ترى شيئاً؟» فأجاب: «نعم، أشياء رائعة!»."
+    },
+    "en_sg": {
+      "title": "Pharaoh Tutankhamun (The Golden Boy King)",
+      "text": "Ascended the throne around age 9 during the late 18th Dynasty, restoring Thebes and the worship of Amun. In 1922, Howard Carter discovered tomb KV62 in the Valley of the Kings nearly intact with over 5,000 artifacts, led by the iconic solid gold mask. Egypt featured him prominently on 1, 5, and 10 Pound notes in the 1950s–1960s. His solid gold mask weighs roughly 10.2 kg and is inlaid with lapis lazuli, turquoise, carnelian, and quartz. When Howard Carter peered inside tomb KV62 funded by Lord Carnarvon and was asked if he could see anything, he famously replied: 'Yes, wonderful things!'"
+    },
+    "ms_my": {
+      "title": "Firaun Tutankhamun (Raja Emas)",
+      "text": "Menaiki takhta sekitar usia 9 tahun pada penghujung Dinasti ke-18 dan memulihkan pemujaan Amun di Thebes. Pada tahun 1922, Howard Carter menemui makam KV62 yang hampir utuh bersama lebih 5,000 artifak termasuk topeng emas tulennya. Potret beliau menghiasi wang kertas 1, 5 dan 10 Paun Mesir era 1950-an–1960-an. Topeng emas tulennya seberat kira-kira 10.2 kg bertatahkan batu lapis lazuli, firus, akik dan kuarza. Saat Howard Carter pertama kali mengintai makam KV62, beliau melafazkan kata-kata masyhur: 'Ya, perkara-perkara yang menakjubkan!'"
+    },
+    "zh_cn": {
+      "title": "法老图坦卡蒙（黄金少年法老）",
+      "text": "约在 9 岁时于第十八王朝末期登基，恢复了底比斯与阿蒙神信仰。1922 年霍华德·卡特在帝王谷发现几乎完好的 KV62 陵墓，出土超过 5,000 件文物，其中纯金面具最为闻名。埃及于 1950–1960 年代将其肖像印在经典的 1、5、10 埃镑纸币上。 其纯金面具重约 10.2 公斤，镶嵌青金石、绿松石、红玉髓与石英。当卡特在卡纳冯勋爵资助下第一次窥视 KV62 陵墓时，曾留下名言：“是的，看到了奇妙的珍宝！”"
+    },
+    "wiki": {
+      "en_sg": "https://en.wikipedia.org/wiki/Tutankhamun",
+      "ms_my": "https://ms.wikipedia.org/wiki/Tutankhamun",
+      "ar": "https://ar.wikipedia.org/wiki/%D8%AA%D9%88%D8%AA_%D8%B9%D9%86%D8%AE_%D8%A2%D9%85%D9%88%D9%86",
+      "zh_cn": "https://zh.wikipedia.org/wiki/%E5%9B%BE%E5%9D%A6%E5%8D%A1%E8%92%99"
+    }
+  },
+  {
+    "key": "ramesses",
+    "keywords": [
+      "ramesses",
+      "ramses",
+      "رمسيس",
+      "قادش",
+      "الصولجان",
+      "كارتوش",
+      "خرطوش",
+      "拉美西斯",
+      "拉美西斯二世",
+      "战车",
+      "权杖",
+      "卡迭石"
+    ],
+    "ar": {
+      "title": "الملك رمسيس الثاني (العظيم)",
+      "text": "أشهر وأقوى ملوك الأسرة التاسعة عشرة، حكم مصر نحو 66 عاماً وشهد عهده نهضة معمارية ضخمة منها معبد أبو سمبل. يظهر على العملات المصرية في مشهدين: واقفاً ممسكاً بالصولجان مع الخرطوش الملكي (الـ 50 قرشاً)، أو قائداً للعجلة الحربية في معركة قادش (الـ 20 جنيهاً 1976). أبرم رمسيس الثاني مع الحيثيين أول معاهدة سلام مكتوبة معروفة في التاريخ بعد معركة قادش. والخرطوش الملكي (الكارتوش) المرسوم حول اسمه يرمز للحبل الملكي الذي يحمي الملك في الدنيا والآخرة."
+    },
+    "en_sg": {
+      "title": "Pharaoh Ramesses II (The Great)",
+      "text": "One of the most powerful rulers of the 19th Dynasty, reigning roughly 66 years and commissioning monumental sites including Abu Simbel. On Egyptian banknotes he appears holding the royal scepter with his cartouche (50 Piastres) and charging in his war chariot at Kadesh (20 Pounds 1976). Following the Battle of Kadesh, Ramesses II signed the earliest known surviving written peace treaty in history with the Hittites. The oval cartouche around his name represents a protective royal rope safeguarding the king."
+    },
+    "ms_my": {
+      "title": "Firaun Ramses II (Yang Agung)",
+      "text": "Pemerintah teragung Dinasti ke-19 yang memerintah sekitar 66 tahun dan membina monumen besar termasuk Abu Simbel. Pada wang kertas Mesir, beliau dipaparkan memegang tongkat diraja (50 Piastres) serta memacu rata perang dalam Pertempuran Kadesh (20 Paun 1976). Selepas Pertempuran Kadesh, beliau memeterai perjanjian damai bertulis tertua dalam sejarah bersama Empayar Hitit. Kartusy bujur di sekeliling namanya melambangkan tali diraja yang melindungi raja."
+    },
+    "zh_cn": {
+      "title": "法老拉美西斯二世（大帝）",
+      "text": "第十九王朝最具权势的法老之一，在位约 66 年，建造了包括阿布辛贝在内的诸多宏伟建筑。在埃及纸币上，他既以手持权杖配王名圈的形象出现（50 皮阿斯特），也以驾驭战车冲锋卡迭石战役的英姿亮相（1976 年 20 埃镑）。 卡迭石战役后，拉美西斯二世与赫梯帝国缔结了人类历史上现存最早的书面和平条约。围绕其姓名的椭圆形王名圈象征护佑法老的神圣绳结。"
+    },
+    "wiki": {
+      "en_sg": "https://en.wikipedia.org/wiki/Ramesses_II",
+      "ms_my": "https://ms.wikipedia.org/wiki/Ramesses_II",
+      "ar": "https://ar.wikipedia.org/wiki/%D8%B1%D9%85%D8%B3%D9%8A%D8%B3_%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A",
+      "zh_cn": "https://zh.wikipedia.org/wiki/%E6%8B%89%E7%BE%8E%E8%A5%BF%E6%96%AF%E4%BA%8C%E4%B8%96"
+    }
+  },
+  {
+    "key": "al_azhar",
+    "keywords": [
+      "azhar",
+      "al-azhar",
+      "الأزهر",
+      "الجامع الأزهر",
+      "القاهرة الفاطمية",
+      "爱资哈尔",
+      "清真寺",
+      "大学",
+      "开罗"
+    ],
+    "ar": {
+      "title": "الجامع الأزهر الشريف",
+      "text": "تأسس عام 970م في قلب القاهرة الفاطمية (منطقة الدرب الأحمر والحسين)، ويُعد من أعرق الجامعات الإسلامية القائمة في العالم. شكّل لقرون منارة للعلم والدين يقصدها طلاب العلم من كل أنحاء العالم، بما في ذلك ماليزيا وسنغافورة. ضم الجامع الأزهر تاريخياً أروقة خاصة للطلاب القادمين من شتى بقاع الأرض، من بينها «رواق الجاوى» الذي احتضن طلاب العلم القادمين من جنوب شرق آسيا (ماليزيا وإندونيسيا وسنغافورة) لقرون طويلة."
+    },
+    "en_sg": {
+      "title": "Al-Azhar Mosque & University",
+      "text": "Founded in 970 CE in Fatimid Cairo, Al-Azhar is one of the world's oldest continuously operating Islamic centers of learning. For centuries it has welcomed scholars and students from across the globe, including strong ties with Malaysia and Singapore. Historically, Al-Azhar housed dedicated study arcades (Riwaqs) for international scholars—including the famed Riwaq al-Jawa, welcoming students from Southeast Asia (Malaysia, Indonesia, and Singapore) for centuries."
+    },
+    "ms_my": {
+      "title": "Masjid & Universiti Al-Azhar",
+      "text": "Diasaskan pada tahun 970 Masihi di Kaherah Fatimiyyah, Al-Azhar merupakan antara pusat pengajian Islam tertua di dunia yang masih beroperasi dan menjadi tumpuan pelajar dari seluruh dunia termasuk Malaysia dan Singapura. Dari segi sejarah, Al-Azhar mempunyai ruang pengajian khas (Riwaq) termasuk 'Riwaq al-Jawa' yang menjadi tempat tumpuan penuntut ilmu dari Asia Tenggara (Malaysia, Indonesia dan Singapura)."
+    },
+    "zh_cn": {
+      "title": "爱资哈尔清真寺及大学",
+      "text": "创立于公元 970 年开罗法蒂玛王朝时期，是世界上最古老且持续办学的伊斯兰学术中心之一。数个世纪以来吸引了来自全球包括马来西亚与新加坡的众多学者与留学生。 历史上爱资哈尔曾为各地学子设立专门书廊（Riwaq），其中包括长期接纳马来西亚、印度尼西亚与新加坡等地东南亚学子的“爪哇书廊”。"
+    },
+    "wiki": {
+      "en_sg": "https://en.wikipedia.org/wiki/Al-Azhar_Mosque",
+      "ms_my": "https://ms.wikipedia.org/wiki/Masjid_Al-Azhar",
+      "ar": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9_%D8%A7%D9%84%D8%A3%D8%B2%D9%87%D8%B1",
+      "zh_cn": "https://zh.wikipedia.org/wiki/%E7%88%B1%E8%B5%84%E5%93%88%E5%B0%94%E6%B8%85%E7%9C%9F%E5%AF%BA"
+    }
+  },
+  {
+    "key": "abu_simbel",
+    "keywords": [
+      "abu simbel",
+      "simbel",
+      "أبو سمبل",
+      "ابو سمبل",
+      "النوبة",
+      "阿布辛贝",
+      "神庙",
+      "努比亚"
+    ],
+    "ar": {
+      "title": "معبد أبو سمبل",
+      "text": "معبد صخري ضخم نحته الملك رمسيس الثاني في جنوب مصر بالنوبة، ويشتهر بتماثيله الأربعة الجالسة الضخمة وظاهرة تعامد الشمس على قدس الأقداس مرتين سنوياً. في الستينيات نفذت اليونسكو أضخم عملية إنقاذ أثري بنقل المعبد بالكامل وتقطيعه إلى أكثر من 1,000 كتلة حجرية وإعادة بنائه على ارتفاع أعلى بـ 65 متراً بعيداً عن مياه بحيرة ناصر. وتتعامد الشمس يومي 22 فبراير و22 أكتوبر لتقطع مسافة 60 متراً داخل الجبل وتضيء قدس الأقداس."
+    },
+    "en_sg": {
+      "title": "Great Temple of Abu Simbel",
+      "text": "A colossal rock-cut temple commissioned by Ramesses II in southern Egypt, famous for its four giant seated statues and the solar alignment that illuminates its inner sanctuary twice a year. In the 1960s, UNESCO led a monumental rescue cutting the entire temple into over 1,000 stone blocks and rebuilding it 65 meters higher above Lake Nasser. Every February 22 and October 22, sunlight penetrates 60 meters inside to illuminate the inner sanctuary."
+    },
+    "ms_my": {
+      "title": "Kuil Besar Abu Simbel",
+      "text": "Kuil gergasi yang dipahat pada tebing batu oleh Ramses II di selatan Mesir, terkenal dengan empat patung duduk raksasa dan fenomena cahaya matahari menyinari ruang suci dua kali setahun. Pada tahun 1960-an, UNESCO memotong kuil ini kepada lebih 1,000 blok batu untuk dibina semula 65 meter lebih tinggi dari Tasik Nasser. Setiap 22 Februari dan 22 Oktober, cahaya matahari menembusi 60 meter ke dalam ruang suci."
+    },
+    "zh_cn": {
+      "title": "阿布辛贝大神庙",
+      "text": "由拉美西斯二世下令在埃及南部岩壁上开凿的巨型神庙，以门口四尊巨大坐像以及每年两次阳光直射圣殿内部的奇观闻名于世。 1960 年代联合国教科文组织将其切割成 1,000 多块巨石整体抬升 65 米重建。每年 2 月 22 日与 10 月 22 日，阳光会直射深入山体 60 米照亮圣殿。"
+    },
+    "wiki": {
+      "en_sg": "https://en.wikipedia.org/wiki/Abu_Simbel",
+      "ms_my": "https://ms.wikipedia.org/wiki/Abu_Simbel",
+      "ar": "https://ar.wikipedia.org/wiki/%D8%A3%D8%A8%D9%88_%D8%B3%D9%85%D8%A8%D9%84",
+      "zh_cn": "https://zh.wikipedia.org/wiki/%E9%98%BF%E5%B8%83%E8%BE%9B%E8%B4%9D%E7%A5%9E%E5%BA%99"
+    }
+  },
+  {
+    "key": "qaitbay",
+    "keywords": [
+      "qaitbay",
+      "قايتباي",
+      "المملوكي",
+      "مملوكي",
+      "盖特贝",
+      "马穆鲁克",
+      "苏丹"
+    ],
+    "ar": {
+      "title": "مسجد ومدرسة السلطان قايتباي",
+      "text": "بُني عام 1474م بالقاهرة التاريخية، ويُعد تحفة العمارة المملوكية الجركسية بقبته الحجرية المنقوشة بدقة ومئذنته الرشيقة متعددة الطبقات."
+    },
+    "en_sg": {
+      "title": "Mosque-Madrasa of Sultan Qaitbay",
+      "text": "Built in 1474 CE in historic Cairo, it is widely regarded as the crowning jewel of Mamluk architecture for its carved stone dome and graceful multi-tiered minaret."
+    },
+    "ms_my": {
+      "title": "Masjid-Madrasah Sultan Qaitbay",
+      "text": "Dibina pada 1474 Masihi di Kaherah bersejarah, ia diiktiraf sebagai mahakarya seni bina Mamluk dengan kubah batu berukir dan menara bertingkat yang halus."
+    },
+    "zh_cn": {
+      "title": "苏丹盖特贝清真寺及经学院",
+      "text": "建于公元 1474 年开罗历史城区，以精雕石质圆顶和优雅的多层宣礼塔被公认为马穆鲁克建筑的巅峰之作。"
+    },
+    "wiki": {
+      "en_sg": "https://en.wikipedia.org/wiki/Mosque_and_Madrasa_of_Sultan_Qaytbay",
+      "ms_my": "https://en.wikipedia.org/wiki/Mosque_and_Madrasa_of_Sultan_Qaytbay",
+      "ar": "https://ar.wikipedia.org/wiki/%D9%85%D8%B3%D8%AC%D8%AF_%D9%88%D9%85%D8%AF%D8%B1%D8%B3%D8%A9_%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86_%D9%82%D8%A7%D9%8A%D8%AA%D8%A8%D8%A7%D9%8A",
+      "zh_cn": "https://en.wikipedia.org/wiki/Mosque_and_Madrasa_of_Sultan_Qaytbay"
+    }
+  },
+  {
+    "key": "ibn_tulun",
+    "keywords": [
+      "ibn tulun",
+      "tolon",
+      "ابن طولون",
+      "الملوية",
+      "伊本图伦",
+      "螺旋",
+      "宣礼塔"
+    ],
+    "ar": {
+      "title": "جامع أحمد بن طولون",
+      "text": "اكتمل بناؤه عام 879م بالقاهرة وهو أقدم مسجد قائم في مصر محتفظاً بحالته الأصلية. يتميز بمئذنته الملوية الفريدة ذات السلم الخارجي وصحنه الواسع وأقواسه المبنية من الآجر."
+    },
+    "en_sg": {
+      "title": "Mosque of Ahmad ibn Tulun",
+      "text": "Completed in 879 CE, it is the oldest mosque in Cairo surviving in its original form, instantly recognizable by its unique external spiral minaret and spacious brick courtyard."
+    },
+    "ms_my": {
+      "title": "Masjid Ahmad ibn Tulun",
+      "text": "Siap dibina pada 879 Masihi, ia merupakan masjid tertua di Kaherah yang kekal dalam bentuk asalnya dengan menara pilin luar yang sangat unik."
+    },
+    "zh_cn": {
+      "title": "艾哈迈德·伊本·图伦清真寺",
+      "text": "公元 879 年竣工，是开罗现存最古老且保持原貌的清真寺，以其独特的外螺旋宣礼塔和宽阔砖砌庭院而独树一帜。"
+    },
+    "wiki": {
+      "en_sg": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+      "ms_my": "https://ms.wikipedia.org/wiki/Masjid_Ibn_Tulun",
+      "ar": "https://ar.wikipedia.org/wiki/%D9%85%D8%B3%D8%AC%D8%AF_%D8%A3%D8%AD%D9%85%D8%AF_%D8%A8%D9%86_%D8%B7%D9%88%D9%84%D9%88%D9%86",
+      "zh_cn": "https://zh.wikipedia.org/wiki/%E4%BC%8A%E6%9C%AC%C2%B7%E5%9B%BE%E4%BC%A6%E6%B8%85%E7%9C%9F%E5%AF%BA"
+    }
+  },
+  {
+    "key": "muhammad_ali",
+    "keywords": [
+      "muhammad ali",
+      "citadel",
+      "محمد علي",
+      "القلعة",
+      "المرمر",
+      "穆罕默德阿里",
+      "城堡",
+      "雪花石膏"
+    ],
+    "ar": {
+      "title": "جامع محمد علي بالقلعة (مسجد المرمر)",
+      "text": "يعلو قلعة صلاح الدين الأيوبي بالقاهرة ويُعد أبرز معلم عثماني فيها. بُني في النصف الأول من القرن التاسع عشر ويتميز بمآذنه الرفيعة الشاهقة وقبته المركزية."
+    },
+    "en_sg": {
+      "title": "Mosque of Muhammad Ali (Alabaster Mosque)",
+      "text": "Crowning the Cairo Citadel, this 19th-century Ottoman-style landmark is renowned for its towering slender minarets and soaring central dome overlooking Cairo."
+    },
+    "ms_my": {
+      "title": "Masjid Muhammad Ali (Masjid Alabaster)",
+      "text": "Terletak megah di puncak Kubu Kaherah, masjid gaya Uthmaniyyah abad ke-19 ini terkenal dengan menara tinggi yang ramping serta kubah besarnya."
+    },
+    "zh_cn": {
+      "title": "穆罕默德·阿里清真寺（雪花石膏清真寺）",
+      "text": "高踞开罗萨拉丁城堡之巅，建于十九世纪，以高耸纤细的奥斯曼式宣礼塔与俯瞰全城的宏伟圆顶成为开罗标志性地标。"
+    },
+    "wiki": {
+      "en_sg": "https://en.wikipedia.org/wiki/Mosque_of_Muhammad_Ali",
+      "ms_my": "https://ms.wikipedia.org/wiki/Masjid_Muhammad_Ali",
+      "ar": "https://ar.wikipedia.org/wiki/%D8%AC%D8%A7%D9%85%D8%B9_%D9%85%D8%AD%D9%85%D8%AF_%D8%B9%D9%84%D9%8A",
+      "zh_cn": "https://zh.wikipedia.org/wiki/%E7%A9%86%E7%BD%95%E9%BB%98%E5%BE%B7%C2%B7%E9%98%BF%E9%87%8C%E6%B8%85%E7%9C%9F%E5%AF%BA"
+    }
+  },
+  {
+    "key": "khafre",
+    "keywords": [
+      "khafre",
+      "khafra",
+      "خفرع",
+      "الهرم",
+      "الأهرامات",
+      "جيزة",
+      "哈夫拉",
+      "金字塔",
+      "吉萨",
+      "狮身人面像"
+    ],
+    "ar": {
+      "title": "الملك خفرع وأهرامات الجيزة",
+      "text": "من فراعنة الأسرة الرابعة ومشيّد الهرم الثاني بالجيزة، ويرتبط اسمه بتمثال أبو الهول العظيم. يظهر تمثاله الملكي الجالس أمام الأهرامات على ظهر الـ 10 جنيهات (1978)."
+    },
+    "en_sg": {
+      "title": "Pharaoh Khafre & Giza Pyramids",
+      "text": "A 4th Dynasty ruler credited with building the second Pyramid of Giza and closely associated with the Great Sphinx. His iconic seated statue appears before the pyramids on the 1978 10-Pound note."
+    },
+    "ms_my": {
+      "title": "Firaun Khafre & Piramid Giza",
+      "text": "Pemerintah Dinasti ke-4 yang membina Piramid kedua Giza dan dikaitkan dengan Patung Sphinx Agung. Patung duduk beliau tertera pada wang kertas 10 Paun (1978)."
+    },
+    "zh_cn": {
+      "title": "法老哈夫拉与吉萨金字塔",
+      "text": "第四王朝法老，吉萨第二座金字塔的建造者，并与大狮身人面像密切相关。其经典坐像与金字塔一同出现在 1978 年版 10 埃镑背面。"
+    },
+    "wiki": {
+      "en_sg": "https://en.wikipedia.org/wiki/Khafre",
+      "ms_my": "https://ms.wikipedia.org/wiki/Khafre",
+      "ar": "https://ar.wikipedia.org/wiki/%D8%AE%D9%81%D8%B1%D8%B9",
+      "zh_cn": "https://zh.wikipedia.org/wiki/%E5%93%88%E5%A4%AB%E6%8B%89"
+    }
+  },
+  {
+    "key": "rifai",
+    "keywords": [
+      "rifai",
+      "al-rifai",
+      "الرفاعي",
+      "جامع الرفاعي",
+      "里法伊",
+      "皇室"
+    ],
+    "ar": {
+      "title": "جامع الرفاعي",
+      "text": "يقع بميدان القلعة بالقاهرة واكتمل بناؤه عام 1912م بطراز مملوكي مهيب، ويضم أضرحة عدد من حكام مصر التاريخيين."
+    },
+    "en_sg": {
+      "title": "Al-Rifa’i Mosque",
+      "text": "Standing opposite the Cairo Citadel and completed in 1912 in neo-Mamluk style, Al-Rifa’i Mosque is a grand royal mausoleum and architectural icon."
+    },
+    "ms_my": {
+      "title": "Masjid Al-Rifa’i",
+      "text": "Terletak berhadapan Kubu Kaherah dan siap pada 1912 dalam gaya neo-Mamluk, ia merupakan mercu tanda seni bina diraja di Mesir."
+    },
+    "zh_cn": {
+      "title": "里法伊清真寺",
+      "text": "矗立于开罗城堡对面，1912 年以新马穆鲁克风格完工，是宏伟的埃及皇室陵寝及建筑地标。"
+    },
+    "wiki": {
+      "en_sg": "https://en.wikipedia.org/wiki/Al-Rifa%27i_Mosque",
+      "ms_my": "https://ms.wikipedia.org/wiki/Masjid_Al-Rifa%27i",
+      "ar": "https://ar.wikipedia.org/wiki/%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%B1%D9%81%D8%A7%D8%B9%D9%8A",
+      "zh_cn": "https://en.wikipedia.org/wiki/Al-Rifa%27i_Mosque"
+    }
+  },
+  {
+    "key": "philae",
+    "keywords": [
+      "philae",
+      "فيلة",
+      "معبد فيلة",
+      "أسوان",
+      "تراجان",
+      "菲莱",
+      "阿斯旺",
+      "伊希斯"
+    ],
+    "ar": {
+      "title": "معبد فيلة بأسوان",
+      "text": "مجمع معابد فرعونية مخصص لإيزيس بأسوان. توثقه ورقة الـ 1 جنيه (1960) في موقعه الأصلي قبل حملة اليونسكو العالمية لنقله إلى جزيرة أجيلكا."
+    },
+    "en_sg": {
+      "title": "Philae Temple (Aswan)",
+      "text": "An ancient temple complex in Aswan dedicated to Isis. The 1960 1-Pound note preserves its original island setting before UNESCO relocated it to Agilkia Island."
+    },
+    "ms_my": {
+      "title": "Kuil Philae (Aswan)",
+      "text": "Kompleks kuil purba di Aswan. Wang kertas 1 Paun (1960) merakam lokasi asal kuil ini sebelum dipindahkan oleh UNESCO ke Pulau Agilkia."
+    },
+    "zh_cn": {
+      "title": "菲莱神庙（阿斯旺）",
+      "text": "位于阿斯旺供奉伊希斯女神的古神庙群。1960 年版 1 埃镑纸币记录了它在联合国教科文组织搬迁工程之前位于原址岛屿的历史风貌。"
+    },
+    "wiki": {
+      "en_sg": "https://en.wikipedia.org/wiki/Philae",
+      "ms_my": "https://ms.wikipedia.org/wiki/Philae",
+      "ar": "https://ar.wikipedia.org/wiki/%D9%81%D9%8A%D9%84%D8%A9",
+      "zh_cn": "https://zh.wikipedia.org/wiki/%E8%8F%B2%E8%8E%B1"
+    }
+  },
+  {
+    "key": "hapi",
+    "keywords": [
+      "hapi",
+      "nile",
+      "حابي",
+      "النيل",
+      "إله النيل",
+      "الفيضان",
+      "哈皮",
+      "尼罗河",
+      "丰收"
+    ],
+    "ar": {
+      "title": "حابي — رمز فيضان النيل",
+      "text": "في الميثولوجيا المصرية القديمة كان حابي يجسّد روح فيضان النيل السنوي الذي يجلب الطمي والخصب والحياة لوادي النيل، ويظهر على ظهر الـ 5 جنيهات (1978 و1958)."
+    },
+    "en_sg": {
+      "title": "Hapi — Spirit of the Nile Flood",
+      "text": "In ancient Egyptian tradition, Hapi personified the annual flooding of the Nile that brought fertile silt and prosperity. Depicted on the reverses of the 1958 and 1978 5-Pound notes."
+    },
+    "ms_my": {
+      "title": "Hapi — Semangat Banjir Sungai Nil",
+      "text": "Dalam kepercayaan Mesir Purba, Hapi melambangkan banjir tahunan Sungai Nil yang membawa kesuburan. Dipaparkan pada bahagian belakang wang kertas 5 Paun (1958 dan 1978)."
+    },
+    "zh_cn": {
+      "title": "哈皮 — 尼罗河泛滥之神",
+      "text": "在古埃及传统中，哈皮象征每年带来肥沃淤泥与富足的尼罗河泛滥，出现在 1958 年与 1978 年版 5 埃镑纸币背面。"
+    },
+    "wiki": {
+      "en_sg": "https://en.wikipedia.org/wiki/Hapi_(Nile_god)",
+      "ms_my": "https://en.wikipedia.org/wiki/Hapi_(Nile_god)",
+      "ar": "https://ar.wikipedia.org/wiki/%D8%AD%D8%A7%D8%A8%D9%8A",
+      "zh_cn": "https://zh.wikipedia.org/wiki/%E5%93%88%E7%9A%AE"
+    }
+  }
+];
 
-    let currentLang = 'en_sg';
-    let currentFilter = 'all';
+    function getNoteYear(n) {
+      const m = n.id.match(/(19\d{2}|20\d{2})/);
+      return m ? parseInt(m[1], 10) : 1970;
+    }
+
+    let state = {
+      lang: "en_sg",
+      currency: "USD",
+      userPickedCurrency: false,
+      view: "collection",
+      noteFilter: "all",
+      search: "",
+      sort: "default",
+      encycQuery: "",
+      rates: { SGD: 1, MYR: 3.30, USD: 0.74 },
+      isLiveRate: false,
+      cart: JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")
+    };
+
+    function saveCart() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart)); }
+
+    async function fetchLiveRates() {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 3500);
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/SGD", { signal: ctrl.signal });
+        const data = await res.json();
+        if (data && data.rates && data.rates.MYR && data.rates.USD) {
+          state.rates.MYR = data.rates.MYR;
+          state.rates.USD = data.rates.USD;
+          state.isLiveRate = true;
+        }
+      } catch (e) { state.isLiveRate = false; }
+      clearTimeout(timer);
+      render();
+    }
+
+    function openStoryModal(slug) {
+      const n = NOTES.find(x => x.slug === slug);
+      if (!n) return;
+      const t = UI[state.lang] || UI.en_sg;
+      const d = n[state.lang] || n.en_sg;
+      const serialDisp = state.lang === "ar" ? n.serialAr : n.serial;
+      document.getElementById("storyModalTitle").textContent = d.title;
+      document.getElementById("storyModalBody").innerHTML = `
+        <div class="spec-grid" style="margin-bottom:14px;">
+          <div><div class="spec-label">${t.lblSerial}</div><div class="spec-val">${serialDisp}</div></div>
+          <div><div class="spec-label">${t.lblDate}</div><div class="spec-val">${d.date}</div></div>
+          <div><div class="spec-label">${t.lblSize}</div><div class="spec-val">${n.size}</div></div>
+          <div><div class="spec-label">${t.lblIssuer}</div><div class="spec-val">${d.issuer}</div></div>
+        </div>
+        <div class="story-section"><h4>${t.lblModalObv}</h4><p>${d.obv}</p></div>
+        <div class="story-section"><h4>${t.lblModalRev}</h4><p>${d.rev}</p></div>
+        <div class="story-section"><h4>${t.lblModalHist}</h4><p>${d.hist}</p></div>
+        <div class="story-section"><h4>${t.lblModalSn}</h4><p>${d.sn}</p></div>
+        <div class="story-section">
+          <h4>${t.wikiLinksTitle}</h4>
+          <div class="wiki-row">
+            ${(n.tags || []).filter(tg => ENCYCLOPEDIA.some(e => e.key === tg)).map(tg => {
+              const ent = ENCYCLOPEDIA.find(e => e.key === tg);
+              const name = (ent[state.lang] || ent.en_sg).title.split("(")[0].split("—")[0].trim();
+              const url = (ent.wiki && (ent.wiki[state.lang] || ent.wiki.en_sg)) || "#";
+              return `<a class="wiki-btn" href="${url}" target="_blank" rel="noopener">📖 ${name}</a>`;
+            }).join("")}
+          </div>
+        </div>
+      `;
+      document.getElementById("storyBackdrop").classList.add("open");
+    }
+
+    function renderEncyclopedia() {
+      const t = UI[state.lang] || UI.en_sg;
+      document.getElementById("encycHeading").textContent = t.encycHeading;
+      document.getElementById("encycSub").textContent = t.encycSub;
+      document.getElementById("encycInput").placeholder = t.encycPlaceholder;
+      document.getElementById("encycClearBtn").textContent = t.encycClear;
+
+      const chipsEl = document.getElementById("encycChips");
+      chipsEl.innerHTML = ENCYCLOPEDIA.map(e => {
+        const title = (e[state.lang] || e.en_sg).title.split("(")[0].split("—")[0].trim();
+        return `<button class="chip ${state.encycQuery.toLowerCase() === e.key ? 'active' : ''}" onclick="setEncycQuery('${e.key}')">${title}</button>`;
+      }).join("");
+
+      const q = state.encycQuery.trim().toLowerCase();
+      const matches = ENCYCLOPEDIA.filter(e => {
+        if (!q) return true;
+        if (e.key === q) return true;
+        const hay = [e.key, ...e.keywords, e.ar.title, e.ar.text, e.en_sg.title, e.en_sg.text, e.ms_my.title, e.ms_my.text, e.zh_cn.title, e.zh_cn.text].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      const resEl = document.getElementById("encycResults");
+      if (matches.length === 0) {
+        resEl.innerHTML = `<div class="empty-msg">${t.encycNoMatch}</div>`;
+        return;
+      }
+
+      resEl.innerHTML = matches.map(e => {
+        const info = e[state.lang] || e.en_sg;
+        const relNotes = NOTES.filter(n => (n.tags || []).includes(e.key));
+        const relHtml = relNotes.map(n => {
+          const nd = n[state.lang] || n.en_sg;
+          return `<button class="btn-outline" onclick="openStoryModal('${n.slug}')">📜 ${nd.title}</button>`;
+        }).join("");
+        return `
+          <div class="encyc-card">
+            <h3>${info.title}</h3>
+            <p>${info.text}</p>
+            <div style="font-size:12.5px;color:var(--gold-soft);font-weight:700;margin-bottom:8px;">${t.encycRelated}</div>
+            <div class="related-notes-row">${relHtml}</div>
+            <div class="wiki-row">
+              <a class="wiki-btn" href="${(e.wiki && (e.wiki[state.lang] || e.wiki.en_sg)) || '#'}" target="_blank" rel="noopener">${t.wikiLabel}</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setEncycQuery(val) {
+      state.encycQuery = val;
+      document.getElementById("encycInput").value = val;
+      renderEncyclopedia();
+    }
 
     function render() {
-      const t = UI[currentLang];
-      document.documentElement.lang = currentLang === 'ar' ? 'ar' : (currentLang === 'ms_my' ? 'ms' : 'en');
+      try { _renderInner(); } catch (err) { console.error(err); }
+    }
+
+    function _renderInner() {
+      const t = UI[state.lang] || UI.en_sg;
+      document.documentElement.lang = state.lang === "ar" ? "ar" : (state.lang === "ms_my" ? "ms" : (state.lang === "zh_cn" ? "zh-CN" : "en"));
       document.body.dir = t.dir;
 
-      document.getElementById('nav-brand').textContent = t.navBrand;
-      document.getElementById('hero-left').textContent = t.heroLeft;
-      document.getElementById('hero-right').textContent = t.heroRight;
-      document.getElementById('hero-sub').textContent = t.heroSub;
-      document.getElementById('hero-pill').textContent = t.heroPill;
-      document.getElementById('tut-title').textContent = t.tutTitle;
-      document.getElementById('tut-brief').textContent = t.tutBrief;
-      document.getElementById('footer-text').textContent = t.footer;
-      document.getElementById('zoom-close').textContent = t.closeZoom;
+      document.getElementById("nav-brand").textContent = t.navBrand;
+      document.getElementById("globe-hint").textContent = t.langHint;
+      document.getElementById("lang-globe").value = state.lang;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("hero-pill").textContent = t.heroPill;
 
-      const tutMore = document.getElementById('tut-more');
-      const tutToggle = document.getElementById('tut-toggle');
-      tutToggle.textContent = tutMore.classList.contains('open') ? t.tutMoreClose : t.tutMoreOpen;
-      tutMore.innerHTML = t.tutBoxes.map(b => `<div class="spotlight-box"><h4>${b.h}</h4><p>${b.p}</p></div>`).join('');
+      document.getElementById("tabCollectionBtn").textContent = t.tabCollection;
+      document.getElementById("tabEncyclopediaBtn").textContent = t.tabEncyclopedia;
+      document.getElementById("tabCollectionBtn").classList.toggle("active", state.view === "collection");
+      document.getElementById("tabEncyclopediaBtn").classList.toggle("active", state.view === "encyclopedia");
+      document.getElementById("collectionView").style.display = state.view === "collection" ? "block" : "none";
+      document.getElementById("encyclopediaView").style.display = state.view === "encyclopedia" ? "block" : "none";
 
-            const hintEl = document.getElementById('globe-hint');
-      if (hintEl) hintEl.textContent = t.langHint;
-      const globeEl = document.getElementById('lang-globe');
-      if (globeEl) globeEl.value = currentLang;
+      document.getElementById("tut-title").textContent = t.tutTitle;
+      const tutMore = document.getElementById("tut-more");
+      document.getElementById("tut-toggle").textContent = tutMore.classList.contains("open") ? t.tutClose : t.tutOpen;
+      tutMore.innerHTML = t.tutBoxes.map(b => `<div class="spotlight-box"><h4>${b.h}</h4><p>${b.p}</p></div>`).join("") +
+        `<div class="spotlight-cta-row"><button class="grading-cta-btn" onclick="filterTutNotes()">${t.tutShowNotesBtn}</button></div>`;
 
-      const filtersEl = document.getElementById('filters');
-      filtersEl.innerHTML = t.filters.map(f =>
-        `<button class="chip ${f.id === currentFilter ? 'active' : ''}" data-filter="${f.id}">${f.label}</button>`
-      ).join('');
-      filtersEl.querySelectorAll('.chip').forEach(ch => {
-        ch.addEventListener('click', () => {
-          currentFilter = ch.dataset.filter;
-          render();
-        });
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      const sortEl = document.getElementById("sortSelect"); if (sortEl.dataset.lang !== state.lang) { sortEl.innerHTML = t.sortOptions.map(o => `<option value="${o.v}">${o.l}</option>`).join(""); sortEl.dataset.lang = state.lang; } sortEl.value = state.sort;
+      document.getElementById("headingBanknotes").textContent = t.headingBanknotes;
+      document.getElementById("pricingNoteBar").innerHTML = t.pricingNoteHtml;
+      document.getElementById("openGradingBtn").textContent = t.gradingBtn;
+      document.getElementById("gradingTitle").textContent = t.gradingTitle;
+      document.getElementById("gradingContent").innerHTML = t.grades.map(g => `<div class="grade-row"><strong>${g.code}:</strong> ${g.desc}</div>`).join("");
+
+      document.getElementById("cartBtnLabel").textContent = t.cartBtn;
+      document.getElementById("cartTitle").textContent = t.cartTitle;
+      document.getElementById("totalLabel").textContent = t.totalLabel;
+      document.getElementById("waBtnLabel").textContent = t.waBtn;
+      document.getElementById("zoom-close").textContent = t.closeZoom;
+      document.getElementById("footerText").innerHTML = t.footerHtml;
+
+      const prefix = state.isLiveRate ? t.rateLive : t.rateFallback;
+      document.getElementById("rateStatus").textContent = `${prefix}: 1 SGD = ${state.rates.MYR.toFixed(2)} MYR | ${state.rates.USD.toFixed(2)} USD`;
+      document.querySelectorAll(".curr-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.curr === state.currency));
+
+      const fEl = document.getElementById("banknoteFilters");
+      fEl.innerHTML = t.filters.map(f => `<button type="button" class="chip ${f.id === state.noteFilter ? "active" : ""}" data-filter="${f.id}">${f.label}</button>`).join("");
+
+      const q = state.search.trim().toLowerCase();
+      let list = NOTES.filter(n => {
+        if (state.noteFilter === "fancy" && !n.fancy) return false;
+        if (state.noteFilter === "tut" && !(n.tags || []).includes("tutankhamun")) return false;
+        if (!["all", "fancy", "tut"].includes(state.noteFilter) && n.cat !== state.noteFilter) return false;
+        if (!q) return true;
+        const hay = `${n.id} ${n.serial} ${n.ar.title} ${n.en_sg.title} ${n.ms_my.title} ${n.zh_cn.title} ${n.en_sg.date}`.toLowerCase();
+        return hay.includes(q);
       });
 
-      const list = NOTES.filter(n => {
-        if (currentFilter === 'all') return true;
-        if (currentFilter === 'fancy') return n.fancy;
-        return n.cat === currentFilter;
+      if (state.sort === "year_asc") list.sort((a, b) => getNoteYear(a) - getNoteYear(b));
+      else if (state.sort === "year_desc") list.sort((a, b) => getNoteYear(b) - getNoteYear(a));
+
+      const imgLang = state.lang === "ms_my" ? "ms_my" : "en_sg";
+      const grid = document.getElementById("notes-grid");
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-msg">${t.noResults}</div>`;
+      } else {
+        grid.innerHTML = list.map(n => {
+          const d = n[state.lang] || n.en_sg;
+          const imgSrc = `cards/${n.slug}/${n.slug}_${imgLang}.jpg`;
+          const serialDisp = state.lang === "ar" ? n.serialAr : n.serial;
+          return `
+            <article class="card">
+              <div class="card-img-wrap" data-src="${imgSrc}">
+                <img src="${imgSrc}" alt="${d.title}" loading="lazy" />
+                ${n.fancy ? `<span class="fancy-tag">${t.fancyBadge}</span>` : ""}
+                <span class="zoom-badge">${t.zoomBadge}</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta-top"><span>${n.id}</span><span>${n.size}</span></div>
+                <h3 class="card-title">${d.title}</h3>
+                <p class="card-short">${d.short}</p>
+                <div class="spec-grid">
+                  <div><div class="spec-label">${t.lblSerial}</div><div class="spec-val">${serialDisp}</div></div>
+                  <div><div class="spec-label">${t.lblDate}</div><div class="spec-val">${d.date}</div></div>
+                  <div><div class="spec-label">${t.lblSize}</div><div class="spec-val">${n.size}</div></div>
+                  <div><div class="spec-label">${t.lblIssuer}</div><div class="spec-val">${d.issuer}</div></div>
+                </div>
+                <button class="story-cta-btn" onclick="openStoryModal('${n.slug}')">${t.storyBtn}</button>
+                <div class="card-actions">
+                  <span class="price-tag">${t.priceOnReq}</span>
+                  <button class="add-btn" onclick="addToCart('${n.slug}')">${t.addToCart}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      grid.querySelectorAll(".card-img-wrap").forEach(wrap => {
+        wrap.addEventListener("click", () => openZoom(wrap.dataset.src));
       });
 
-      const grid = document.getElementById('cards-grid');
-      grid.innerHTML = list.map(n => {
-        const d = n[currentLang];
-        const imgLang = currentLang === 'ms_my' ? 'ms_my' : 'en_sg';
-        const imgSrc = `cards/${n.slug}/${n.slug}_${imgLang}.jpg`;
-        const serialDisp = currentLang === 'ar' ? n.serialAr : n.serial;
+      renderEncyclopedia();
+      renderCart();
+    }
+
+    function filterTutNotes() {
+      state.noteFilter = "tut";
+      state.view = "collection";
+      render();
+      document.getElementById("banknoteFilters").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function addToCart(slug) {
+      const found = state.cart.find(i => i.id === slug);
+      if (found) found.qty += 1; else state.cart.push({ id: slug, qty: 1 });
+      saveCart(); renderCart();
+      document.getElementById("cartBackdrop").classList.add("open");
+    }
+
+    function changeQty(slug, delta) {
+      const idx = state.cart.findIndex(i => i.id === slug);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveCart(); renderCart();
+    }
+
+    function renderCart() {
+      const t = UI[state.lang] || UI.en_sg;
+      const container = document.getElementById("cartItemsContainer");
+      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("cartTotal").textContent = totalQty;
+      const waBtn = document.getElementById("checkoutWaBtn");
+      if (state.cart.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted);text-align:center;margin-top:2rem;">${t.emptyCart}</p>`;
+        waBtn.disabled = true; return;
+      }
+      container.innerHTML = state.cart.map(item => {
+        const n = NOTES.find(x => x.slug === item.id);
+        if (!n) return "";
         return `
-          <article class="card">
-            <div class="card-img-wrap" data-src="${imgSrc}" data-alt="${d.title}">
-              <img src="${imgSrc}" alt="${d.title}" loading="lazy" />
-              ${n.fancy ? `<span class="fancy-tag">${t.fancyBadge}</span>` : ''}
-              <span class="zoom-badge">${t.zoomBadge}</span>
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700;font-size:13px;">${(n[state.lang] || n.en_sg).title}</div>
+              <small style="color:var(--gold-soft);">SN: ${n.serial} • ${t.priceOnReq}</small>
             </div>
-            <div class="card-body">
-              <div class="card-meta-top">
-                <span>${n.id}</span>
-                <span>${n.size}</span>
-              </div>
-              <h3 class="card-title">${d.title}</h3>
-              <p class="card-short">${d.short}</p>
-              <div class="spec-grid">
-                <div><div class="spec-label">${t.lblSerial}</div><div class="spec-val">${serialDisp}</div></div>
-                <div><div class="spec-label">${t.lblDate}</div><div class="spec-val">${d.date}</div></div>
-                <div><div class="spec-label">${t.lblSize}</div><div class="spec-val">${n.size}</div></div>
-                <div><div class="spec-label">${t.lblIssuer}</div><div class="spec-val">${d.issuer}</div></div>
-              </div>
-              <div class="details-panel">
-                <div class="details-item"><strong>${t.lblObv}</strong> ${d.obv}</div>
-                <div class="details-item"><strong>${t.lblRev}</strong> ${d.rev}</div>
-                <div class="details-item"><strong>${t.lblHist}</strong> ${d.hist}</div>
-                <div class="details-item"><strong>${t.lblSerialNote}</strong> ${d.sn}</div>
-              </div>
-              <div class="card-actions">
-                <span class="price-note">${t.priceReq}</span>
-                <button class="btn-outline toggle-details">${t.moreBtn}</button>
-              </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty('${n.slug}', -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${n.slug}', 1)">+</button>
             </div>
-          </article>
-        `;
-      }).join('');
+          </div>`;
+      }).join("");
+      waBtn.disabled = false;
+    }
 
-      grid.querySelectorAll('.toggle-details').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const panel = btn.closest('.card-body').querySelector('.details-panel');
-          const open = panel.classList.toggle('open');
-          btn.textContent = open ? t.lessBtn : t.moreBtn;
-        });
+    function sendWhatsAppOrder() {
+      if (state.cart.length === 0) return;
+      const t = UI[state.lang] || UI.en_sg;
+      const lines = state.cart.map((item, idx) => {
+        const n = NOTES.find(x => x.slug === item.id);
+        return `${idx + 1}. ${n.en_sg.title} [SN: ${n.serial}] x${item.qty}`;
       });
-
-      grid.querySelectorAll('.card-img-wrap').forEach(wrap => {
-        wrap.addEventListener('click', () => openZoom(wrap.dataset.src, wrap.dataset.alt));
-      });
+      const msg = [t.waIntro, "", ...lines, "", `Preferred Display Currency: ${state.currency}`, t.waPriceNote].join("\n");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     }
 
-    const langGlobe = document.getElementById('lang-globe');
-    if (langGlobe) {
-      langGlobe.addEventListener('change', (e) => {
-        currentLang = e.target.value;
-        render();
-      });
+    // Zoom Lightbox
+    const zoomModal = document.getElementById("zoom-modal"), zoomImg = document.getElementById("zoom-img");
+    let zScale = 1, zX = 0, zY = 0, zDrag = false, zSX = 0, zSY = 0;
+    function applyZ() { zoomImg.style.transform = `translate(${zX}px, ${zY}px) scale(${zScale})`; }
+    function setZ(s) {
+      zScale = s; if (s === 1) { zX = 0; zY = 0; }
+      document.querySelectorAll("#zoom-toolbar button[data-scale]").forEach(b => b.classList.toggle("active", parseFloat(b.dataset.scale) === s));
+      applyZ();
     }
+    function openZoom(src) { zoomImg.src = src; setZ(1); zoomModal.classList.add("active"); }
+    document.querySelectorAll("#zoom-toolbar button[data-scale]").forEach(b => b.addEventListener("click", () => setZ(parseFloat(b.dataset.scale))));
+    document.getElementById("zoom-close").addEventListener("click", () => zoomModal.classList.remove("active"));
+    zoomModal.addEventListener("click", e => { if (e.target.id === "zoom-stage") zoomModal.classList.remove("active"); });
+    zoomImg.addEventListener("mousedown", e => { if (zScale <= 1) return; zDrag = true; zSX = e.clientX - zX; zSY = e.clientY - zY; e.preventDefault(); });
+    window.addEventListener("mousemove", e => { if (!zDrag) return; zX = e.clientX - zSX; zY = e.clientY - zSY; applyZ(); });
+    window.addEventListener("mouseup", () => zDrag = false);
 
-    document.getElementById('tut-toggle').addEventListener('click', () => {
-      const panel = document.getElementById('tut-more');
-      const open = panel.classList.toggle('open');
-      const t = UI[currentLang];
-      document.getElementById('tut-toggle').textContent = open ? t.tutMoreClose : t.tutMoreOpen;
+    // Events
+    window.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        zoomModal.classList.remove("active");
+        document.getElementById("gradingBackdrop").classList.remove("open");
+        document.getElementById("storyBackdrop").classList.remove("open");
+      }
     });
-
-    // Zoom Lightbox Logic
-    const modal = document.getElementById('zoom-modal');
-    const zoomImg = document.getElementById('zoom-img');
-    const zoomBtns = document.querySelectorAll('#zoom-toolbar button[data-scale]');
-    let scale = 1, posX = 0, posY = 0, dragging = false, startX = 0, startY = 0;
-
-    function applyTransform() {
-      zoomImg.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
-    }
-    function setScale(s) {
-      scale = s;
-      if (scale === 1) { posX = 0; posY = 0; }
-      zoomBtns.forEach(b => b.classList.toggle('active', parseFloat(b.dataset.scale) === s));
-      applyTransform();
-    }
-    function openZoom(src, alt) {
-      zoomImg.src = src;
-      zoomImg.alt = alt || '';
-      setScale(1);
-      modal.classList.add('active');
-    }
-
-    zoomBtns.forEach(b => b.addEventListener('click', () => setScale(parseFloat(b.dataset.scale))));
-    document.getElementById('zoom-close').addEventListener('click', () => modal.classList.remove('active'));
-    modal.addEventListener('click', e => { if (e.target.id === 'zoom-stage') modal.classList.remove('active'); });
-    window.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('active'); });
-
-    zoomImg.addEventListener('mousedown', e => {
-      if (scale <= 1) return;
-      dragging = true; startX = e.clientX - posX; startY = e.clientY - posY; e.preventDefault();
+    document.querySelectorAll(".curr-btn").forEach(btn => btn.addEventListener("click", () => { state.currency = btn.dataset.curr; state.userPickedCurrency = true; render(); }));
+    document.getElementById("lang-globe").addEventListener("change", e => { state.lang = e.target.value; if (!state.userPickedCurrency) state.currency = state.lang === "ms_my" ? "MYR" : (state.lang === "zh_cn" ? "SGD" : "USD"); render(); });
+    document.getElementById("tabCollectionBtn").addEventListener("click", () => { state.view = "collection"; render(); });
+    document.getElementById("tabEncyclopediaBtn").addEventListener("click", () => { state.view = "encyclopedia"; render(); });
+    document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; render(); });
+    document.getElementById("sortSelect").addEventListener("change", e => { state.sort = e.target.value; render(); });
+    document.getElementById("encycInput").addEventListener("input", e => { state.encycQuery = e.target.value; renderEncyclopedia(); });
+    document.getElementById("encycClearBtn").addEventListener("click", () => setEncycQuery(""));
+    document.getElementById("tut-toggle").addEventListener("click", () => {
+      const open = document.getElementById("tut-more").classList.toggle("open");
+      const t = UI[state.lang] || UI.en_sg;
+      document.getElementById("tut-toggle").textContent = open ? t.tutClose : t.tutOpen;
     });
-    window.addEventListener('mousemove', e => {
-      if (!dragging) return;
-      posX = e.clientX - startX; posY = e.clientY - startY; applyTransform();
+    document.getElementById("openGradingBtn").addEventListener("click", () => document.getElementById("gradingBackdrop").classList.add("open"));
+    document.getElementById("closeGradingBtn").addEventListener("click", () => document.getElementById("gradingBackdrop").classList.remove("open"));
+    document.getElementById("gradingBackdrop").addEventListener("click", e => { if (e.target.id === "gradingBackdrop") e.target.classList.remove("open"); });
+    document.getElementById("closeStoryBtn").addEventListener("click", () => document.getElementById("storyBackdrop").classList.remove("open"));
+    document.getElementById("storyBackdrop").addEventListener("click", e => { if (e.target.id === "storyBackdrop") e.target.classList.remove("open"); });
+    document.getElementById("openCartBtn").addEventListener("click", () => document.getElementById("cartBackdrop").classList.add("open"));
+    document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartBackdrop").classList.remove("open"));
+    document.getElementById("cartBackdrop").addEventListener("click", e => { if (e.target.id === "cartBackdrop") e.target.classList.remove("open"); });
+    document.getElementById("checkoutWaBtn").addEventListener("click", sendWhatsAppOrder);
+
+    document.getElementById("banknoteFilters").addEventListener("click", e => {
+      const ch = e.target.closest(".chip");
+      if (!ch) return;
+      state.noteFilter = ch.dataset.filter;
+      render();
     });
-    window.addEventListener('mouseup', () => dragging = false);
-
-    zoomImg.addEventListener('touchstart', e => {
-      if (scale <= 1 || e.touches.length !== 1) return;
-      dragging = true; startX = e.touches[0].clientX - posX; startY = e.touches[0].clientY - posY;
-    }, { passive: true });
-    window.addEventListener('touchmove', e => {
-      if (!dragging || e.touches.length !== 1) return;
-      posX = e.touches[0].clientX - startX; posY = e.touches[0].clientY - startY; applyTransform();
-    }, { passive: true });
-    window.addEventListener('touchend', () => dragging = false);
-
     render();
+    fetchLiveRates();
   </script>
 </body>
 </html>
